@@ -1,23 +1,94 @@
 import { createBrowserRouter, Navigate } from "react-router";
 import { MobileShell } from "@/components/shell/mobile-shell";
-import { SplashScreen, WelcomeScreen, SignInScreen, OtpScreen, SetPinScreen, BiometricScreen, DiscoveryScreen } from "@/screens/onboarding";
 import { HomeScreen } from "@/screens/home";
-import { DocumentScreen } from "@/screens/document";
-import { SearchScreen } from "@/screens/search";
-import { GetScreen } from "@/screens/get";
-import { AccessScreen } from "@/screens/access";
-import { AcademicScreen } from "@/screens/academic";
-import { NotificationsScreen, SettingsScreen, HelpScreen } from "@/screens/misc";
 import { HubPage } from "@/pages/hub";
-import { SystemPage } from "@/pages/system";
-import { TryPage } from "@/pages/try";
-import { TestSetup, TestResults } from "@/test/pages";
-import { WireBoard, WireFlows, Sitemap, WireSingle, WozViewer, WozRemote } from "@/wire/pages";
-import { DesktopShell, DesktopLocker, DesktopGet, DesktopAccess, DesktopAcademic, DesktopSettings } from "@/desktop/desktop";
+import { deferred } from "@/lazy";
 
-function Placeholder() {
-  return <div className="p-6 text-ink-2">Coming next</div>;
+function screen(loader: () => Promise<Record<string, unknown>>, name: string) {
+  return deferred(function load() {
+    return loader().then(function pick(m) {
+      return { default: m[name] as React.ComponentType<object> };
+    });
+  });
 }
+function onboarding() {
+  return import("@/screens/onboarding");
+}
+function misc() {
+  return import("@/screens/misc");
+}
+const SplashScreen = screen(onboarding, "SplashScreen");
+const WelcomeScreen = screen(onboarding, "WelcomeScreen");
+const SignInScreen = screen(onboarding, "SignInScreen");
+const OtpScreen = screen(onboarding, "OtpScreen");
+const SetPinScreen = screen(onboarding, "SetPinScreen");
+const BiometricScreen = screen(onboarding, "BiometricScreen");
+const DiscoveryScreen = screen(onboarding, "DiscoveryScreen");
+const DocumentScreen = screen(function load() {
+  return import("@/screens/document");
+}, "DocumentScreen");
+const SearchScreen = screen(function load() {
+  return import("@/screens/search");
+}, "SearchScreen");
+const GetScreen = screen(function load() {
+  return import("@/screens/get");
+}, "GetScreen");
+const AccessScreen = screen(function load() {
+  return import("@/screens/access");
+}, "AccessScreen");
+const AcademicScreen = screen(function load() {
+  return import("@/screens/academic");
+}, "AcademicScreen");
+const NotificationsScreen = screen(misc, "NotificationsScreen");
+const SettingsScreen = screen(misc, "SettingsScreen");
+const HelpScreen = screen(misc, "HelpScreen");
+
+const SystemPage = deferred(function load() {
+  return import("@/pages/system").then(function pick(m) {
+    return { default: m.SystemPage as React.ComponentType<object> };
+  });
+});
+const TryPage = deferred(function load() {
+  return import("@/pages/try").then(function pick(m) {
+    return { default: m.TryPage as React.ComponentType<object> };
+  });
+});
+const TestSetup = deferred(function load() {
+  return import("@/test/pages").then(function pick(m) {
+    return { default: m.TestSetup as React.ComponentType<object> };
+  });
+});
+const TestResults = deferred(function load() {
+  return import("@/test/pages").then(function pick(m) {
+    return { default: m.TestResults as React.ComponentType<object> };
+  });
+});
+function wire<K extends "WireBoard" | "WireFlows" | "Sitemap" | "WireSingle" | "WozViewer" | "WozRemote">(name: K) {
+  return deferred(function load() {
+    return import("@/wire/pages").then(function pick(m) {
+      return { default: m[name] as unknown as React.ComponentType<{ draft?: 1 | 2 }> };
+    });
+  });
+}
+const WireBoard = wire("WireBoard") as (props: { draft: 1 | 2 }) => React.ReactNode;
+const WireFlows = wire("WireFlows");
+const Sitemap = wire("Sitemap");
+const WireSingle = wire("WireSingle");
+const WozViewer = wire("WozViewer");
+const WozRemote = wire("WozRemote");
+function desk<K extends "DesktopShell" | "DesktopLocker" | "DesktopGet" | "DesktopAccess" | "DesktopAcademic" | "DesktopSettings">(name: K) {
+  return deferred(function load() {
+    return import("@/desktop/desktop").then(function pick(m) {
+      return { default: m[name] as unknown as React.ComponentType<object> };
+    });
+  });
+}
+const DesktopShell = desk("DesktopShell");
+const DesktopLocker = desk("DesktopLocker");
+const DesktopGet = desk("DesktopGet");
+const DesktopAccess = desk("DesktopAccess");
+const DesktopAcademic = desk("DesktopAcademic");
+const DesktopSettings = desk("DesktopSettings");
 
 export const router = createBrowserRouter(
   [
@@ -42,7 +113,7 @@ export const router = createBrowserRouter(
         { path: "notifications", element: <NotificationsScreen /> },
         { path: "settings", element: <SettingsScreen /> },
         { path: "help", element: <HelpScreen /> },
-        { path: "*", element: <Placeholder /> },
+        { path: "*", element: <Navigate to="/m/home" replace /> },
       ],
     },
     {

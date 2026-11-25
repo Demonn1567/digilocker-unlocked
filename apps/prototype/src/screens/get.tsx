@@ -350,7 +350,7 @@ function Fetching({ issuer }: { issuer: IssuerOption }) {
     const active = index === stage;
     return (
       <li key={label} className={cn("flex items-center gap-3 text-body transition-colors", done ? "text-ink" : active ? "font-medium text-ink" : "text-ink-3")}>
-        <span className={cn("grid size-7 shrink-0 place-items-center rounded-full", done ? "bg-verified text-white" : active ? "bg-seal-soft" : "bg-paper-2")}>
+        <span className={cn("grid size-7 shrink-0 place-items-center rounded-full", done ? "bg-verified text-on-ink dark:text-ink" : active ? "bg-seal-soft" : "bg-paper-2")}>
           {done ? <Check aria-hidden className="size-4" strokeWidth={2.5} /> : active ? <motion.span animate={{ rotate: 360 }} transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }} className="block size-4 rounded-full border-2 border-seal border-t-transparent" /> : null}
         </span>
         {label}

@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { motion } from "motion/react";
 import { Bell, ChevronRight, CloudOff, FilePlus2, KeyRound, Search, Send, Wallet } from "lucide-react";
 import { useApp } from "@/store/app-store";
 import { useUi } from "@/store/ui-store";
@@ -16,7 +15,7 @@ import { useL, useLang, useT } from "@/i18n";
 import { formatDuration, greetingKey } from "@/lib/format";
 import { purposeLabel } from "@/lib/purpose";
 import { cn } from "@/lib/cn";
-import { spring, staggerDelay } from "@/lib/motion";
+import { staggerDelay } from "@/lib/motion";
 import { useScreenState } from "@/lib/screen-state";
 import { useNow } from "@/lib/use-now";
 
@@ -93,11 +92,11 @@ function PinnedStack({ docs, offline }: { docs: Doc[]; offline?: boolean }) {
     }
     const last = index === docs.length - 1;
     return (
-      <motion.li key={doc.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ ...spring, delay: staggerDelay(index) }} className={cn("relative", !last && "-mb-[136px]")} style={{ zIndex: index }}>
+      <li key={doc.id} className={cn("rise-in relative", !last && "-mb-[136px]")} style={{ zIndex: index, animationDelay: `${staggerDelay(index)}s` }}>
         <button type="button" onClick={open} aria-label={l(doc.title)} className="block w-full rounded-card text-left transition-transform duration-150 active:scale-[0.985]">
           <DocCard doc={doc} layoutId={`card-${doc.id}`} dim={offline && !doc.offline} />
         </button>
-      </motion.li>
+      </li>
     );
   }
   return <ul className="px-4">{docs.map(renderCard)}</ul>;

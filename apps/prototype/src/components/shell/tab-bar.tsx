@@ -1,8 +1,6 @@
 import { NavLink } from "react-router";
-import { motion } from "motion/react";
 import { FilePlus2, GraduationCap, KeyRound, Wallet, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { spring } from "@/lib/motion";
 import { useT, type MessageKey } from "@/i18n";
 
 interface Tab {
@@ -30,7 +28,7 @@ export function TabBar() {
       return (
         <>
           <span className="relative grid h-8 w-14 place-items-center">
-            {isActive ? <motion.span layoutId="tab-pill" transition={spring} className="absolute inset-0 rounded-full bg-seal-soft" /> : null}
+            <span aria-hidden className={cn("absolute inset-0 rounded-full bg-seal-soft transition-[opacity,transform] duration-200", isActive ? "scale-100 opacity-100" : "scale-75 opacity-0")} />
             <Icon aria-hidden className={cn("relative size-[22px]", isActive ? "text-seal" : "text-ink-2")} strokeWidth={isActive ? 2 : 1.75} />
           </span>
           <span className={cn("text-caption", isActive ? "font-semibold text-ink" : "text-ink-2")}>{t(tab.label)}</span>
@@ -44,7 +42,7 @@ export function TabBar() {
     );
   }
   return (
-    <nav aria-label="Main" className="safe-bottom relative z-30 flex shrink-0 border-t border-line bg-paper/92 px-2 pb-2 backdrop-blur-xl">
+    <nav aria-label="Main" className="safe-bottom relative z-30 flex shrink-0 border-t border-line bg-paper px-2 pb-2">
       {tabs.map(renderTab)}
     </nav>
   );

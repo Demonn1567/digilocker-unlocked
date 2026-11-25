@@ -89,7 +89,7 @@ export function HubPage() {
   return (
     <div className="relative min-h-dvh overflow-hidden bg-paper">
       <Guilloche seed="hub" variant="rosette" width={1100} height={1100} color="var(--seal)" opacity={0.08} className="pointer-events-none absolute -top-[420px] -right-[300px] size-[1100px]" />
-      <div className="relative mx-auto max-w-[1200px] px-4 py-12 md:px-10 md:py-16">
+      <main className="relative mx-auto max-w-[1200px] px-4 py-12 md:px-10 md:py-16">
         <Wordmark size="lg" />
         <h1 className="mt-10 max-w-[18ch] text-display3 font-semibold tracking-tight text-balance md:text-display1">Every artefact of the redesign, in one place.</h1>
         <p className="mt-4 max-w-[60ch] text-callout text-ink-2 text-pretty">
@@ -106,7 +106,7 @@ export function HubPage() {
         </section>
 
         <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{ENTRIES.map(renderEntry)}</ul>
-      </div>
+      </main>
     </div>
   );
 }

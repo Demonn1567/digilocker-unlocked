@@ -374,7 +374,7 @@ function ResultStep({ share }: { share: Share }) {
 
       <div className="mt-5 flex items-center gap-4 rounded-[18px] bg-surface p-4 shadow-1 ring-1 ring-line">
         <div className="shrink-0 rounded-[12px] bg-white p-2 ring-1 ring-line">
-          <QRCodeSVG value={url} size={96} level="M" fgColor="#141a2b" />
+          <QRCodeSVG title="QR code" value={url} size={96} level="M" fgColor="#141a2b" />
         </div>
         <div className="min-w-0">
           <p className="text-footnote font-semibold">{t("share.qr")}</p>

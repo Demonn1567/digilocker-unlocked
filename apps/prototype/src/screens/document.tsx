@@ -62,7 +62,7 @@ export function QrSheet({ doc, open, onOpenChange }: { doc: Doc; open: boolean; 
     <Sheet open={open} onOpenChange={onOpenChange} title={t("doc.qrTitle")} description={t("doc.qrBody")}>
       <div className="flex flex-col items-center pb-4">
         <div className="rounded-[24px] bg-white p-5 shadow-2 ring-1 ring-line">
-          <QRCodeSVG value={`https://dlu.example/v/${doc.typeId}/${doc.id}`} size={208} level="M" fgColor="#141a2b" bgColor="#ffffff" />
+          <QRCodeSVG title="QR code" value={`https://dlu.example/v/${doc.typeId}/${doc.id}`} size={208} level="M" fgColor="#141a2b" bgColor="#ffffff" />
         </div>
         <p className="mt-4 text-body font-semibold">{l(doc.title)}</p>
         <p className="font-mono text-footnote text-ink-2">{doc.idMasked}</p>

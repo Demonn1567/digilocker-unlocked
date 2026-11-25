@@ -29,7 +29,7 @@ function PageChrome({ title, kicker, children, actions }: { title: string; kicke
           </Link>
         </nav>
       </header>
-      {children}
+      <main>{children}</main>
     </div>
   );
 }

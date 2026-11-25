@@ -14,7 +14,7 @@ export function SealStamp({ seed, size = 132 }: { seed: string; size?: number })
         initial={reduce ? { opacity: 0 } : { scale: 0.4, opacity: 0 }}
         animate={reduce ? { opacity: 1 } : { scale: 1, opacity: 1 }}
         transition={reduce ? { duration: 0.2 } : { ...spring, delay: 0.55 }}
-        className="grid size-14 place-items-center rounded-full bg-verified text-white shadow-2"
+        className="grid size-14 place-items-center rounded-full bg-verified text-on-ink dark:text-ink shadow-2"
       >
         <Check aria-hidden className="size-7" strokeWidth={2.5} />
       </motion.div>

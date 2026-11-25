@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router";
 import { MotionConfig } from "motion/react";
 import { router } from "./router";
+import { GuillocheDeferContext } from "@/components/brand/guilloche";
 import { useApp } from "@/store/app-store";
 import "./app.css";
 
@@ -36,7 +37,9 @@ if (container) {
     <StrictMode>
       <MotionConfig reducedMotion="user">
         <AppEffects />
-        <RouterProvider router={router} />
+        <GuillocheDeferContext.Provider value={true}>
+          <RouterProvider router={router} />
+        </GuillocheDeferContext.Provider>
       </MotionConfig>
     </StrictMode>,
   );

@@ -46,7 +46,7 @@ test("dry run: test mode records tasks, SEQ, SUS and exports a session", async f
   writeFileSync("research/raw/sessions/_dryrun/dry-run-P99.json", JSON.stringify({ _note: "DRY RUN by the developer to verify the harness. Not research data. Excluded from all analysis.", ...last }, null, 2));
 
   await page.goto("/test/results");
-  await expect(page.getByText(/sessions on this device/)).toBeVisible();
+  await expect(page.getByText(/sessions? on this device/)).toBeVisible();
   await page.waitForTimeout(1200);
   await page.screenshot({ path: "test-results/test-results-page.png", fullPage: true });
 });

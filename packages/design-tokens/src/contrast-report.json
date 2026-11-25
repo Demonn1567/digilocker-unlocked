@@ -278,6 +278,18 @@
       "bgHex": "#f8f6f2"
     },
     {
+      "mode": "light",
+      "fg": "on-danger",
+      "bg": "danger",
+      "kind": "body",
+      "ratio": 6.16,
+      "need": 4.5,
+      "pass": true,
+      "aaa": false,
+      "fgHex": "#fefbfa",
+      "bgHex": "#ba1e20"
+    },
+    {
       "mode": "dark",
       "fg": "ink",
       "bg": "paper",
@@ -554,6 +566,18 @@
       "bgHex": "#0e1116"
     },
     {
+      "mode": "dark",
+      "fg": "on-danger",
+      "bg": "danger",
+      "kind": "body",
+      "ratio": 7.42,
+      "need": 4.5,
+      "pass": true,
+      "aaa": true,
+      "fgHex": "#22110f",
+      "bgHex": "#fb8276"
+    },
+    {
       "mode": "card",
       "fg": "on-stock",
       "bg": "cat-identity-stock",
@@ -794,7 +818,8 @@
       "danger": "#ba1e20",
       "danger-soft": "#ffebe8",
       "focus": "#4163e4",
-      "outline": "#82868e"
+      "outline": "#82868e",
+      "on-danger": "#fefbfa"
     },
     "dark": {
       "paper": "#0e1116",
@@ -819,7 +844,8 @@
       "danger": "#fb8276",
       "danger-soft": "#451e1b",
       "focus": "#85a6ff",
-      "outline": "#767b83"
+      "outline": "#767b83",
+      "on-danger": "#22110f"
     },
     "category": {
       "identity": {

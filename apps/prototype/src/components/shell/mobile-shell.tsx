@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Outlet, useLocation, useSearchParams } from "react-router";
 import { useApp } from "@/store/app-store";
 import { PortalContainerContext } from "@/components/ui/portal";
@@ -8,7 +8,7 @@ import { DeviceFrame } from "./device-frame";
 import { StatusBar } from "./status-bar";
 import { TabBar, tabPaths } from "./tab-bar";
 import { useIsPhone } from "./use-media";
-import { ShareSheet } from "@/screens/share";
+import { useUi } from "@/store/ui-store";
 import { LockScreen } from "@/screens/lock";
 import { TestPhoneOverlay, TestSidePanel, useTapLogger } from "@/test/test-panel";
 import { useScreenState } from "@/lib/screen-state";
@@ -54,6 +54,25 @@ function useScreenViews() {
   );
 }
 
+const ShareSheet = lazy(function load() {
+  return import("@/screens/share").then(function pick(m) {
+    return { default: m.ShareSheet };
+  });
+});
+
+// The share sheet (and its dependencies) loads the first time someone opens it.
+function LazyShareSheet() {
+  const nonce = useUi(function select(s) {
+    return s.shareNonce;
+  });
+  if (nonce === 0) return null;
+  return (
+    <Suspense fallback={null}>
+      <ShareSheet />
+    </Suspense>
+  );
+}
+
 export function MobileShell() {
   const phone = useIsPhone();
   const location = useLocation();
@@ -80,7 +99,7 @@ export function MobileShell() {
           <Outlet />
         </main>
         {showTabs ? <TabBar /> : null}
-        <ShareSheet />
+        <LazyShareSheet />
         <LockScreen />
         <Toaster />
         {phone ? <TestPhoneOverlay /> : null}

@@ -43,7 +43,7 @@ export function TryPage() {
         </div>
         <div className="flex flex-col items-center self-start rounded-[28px] bg-surface p-8 shadow-3 ring-1 ring-line">
           <div className="rounded-[20px] bg-white p-4 ring-1 ring-line">
-            <QRCodeSVG value={url} size={260} level="M" fgColor="#141a2b" />
+            <QRCodeSVG title="QR code" value={url} size={260} level="M" fgColor="#141a2b" />
           </div>
           <p className="mt-5 text-center font-mono text-caption break-all text-ink-2">{url}</p>
         </div>

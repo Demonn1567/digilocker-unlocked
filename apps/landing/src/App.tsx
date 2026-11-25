@@ -5,10 +5,10 @@ import Lenis from "lenis";
 import { ArrowRight, BadgeCheck, CircleCheck, Clock3, EyeOff, FilePlus2, Fingerprint, Languages, Search, Send, ShieldOff, Sparkles } from "lucide-react";
 import { ananya } from "@/data/profiles";
 import { DocCard } from "@/components/brand/doc-card";
-import { Guilloche } from "@/components/brand/guilloche";
 import { ConceptTag, Glyph } from "@/components/brand/wordmark";
 import { PhoneDemo, type Moment } from "./PhoneDemo";
 import { SignupForm } from "./SignupForm";
+import { GuillocheMask } from "./GuillocheMask";
 
 const PROTOTYPE_URL = (import.meta.env.VITE_PROTOTYPE_URL as string | undefined) || "./app/m";
 const DISCLAIMER = "Student concept redesign · not affiliated with MeitY, NeGD or DigiLocker";
@@ -30,11 +30,12 @@ function useSmoothScroll() {
   }, []);
 }
 
-function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
+function Reveal({ children, delay = 0, className, as = "div" }: { children: React.ReactNode; delay?: number; className?: string; as?: "div" | "li" }) {
+  const Tag = as === "li" ? motion.li : motion.div;
   return (
-    <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ type: "spring", stiffness: 260, damping: 30, delay }} className={className}>
+    <Tag initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ type: "spring", stiffness: 260, damping: 30, delay }} className={className}>
       {children}
-    </motion.div>
+    </Tag>
   );
 }
 
@@ -91,24 +92,17 @@ function Hero() {
   }
   return (
     <section id="top" className="relative overflow-hidden">
-      <div aria-hidden className="pointer-events-none absolute top-1/2 left-[62%] size-[1100px] -translate-x-1/2 -translate-y-1/2">
-        <div className="slow-spin size-full">
-          <Guilloche seed="landing-hero" variant="rosette" width={1100} height={1100} color="var(--seal)" opacity={0.11} strokeWidth={0.6} rings={22} className="size-full" />
+      <div aria-hidden className="pointer-events-none absolute top-1/2 left-[62%] hidden size-[1100px] -translate-x-1/2 -translate-y-1/2 lg:block">
+        <div className="slow-spin size-full will-change-transform">
+          <GuillocheMask name="landing-hero" color="var(--seal)" opacity={0.11} className="size-full" />
         </div>
       </div>
       <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 px-4 pt-12 pb-16 md:px-6 lg:min-h-[800px] lg:grid-cols-12 lg:pt-0 lg:pb-0">
         <div className="lg:col-span-7">
-          <Reveal>
-            <ConceptTag text={DISCLAIMER} />
-          </Reveal>
-          <Reveal delay={0.05}>
-            <h1 className="mt-6 text-[44px] leading-[1.02] font-semibold tracking-[-0.04em] text-balance sm:text-[56px] lg:text-[64px]">Your documents, finally effortless.</h1>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="mt-6 max-w-[34ch] text-[19px] leading-[1.5] text-ink-2 text-pretty sm:text-[20px]">Find any document in seconds. Get missing ones without guesswork. Share only what's needed, for as long as you choose.</p>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <div className="mt-9 flex flex-wrap gap-3">
+          <ConceptTag text={DISCLAIMER} />
+          <h1 className="mt-6 text-[44px] leading-[1.02] font-semibold tracking-[-0.04em] text-balance sm:text-[56px] lg:text-[64px]">Your documents, finally effortless.</h1>
+          <p className="mt-6 max-w-[34ch] text-[19px] leading-[1.5] text-ink-2 text-pretty sm:text-[20px]">Find any document in seconds. Get missing ones without guesswork. Share only what's needed, for as long as you choose.</p>
+          <div className="mt-9 flex flex-wrap gap-3">
               <a href="#join" className="inline-flex h-13 items-center gap-2 rounded-[14px] bg-seal px-6 text-[16px] font-semibold text-on-seal shadow-2 transition-[background-color,transform] hover:bg-seal-strong active:scale-[0.97]">
                 Join the beta
                 <ArrowRight aria-hidden className="size-[18px]" strokeWidth={2} />
@@ -118,7 +112,6 @@ function Hero() {
               </a>
             </div>
             <p className="mt-4 text-[14px] text-ink-2">First 500 sign-ups get early beta access and a Founding Tester badge.</p>
-          </Reveal>
         </div>
         <div className="flex flex-col items-center gap-5 lg:col-span-5">
           <PhoneDemo moment={moment} onMoment={setMoment} />
@@ -286,7 +279,7 @@ function Privacy() {
   }
   return (
     <section id="privacy" className="relative overflow-hidden bg-ink py-24 text-on-ink" aria-labelledby="privacy-title">
-      <Guilloche seed="privacy" variant="rosette" width={900} height={900} color="var(--on-ink)" opacity={0.07} className="pointer-events-none absolute -top-72 -left-72 size-[900px]" />
+      <GuillocheMask name="privacy" color="var(--on-ink)" opacity={0.07} className="pointer-events-none absolute -top-72 -left-72 size-[900px]" />
       <div className="relative mx-auto max-w-[1200px] px-4 md:px-6">
         <Reveal>
           <p className="text-[14px] font-semibold tracking-[0.08em] text-on-ink/70 uppercase">Privacy by design</p>
@@ -310,12 +303,10 @@ const PROCESS = [
 function Process() {
   function renderStep(item: (typeof PROCESS)[number], i: number) {
     return (
-      <Reveal key={item.step} delay={i * 0.05}>
-        <li className="relative h-full rounded-[22px] bg-surface p-7 shadow-1 ring-1 ring-line">
-          <span className="font-mono text-[13px] text-seal">Step {i + 1}</span>
-          <h3 className="mt-2 text-[20px] font-semibold">{item.step}</h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-ink-2 text-pretty">{item.body}</p>
-        </li>
+      <Reveal key={item.step} delay={i * 0.05} as="li" className="relative h-full rounded-[22px] bg-surface p-7 shadow-1 ring-1 ring-line">
+        <span className="font-mono text-[13px] text-seal">Step {i + 1}</span>
+        <h3 className="mt-2 text-[20px] font-semibold">{item.step}</h3>
+        <p className="mt-2 text-[15px] leading-relaxed text-ink-2 text-pretty">{item.body}</p>
       </Reveal>
     );
   }
@@ -374,7 +365,7 @@ function Faq() {
 function Join() {
   return (
     <section id="join" className="relative overflow-hidden border-t border-line bg-paper-2/60 py-24" aria-labelledby="join-title">
-      <Guilloche seed="join" variant="rosette" width={800} height={800} color="var(--seal)" opacity={0.08} className="pointer-events-none absolute -right-64 -bottom-64 size-[800px]" />
+      <GuillocheMask name="join" color="var(--seal)" opacity={0.08} className="pointer-events-none absolute -right-64 -bottom-64 size-[800px]" />
       <div className="relative mx-auto grid max-w-[1200px] gap-12 px-4 md:px-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-seal-soft px-3 py-1 text-[13px] font-semibold text-seal">

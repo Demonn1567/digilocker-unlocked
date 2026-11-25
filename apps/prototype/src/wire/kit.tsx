@@ -7,7 +7,7 @@ import "@fontsource/kalam/700.css";
 import "@fontsource/caveat/700.css";
 
 export const INK = "#262626";
-export const MID = "#8a8a8a";
+export const MID = "#6b6b6b";
 export const FILL = "#e9e9e9";
 export const RED = "#d0021b";
 export const HAND = "'Kalam', 'Comic Sans MS', cursive";

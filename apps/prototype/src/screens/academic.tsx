@@ -116,12 +116,12 @@ export function AcademicScreen() {
   }
   function renderTerm(item: (typeof EXPLAINER)[number]) {
     return (
-      <div key={item.term} className="flex gap-3 py-3.5">
-        <span aria-hidden className="mt-1.5 size-2.5 shrink-0 rounded-full" style={{ backgroundColor: item.tone }} />
-        <div className="min-w-0">
-          <dt className="text-footnote font-semibold">{item.term}</dt>
-          <dd className="mt-0.5 text-footnote text-ink-2 text-pretty">{t(item.body)}</dd>
-        </div>
+      <div key={item.term} className="py-3.5">
+        <dt className="flex items-center gap-3 text-footnote font-semibold">
+          <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: item.tone }} />
+          {item.term}
+        </dt>
+        <dd className="mt-0.5 pl-[22px] text-footnote text-ink-2 text-pretty">{t(item.body)}</dd>
       </div>
     );
   }

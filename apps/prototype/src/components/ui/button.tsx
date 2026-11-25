@@ -13,7 +13,7 @@ export const buttonVariants = cva(
         soft: "bg-seal-soft text-seal hover:brightness-[0.97]",
         ghost: "text-ink hover:bg-paper-2",
         link: "text-seal underline-offset-4 hover:underline px-0",
-        danger: "bg-danger text-white shadow-1 hover:brightness-95",
+        danger: "bg-danger text-on-danger shadow-1 hover:brightness-95",
         dangerSoft: "bg-danger-soft text-danger hover:brightness-[0.97]",
       },
       size: {

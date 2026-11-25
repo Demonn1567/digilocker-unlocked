@@ -121,9 +121,16 @@ export function SystemPage() {
       <tr key={index} className="border-t border-line">
         <td className="py-2.5 pr-4 font-mono text-caption text-ink-2">{pair.mode}</td>
         <td className="py-2.5 pr-4">
-          <span className="inline-flex items-center gap-2 rounded-[8px] px-2.5 py-1 font-mono text-caption" style={{ background: pair.bgHex, color: pair.fgHex }}>
-            Aa {pair.fg} / {pair.bg}
-          </span>
+          {pair.kind === "ui" ? (
+            <span className="inline-flex items-center gap-2 font-mono text-caption text-ink">
+              <span aria-hidden className="inline-block h-6 w-10 rounded-[6px] border-2" style={{ background: pair.bgHex, borderColor: pair.fgHex }} />
+              {pair.fg} on {pair.bg} (boundary)
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-2 rounded-[8px] px-2.5 py-1 font-mono text-caption" style={{ background: pair.bgHex, color: pair.fgHex }}>
+              Aa {pair.fg} / {pair.bg}
+            </span>
+          )}
         </td>
         <td className="py-2.5 pr-4 text-right font-mono text-footnote tabular">{pair.ratio.toFixed(2)}:1</td>
         <td className="py-2.5 pr-4 text-right font-mono text-caption text-ink-2">{pair.need}:1</td>
@@ -200,7 +207,7 @@ export function SystemPage() {
         </Section>
 
         <Section id="contrast" title="Contrast proof" intro={`WCAG 2.2 AA: 4.5:1 for text, 3:1 for UI boundaries. ${contrast.pairs.length} pairs checked, ${contrast.pairs.filter(isPass).length} pass. Generated ${contrast.generated}.`}>
-          <div className="max-h-[560px] overflow-auto rounded-[20px] bg-surface px-5 shadow-1 ring-1 ring-line">
+          <div tabIndex={0} role="region" aria-label="Contrast results" className="max-h-[560px] overflow-auto rounded-[20px] bg-surface px-5 shadow-1 ring-1 ring-line">
             <table className="w-full min-w-[620px]">
               <thead className="sticky top-0 bg-surface">
                 <tr className="text-left text-caption text-ink-2">

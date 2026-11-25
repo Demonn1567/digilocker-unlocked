@@ -172,15 +172,15 @@ export function WelcomeScreen() {
       </div>
       <motion.div drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.18} onDragEnd={handleDragEnd} className="flex flex-1 flex-col">
         <div className="relative mx-5 mt-2 flex h-[330px] items-center justify-center overflow-hidden rounded-panel bg-paper-2">
-          <Guilloche seed={`welcome-${index}`} variant="rosette" width={520} height={520} color="var(--seal)" opacity={0.12} className="absolute top-1/2 left-1/2 size-[520px] -translate-x-1/2 -translate-y-1/2" />
-          <AnimatePresence mode="wait">
+          <Guilloche seed={`welcome-${index}`} variant="rosette" width={520} height={520} rings={10} color="var(--seal)" opacity={0.14} className="absolute top-1/2 left-1/2 size-[520px] -translate-x-1/2 -translate-y-1/2" />
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div key={index} initial={reduce ? { opacity: 0 } : { opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={reduce ? { opacity: 0 } : { opacity: 0, x: -24 }} transition={{ duration: 0.22 }} className="relative flex w-full justify-center px-6">
               <PanelArt index={index} />
             </motion.div>
           </AnimatePresence>
         </div>
         <div className="px-7 pt-8">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.div key={index} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>
               <h1 className="text-title1 font-semibold tracking-tight text-balance">{t(panel.title)}</h1>
               <p className="mt-3 text-body text-ink-2 text-pretty">{t(panel.body)}</p>

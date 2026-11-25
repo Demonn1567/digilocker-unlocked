@@ -136,13 +136,15 @@ export function SearchPanel({ onClose, basePath = "/m" }: { onClose: () => void;
         </Button>
       </div>
 
+      {query.trim() === "" ? (
+        <div className="px-5 pt-2 pb-1">
+          <p className="pb-3 text-footnote font-semibold text-ink-2">{t("search.try")}</p>
+          <div className="flex flex-wrap gap-2">{SUGGESTIONS.map(renderSuggestion)}</div>
+        </div>
+      ) : null}
       <Command.List className="min-h-0 flex-1 overflow-y-auto px-2 pb-6">
         {query.trim() === "" ? (
           <>
-            <div className="px-3 pt-2 pb-1">
-              <p className="pb-3 text-footnote font-semibold text-ink-2">{t("search.try")}</p>
-              <div className="flex flex-wrap gap-2">{SUGGESTIONS.map(renderSuggestion)}</div>
-            </div>
             {recent.length > 0 ? (
               <Command.Group heading={t("search.recent")} className={groupClass}>
                 {recent.map(renderRecent)}
