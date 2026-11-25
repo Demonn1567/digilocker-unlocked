@@ -13,6 +13,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",
+      injectRegister: false,
       includeAssets: ["favicon.svg", "apple-touch-icon.png"],
       manifest: {
         name: "DigiLocker, Unlocked (student concept)",
@@ -29,7 +30,7 @@ export default defineConfig({
           { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
         ],
       },
-      workbox: { navigateFallback: base + "index.html", globPatterns: ["**/*.{js,css,html,svg,png,woff2}"] },
+      workbox: { navigateFallback: base + "index.html", globPatterns: ["**/*.{js,css,html,svg,png,woff2}"], skipWaiting: true, clientsClaim: true, cleanupOutdatedCaches: true },
     }),
   ],
   resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
