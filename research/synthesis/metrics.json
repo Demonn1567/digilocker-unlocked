@@ -1,0 +1,5 @@
+{
+  "available": false,
+  "sessions": 0,
+  "reason": "No research/raw/sessions/*.json exports yet (the _dryrun folder is ignored)"
+}

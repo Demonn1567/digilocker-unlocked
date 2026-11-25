@@ -1,0 +1,47 @@
+{
+  "$note": "PROTO-PERSONAS (assumption-based, to be validated). Handout 01: build personas after interviews. These two drive Draft 1 only; after interviews the team edits this file (status -> 'validated'), replaces 'quote' with a real anonymised interview quote (with its participant code), and adjusts traits to match evidence. Avatars are illustrations (DiceBear 'notionists'), not photos of real people.",
+  "personas": [
+    {
+      "id": "deadline-applicant",
+      "status": "proto",
+      "archetype": "The Deadline Applicant",
+      "name": "Ananya Rao",
+      "age": 21,
+      "gender": "Female",
+      "location": "Patiala (hostel) · from Bengaluru",
+      "occupation": "B.E. Computer Engineering, Year 4",
+      "maritalStatus": "Single",
+      "avatarSeed": "Ananya",
+      "bio": "Placement season. Shares Aadhaar, PAN and marksheets with recruiters, hackathons and an exchange programme, usually late at night against a deadline. Her Class X came into DigiLocker automatically; her Class XII (Karnataka 2nd PUC) never did.",
+      "personality": { "traits": ["organised", "impatient with bureaucracy", "privacy-aware once she thinks about it"], "sliders": { "Introvert ↔ Extrovert": 0.6, "Planner ↔ Last-minute": 0.7, "Cautious ↔ Trusting": 0.45, "Tech-wary ↔ Tech-savvy": 0.85 } },
+      "goals": ["Send a recruiter exactly the documents they ask for, tonight", "Get her Class XII marksheet into DigiLocker without visiting the board", "Know who still has her documents after placements"],
+      "painPoints": ["Can't tell which copy is 'official'", "'Record not found' with no reason", "Has sent full Aadhaar PDFs to strangers' HR emails"],
+      "channels": ["WhatsApp", "LinkedIn", "Instagram", "Gmail"],
+      "brands": ["Notion", "Spotify", "Zomato", "boAt"],
+      "mediaDiet": ["LinkedIn posts from seniors", "YouTube placement-prep channels"],
+      "techComfort": "High",
+      "quote": "⟦DATA NEEDED: real interview quote — source: interview — file: research/raw/interviews/⟧"
+    },
+    {
+      "id": "paperwork-fresher",
+      "status": "proto",
+      "archetype": "The Paperwork Fresher",
+      "name": "Priyanshu Yadav",
+      "age": 18,
+      "gender": "Male",
+      "location": "Patiala (hostel) · from Patna, Bihar",
+      "occupation": "B.E. Electronics, Year 1",
+      "maritalStatus": "Single",
+      "avatarSeed": "Priyanshu",
+      "bio": "Just through admission verification. Was told to create an APAAR ID in a hostel common-room drive. His board record reads 'PRIYANSHU KUMAR YADAV'; his Aadhaar says 'Priyanshu Yadav'.",
+      "personality": { "traits": ["anxious about forms", "relies on seniors", "careful"], "sliders": { "Introvert ↔ Extrovert": 0.35, "Planner ↔ Last-minute": 0.4, "Cautious ↔ Trusting": 0.3, "Tech-wary ↔ Tech-savvy": 0.5 } },
+      "goals": ["Finish admission verification without a second trip", "Know what APAAR/ABC is and where to find it", "Fix the name mismatch once"],
+      "painPoints": ["Doesn't know APAAR vs ABC vs DigiLocker", "Name mismatch blocks fetches", "English-only jargon"],
+      "channels": ["WhatsApp groups", "YouTube", "Instagram"],
+      "brands": ["Realme", "PhysicsWallah", "Flipkart"],
+      "mediaDiet": ["Hindi YouTube explainers", "College WhatsApp groups"],
+      "techComfort": "Medium",
+      "quote": "⟦DATA NEEDED: real interview quote — source: interview — file: research/raw/interviews/⟧"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "$note": "Requirement traceability (Handout 00, PRD section 3). Every feature maps to a user problem, the evidence for it, the heuristic it fixes, the screens that implement it, the test task that checks it and the metric that decides success. Evidence refs are filled after research (I#=interview participant, S=survey question).",
+  "goals": [
+    { "id": "G1", "name": "Find & show", "statement": "When someone asks for a document, I can find and show it in seconds." },
+    { "id": "G2", "name": "Get what's missing", "statement": "I can get a missing document into DigiLocker without guessing, and when it fails I know why and what to do." },
+    { "id": "G3", "name": "Share with control", "statement": "I can share exactly what's needed, with whom and for how long, and take it back." }
+  ],
+  "features": [
+    { "id": "F1", "name": "Quick, clear sign-in & first use", "goals": ["G1"], "problem": "H9 First use feels empty; essentials (auth) required by the brief", "evidence": [], "heuristics": ["N1"], "screens": ["M/Splash", "M/Welcome", "M/Signin", "M/OTP", "M/PIN", "M/Discovery"], "task": "T0", "metric": "Onboarding completion ≥ 90%; median time ≤ 90 s" },
+    { "id": "F2", "name": "Wallet home with issued vs uploaded distinction", "goals": ["G1"], "problem": "H1 Can't tell issued from uploaded", "evidence": [], "heuristics": ["N4", "N8"], "screens": ["M/Home", "M/Doc", "D/Home"], "task": "T1, T3", "metric": "≥ 4/5 participants correctly identify an uploaded document (post-task question)" },
+    { "id": "F3", "name": "Ask-anything search (EN + हिंदी)", "goals": ["G1", "G2"], "problem": "H2 Finding takes too long; jargon", "evidence": [], "heuristics": ["N2", "N6"], "screens": ["M/Search", "D/Search (⌘K)"], "task": "T2 (entry), T3", "metric": "First query returns target in top 3 for ≥ 90% of tries" },
+    { "id": "F4", "name": "Guided 'Get a document'", "goals": ["G2"], "problem": "H3 Guessing issuer and formats", "evidence": [], "heuristics": ["N5", "N6", "N1"], "screens": ["M/Get/Step-1…4", "M/Get/Fetching", "M/Get/Success"], "task": "T2", "metric": "Task success ≥ 80%; format errors per attempt ≤ 1" },
+    { "id": "F5", "name": "Mismatch resolver", "goals": ["G2"], "problem": "H4 Unexplained 'record not found'", "evidence": [], "heuristics": ["N9"], "screens": ["M/Get/Mismatch", "M/Get/NotFound"], "task": "T2", "metric": "≥ 4/5 participants can say what went wrong and what to do next (post-task)" },
+    { "id": "F6", "name": "Controlled sharing (packs, masking, expiry, purpose)", "goals": ["G3"], "problem": "H5 PDF-forwarding; H6 over-sharing", "evidence": [], "heuristics": ["N3", "N7"], "screens": ["M/Share/Step-1…3", "M/Share/Result", "D/Share"], "task": "T1", "metric": "Success ≥ 80%; Aadhaar shared masked in ≥ 90% of shares; SEQ ≥ 5.5" },
+    { "id": "F7", "name": "Access & consent centre", "goals": ["G3"], "problem": "H7 Unknown who has access", "evidence": [], "heuristics": ["N3"], "screens": ["M/Access", "M/Access/Revoke"], "task": "T4", "metric": "Revoke success ≥ 90%; median time ≤ 20 s" },
+    { "id": "F8", "name": "Academic hub (APAAR / ABC)", "goals": ["G1", "G2"], "problem": "H8 APAAR vs ABC confusion", "evidence": [], "heuristics": ["N10"], "screens": ["M/Academic"], "task": "T3", "metric": "Success ≥ 90%; median time ≤ 15 s" }
+  ],
+  "essentials": ["Settings (language, appearance, security, devices, sign out)", "Help", "Notifications", "Session re-lock with PIN"]
+}

@@ -1,0 +1,125 @@
+{
+  "$note": "Assumption register (Milestone 1). Every row is a HYPOTHESIS until interviews (research/raw/interviews) and the survey (research/raw/survey.csv) confirm or reject it. 'status' is updated by the team after research: hypothesis | validated | partly | rejected. 'evidence' cites interview/survey refs; empty means not yet tested.",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "title": "Students can't tell an issued document from an uploaded one",
+      "why": "Both appear in the same list with similar thumbnails; the difference ('Issued' vs 'Uploaded') is a small text label and the legal meaning (issued = treated like the original) is never explained.",
+      "cope": "They upload a scan of something that is already available as an issued document, or send the uploaded copy when a verified one was needed.",
+      "solve": "Make provenance structural: issued documents are printed 'stock' cards with the issuer's guilloché and a seal; uploads are plain dashed paper cards. One line explains what 'issued' means.",
+      "platform": "Mobile (where documents are shown) and web.",
+      "stress": "Removes a decision; adds no step.",
+      "goal": "G1",
+      "status": "hypothesis",
+      "evidence": []
+    },
+    {
+      "id": "H2",
+      "title": "Finding a document takes too long under pressure",
+      "why": "Documents are grouped by issuer and type names students don't use ('Senior School Certificate', 'Pull'), and search matches only exact titles.",
+      "cope": "Scroll, or download a PDF once and keep it in the gallery or WhatsApp 'saved messages'.",
+      "solve": "Ask-anything search with an everyday-word and Hindi synonym map; pinned cards on home.",
+      "platform": "Mobile.",
+      "stress": "Fewer steps than scrolling.",
+      "goal": "G1",
+      "status": "hypothesis",
+      "evidence": []
+    },
+    {
+      "id": "H3",
+      "title": "Getting a missing document means guessing the issuer and the ID format",
+      "why": "The fetch flow starts from a long list of issuers and departments; field formats (roll vs register number, year of passing) are not explained.",
+      "cope": "Trial and error, asking friends, or giving up and uploading a scan.",
+      "solve": "Guided 'Get a document': what → suggested issuer (with reason) → fields with format examples and inline validation → consent.",
+      "platform": "Mobile and web.",
+      "stress": "More screens, but each is one decision; expected to reduce total time and errors.",
+      "goal": "G2",
+      "status": "hypothesis",
+      "evidence": []
+    },
+    {
+      "id": "H4",
+      "title": "'Record not found' failures are unexplained dead ends",
+      "why": "Errors don't say whether the record is missing, the details are wrong, or the name differs from Aadhaar (initials, father's name, spelling).",
+      "cope": "Retry with variations, visit the board or college office, or give up.",
+      "solve": "Mismatch resolver: what happened (side-by-side), why, and ranked next steps (confirm it's you, ask the board to correct, update Aadhaar), with a reminder.",
+      "platform": "Mobile and web.",
+      "stress": "Turns an unknown failure into a known next step.",
+      "goal": "G2",
+      "status": "hypothesis",
+      "evidence": []
+    },
+    {
+      "id": "H5",
+      "title": "Students share by downloading PDFs and sending them on WhatsApp/email",
+      "why": "Downloading is the most visible action; link-based sharing with expiry is not discoverable.",
+      "cope": "Download → send file. The file is permanent, unmasked and forwardable.",
+      "solve": "Controlled sharing: pack or documents → what's revealed (masked by default) → expiry + purpose → link/QR.",
+      "platform": "Mobile.",
+      "stress": "Same number of taps as download-and-send, with privacy by default.",
+      "goal": "G3",
+      "status": "hypothesis",
+      "evidence": []
+    },
+    {
+      "id": "H6",
+      "title": "Students over-share sensitive data (full Aadhaar number, DOB, address) because they don't know they can avoid it",
+      "why": "Masking is not the default in the share path; recipients' needs are unclear.",
+      "cope": "Send everything 'to be safe'.",
+      "solve": "Aadhaar masked by default; optional fields off by default; summary of what's revealed before creating the link.",
+      "platform": "Mobile and web.",
+      "stress": "None; the safe choice is pre-selected.",
+      "goal": "G3",
+      "status": "hypothesis",
+      "evidence": []
+    },
+    {
+      "id": "H7",
+      "title": "Students don't know who currently has access to their documents",
+      "why": "Shared links and partner-app consents are not visible in one place.",
+      "cope": "They don't track it.",
+      "solve": "Access & consent centre: active/expired links with views and countdown, partner apps, activity, one-tap take back with undo.",
+      "platform": "Mobile and web.",
+      "stress": "Optional screen; no extra steps in the main path.",
+      "goal": "G3",
+      "status": "hypothesis",
+      "evidence": []
+    },
+    {
+      "id": "H8",
+      "title": "Students confuse APAAR ID, ABC ID, NAD and DigiLocker and don't know which goes in which form",
+      "why": "The terms arrived through institutional drives with little explanation.",
+      "cope": "Ask classmates or the academic section; paste the wrong number.",
+      "solve": "Academic hub: APAAR card with copy, credits, linked institution and a plain 'Which ID goes where?' explainer.",
+      "platform": "Mobile.",
+      "stress": "One tap to copy.",
+      "goal": "G1",
+      "status": "hypothesis",
+      "evidence": []
+    },
+    {
+      "id": "H9",
+      "title": "First use feels empty and confusing",
+      "why": "New users don't realise issuer documents can appear automatically; they expect to upload.",
+      "cope": "Upload scans, or abandon after sign-in.",
+      "solve": "First-use auto-discovery: 'We found N documents issued to you' with a staggered reveal before the locker opens.",
+      "platform": "Mobile.",
+      "stress": "One extra celebratory screen, once.",
+      "goal": "G1",
+      "status": "hypothesis",
+      "evidence": []
+    },
+    {
+      "id": "H10",
+      "title": "Students fetch documents on laptops to upload to college, job and visa portals",
+      "why": "Portals are used on laptops; the phone is where DigiLocker lives.",
+      "cope": "Download on phone, send to self, download again on laptop.",
+      "solve": "Responsive web layout with a detail pane and drag-a-document-to-download into the portal's upload box.",
+      "platform": "Desktop web.",
+      "stress": "Removes the phone-to-laptop hop.",
+      "goal": "G1",
+      "status": "hypothesis",
+      "evidence": []
+    }
+  ]
+}
