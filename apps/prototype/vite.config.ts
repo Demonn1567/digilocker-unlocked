@@ -1,0 +1,36 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { VitePWA } from "vite-plugin-pwa";
+import { fileURLToPath, URL } from "node:url";
+
+const base = process.env.PROTOTYPE_BASE ?? "/";
+
+export default defineConfig({
+  base,
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: "autoUpdate",
+      includeAssets: ["favicon.svg", "apple-touch-icon.png"],
+      manifest: {
+        name: "DigiLocker, Unlocked (student concept)",
+        short_name: "Unlocked",
+        description: "Student concept redesign of DigiLocker. Not affiliated with MeitY, NeGD or DigiLocker.",
+        theme_color: "#f8f6f1",
+        background_color: "#f8f6f1",
+        display: "standalone",
+        start_url: base + "m",
+        scope: base,
+        icons: [
+          { src: "icon-192.png", sizes: "192x192", type: "image/png" },
+          { src: "icon-512.png", sizes: "512x512", type: "image/png" },
+          { src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+        ],
+      },
+      workbox: { navigateFallback: base + "index.html", globPatterns: ["**/*.{js,css,html,svg,png,woff2}"] },
+    }),
+  ],
+  resolve: { alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) } },
+});
