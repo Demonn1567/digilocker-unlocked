@@ -1,29 +1,29 @@
 # Seminar speaker notes · 21 slides · ~12 minutes
 
-Speakers: **A** ⟦name⟧ · **B** ⟦name⟧ · **C** ⟦name⟧ · **D** ⟦name⟧. Timings are targets; total ≈ 12:00 + questions. The deck covers the six points Handout 00 requires (marked ①–⑥).
+Speakers: **Krish** (problem, product, implementation) · **Rhea** (research, testing) · **Arsh** (design, growth) · **Sivansh** (flows, new ideas). Timings are targets; total ≈ 12:00 + questions. The deck covers the six points Handout 00 requires (marked ①–⑥).
 
 | # | Slide | Who | Time | What to say (key points, not a script to read) |
 |---|---|---|---|---|
-| 1 | Title | A | 0:20 | Team, course, one line: "a usability redesign of India's document wallet". Point at the disclaimer: student concept, not affiliated. |
-| 2 | 9:04 pm | A | 0:45 | Cold open. Let the time sit for a beat. "Raise your hand if you've ever sent your Aadhaar as a PDF on WhatsApp." Then the pain: five downloads, permanent exposure, Class XII missing. |
-| 3 | ① DigiLocker: India's document wallet | A | 0:40 | Issuers push, requesters pull with consent; launched 1 Jul 2015 by MeitY/NeGD. Cards are our abstraction, not real ID layouts. |
-| 4 | ② Why we should care | A | 0:40 | 70+ crore users (home page), 5,437 document types (MeitY in Rajya Sabha, Jul 2026), Rule 9A legal parity. "Every student in this room has been pushed through it." |
-| 5 | ③ What's good | B | 0:40 | Be fair: issuer-verified, legally valid, free, an ecosystem. We're fixing usability, not the idea. |
-| 6 | ④ Limitations | B | 0:50 | Six pain points as hypotheses. Say honestly which are validated by our research so far (badge on each card). |
-| 7 | Personas | B | 0:40 | Deadline Applicant vs Paperwork Fresher. Proto-personas, refined after interviews. |
-| 8 | Research | B | 0:40 | Interviews (non-leading, story-based), survey (≥ 40), 10 heuristics. Show the chart if data is in. |
-| 9 | All ten heuristics | C | 0:40 | The sample did four; we did ten with Nielsen severity. Biggest: N9 errors (severity 4). |
-| 10 | Three goals, eight features | C | 0:40 | MVP discipline: < 10 features, each traced to a problem (traceability matrix in the report). |
-| 11 | Calm Authority | C | 0:40 | The guilloché appears only on issuer-sent documents, so trust is visible. 66/66 colour pairs pass AA. |
-| 12 | Before → After · find | C | 0:30 | Issued vs uploaded made structural. |
-| 13 | Before → After · get | D | 0:30 | "Record not found" → what happened, why, what to do. |
-| 14 | W1 flow | D | 0:40 | Five screens: pack → masked → 7 days → link. Same effort as a PDF, far less risk. |
-| 15 | W2 flow | D | 0:40 | Everyday search → suggested board → format help → resolver → seal. |
-| 16 | Before → After · control | D | 0:30 | Access centre: views, expiry, take back + undo. |
-| 17 | ⑤ How we'd implement it | A | 0:50 | Walk the diagram: app ↔ redesign layer ↔ DigiLocker platform (OAuth 2.0 + PKCE, URIs) ↔ issuers / requesters. Name the dependency: structured mismatch reasons from issuers. |
-| 18 | Testing | B | 0:40 | Wizard-of-Oz → two prototype rounds → current-app benchmark; our test mode measures success, time, misclicks, SEQ, SUS. Quote real numbers only. |
-| 19 | Growth | C | 0:30 | Landing page live (URL), "first 500" deal, six channels with UTMs. |
-| 20 | ⑥ New ideas | D | 0:45 | Selective disclosure ("over 18" without DOB), recruiter verify portal (B2B), one-tap admission verification, consent manager. |
+| 1 | Title | Krish | 0:20 | Team, course, one line: "a usability redesign of India's document wallet". Point at the disclaimer: student concept, not affiliated. |
+| 2 | 9:04 pm | Krish | 0:45 | Cold open. Let the time sit for a beat. "Raise your hand if you've ever sent your Aadhaar as a PDF on WhatsApp." Then the pain: five downloads, permanent exposure, Class XII missing. |
+| 3 | ① DigiLocker: India's document wallet | Krish | 0:40 | Issuers push, requesters pull with consent; launched 1 Jul 2015 by MeitY/NeGD. Cards are our abstraction, not real ID layouts. |
+| 4 | ② Why we should care | Krish | 0:40 | 70+ crore users (home page), 5,437 document types (MeitY in Rajya Sabha, Jul 2026), Rule 9A legal parity. "Every student in this room has been pushed through it." |
+| 5 | ③ What's good | Rhea | 0:40 | Be fair: issuer-verified, legally valid, free, an ecosystem. We're fixing usability, not the idea. |
+| 6 | ④ Limitations | Rhea | 0:50 | Six pain points as hypotheses. Say honestly which are validated by our research so far (badge on each card). |
+| 7 | Personas | Rhea | 0:40 | Deadline Applicant vs Paperwork Fresher. Proto-personas, refined after interviews. |
+| 8 | Research | Rhea | 0:40 | Interviews (non-leading, story-based), survey (≥ 40), 10 heuristics. Show the chart if data is in. |
+| 9 | All ten heuristics | Arsh | 0:40 | The sample did four; we did ten with Nielsen severity. Biggest: N9 errors (severity 4). |
+| 10 | Three goals, eight features | Arsh | 0:40 | MVP discipline: < 10 features, each traced to a problem (traceability matrix in the report). |
+| 11 | Calm Authority | Arsh | 0:40 | The guilloché appears only on issuer-sent documents, so trust is visible. 66/66 colour pairs pass AA. |
+| 12 | Before → After · find | Arsh | 0:30 | Issued vs uploaded made structural. |
+| 13 | Before → After · get | Sivansh | 0:30 | "Record not found" → what happened, why, what to do. |
+| 14 | W1 flow | Sivansh | 0:40 | Five screens: pack → masked → 7 days → link. Same effort as a PDF, far less risk. |
+| 15 | W2 flow | Sivansh | 0:40 | Everyday search → suggested board → format help → resolver → seal. |
+| 16 | Before → After · control | Sivansh | 0:30 | Access centre: views, expiry, take back + undo. |
+| 17 | ⑤ How we'd implement it | Krish | 0:50 | Walk the diagram: app ↔ redesign layer ↔ DigiLocker platform (OAuth 2.0 + PKCE, URIs) ↔ issuers / requesters. Name the dependency: structured mismatch reasons from issuers. |
+| 18 | Testing | Rhea | 0:40 | Wizard-of-Oz → two prototype rounds → current-app benchmark; our test mode measures success, time, misclicks, SEQ, SUS. Quote real numbers only. |
+| 19 | Growth | Arsh | 0:30 | Landing page live (URL), "first 500" deal, six channels with UTMs. |
+| 20 | ⑥ New ideas | Sivansh | 0:45 | Selective disclosure ("over 18" without DOB), recruiter verify portal (B2B), one-tap admission verification, consent manager. |
 | 21 | Close | All | 0:20 | Tagline, QR to the prototype: "Try it on your phone now." Questions. |
 
 **Likely questions (prepare answers):**

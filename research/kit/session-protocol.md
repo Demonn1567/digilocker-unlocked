@@ -3,6 +3,8 @@
 Used for **Draft 1 Testing** (Wizard-of-Oz on wireframes), **Draft 3 Testing** and **Draft 4 Testing** (interactive prototype), and the **current-app benchmark**. Test **3–5 participants per round, one at a time**, never in a group.
 
 ## Roles
+Suggested rotation so everyone runs a session: Krish facilitates P1 and P4, Rhea P2 and P5, Arsh P3; Sivansh is wizard/observer throughout (swap freely).
+
 - **Facilitator**: reads the script and the task cards, then stays silent.
 - **Wizard / computer** (Wizard-of-Oz rounds only): changes the screen from `/wire/remote` as the participant "taps".
 - **Observer**: takes notes on the observer sheet (or in `/wire/remote` → Observer notes) and keeps time.

@@ -98,6 +98,15 @@ export const status: ResearchStatus = {
   benchmark: Boolean(benchmark.available),
 };
 
+export function teamNames(): string {
+  const members = team.members as { name: string }[];
+  return members
+    .map(function name(m) {
+      return m.name;
+    })
+    .join(" · ");
+}
+
 export function teamLine(): string | null {
   const members = team.members as { name: string; roll: string }[];
   if (!members || members.length === 0) return null;

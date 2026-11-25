@@ -6,7 +6,7 @@ import { Guilloche } from "@/components/brand/guilloche";
 import { Glyph } from "@/components/brand/wordmark";
 import { DocCard } from "@/components/brand/doc-card";
 import { ananya } from "@/data/profiles";
-import { assumptions, benchmark, contrast, heuristics, metrics, personas, status, survey, team, teamLine, traceability, shot } from "@local/content/data";
+import { assumptions, benchmark, contrast, heuristics, metrics, personas, status, survey, team, teamNames, traceability, shot } from "@local/content/data";
 import currentApp from "@local/content/current-app.json";
 import { PlotFigure } from "@local/components/kit";
 import { Architecture } from "@local/components/architecture";
@@ -85,8 +85,9 @@ function Title(n: number) {
       </div>
       <div className="absolute bottom-[90px] left-[120px] space-y-2 text-[24px] text-on-ink/75">
         <p className="font-semibold text-on-ink">{team.course}</p>
+        <p>{team.institute}</p>
         <p>
-          {team.institute} · {teamLine() ?? "⟦TEAM NAMES⟧"}
+          {teamNames()}
         </p>
         <p className="pt-3 text-[20px] text-on-ink/50">{DISCLAIMER}</p>
       </div>
@@ -596,7 +597,7 @@ function Close(n: number) {
           finally effortless.
         </h2>
         <div className="mt-14 flex items-center gap-10">
-          <div className="rounded-[24px] bg-white p-5">{url ? <QRCodeSVG value={url} size={180} /> : <div className="grid size-[180px] place-items-center text-center font-mono text-[16px] text-warn">⟦ prototype QR ⟧</div>}</div>
+          <div className="rounded-[24px] bg-white p-5">{url ? <QRCodeSVG value={url} size={180} /> : <div className="size-[180px]" />}</div>
           <div className="text-left text-[28px] text-on-ink/80">
             <p className="font-semibold text-on-ink">Try it on your phone.</p>
             <p>Thank you · Questions?</p>

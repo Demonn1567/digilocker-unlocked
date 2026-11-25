@@ -113,18 +113,18 @@ function summary() {
 
 // ─── Demo script + SRT ─────────────────────────────────────────────────────────────────
 const NARRATION = {
-  Title: ["A", "Hi, we're Team ⟦GROUP⟧. This is DigiLocker, Unlocked: a usability redesign of India's document wallet."],
-  "The problem": ["A", "Nine pm. A recruiter needs your documents by morning. Today that means five PDF downloads, your full Aadhaar sent to a stranger, and a Class XII marksheet that isn't even there."],
-  "First use, in under a minute": ["B", "First use. Sign in with your mobile or Aadhaar; the code fills itself from the SMS. Set a PIN, and fingerprint if you like."],
-  "“We found 8 documents issued to you”": ["B", "No empty locker: what issuers sent you is already here."],
-  "Issued or uploaded, at a glance": ["B", "Issued documents carry a seal. Uploads never do."],
-  "Recruiter needs your documents tonight": ["C", "Back to nine pm. One tap on Share a pack. The placement pack is ready; Aadhaar is masked and date of birth and address are off by default. Seven days, purpose labelled, link and QR, done."],
-  "Class XII isn't in DigiLocker": ["C", "Now the missing marksheet. Type '12th', the way you'd say it. We suggest your board and why, and show the exact format, so typing five digits instead of six gets caught before you submit."],
-  "“Record not found” becomes a next step": ["D", "And when the record doesn't match, we don't say 'not found'. We show what happened: the board printed an initial. Then what to do, ranked. Confirm it's you, and the seal stamps it into your locker."],
-  "Your college asks for your APAAR ID": ["D", "College form wants your APAAR ID? One tap to copy, with a plain answer to which ID goes where."],
-  "Take it back, anytime": ["A", "And when you're done sharing, every link is here with its views and time left. Take it back, with undo."],
-  "Every screen, in English or Hindi": ["A", "Every screen also works in Hindi, written the way people speak."],
-  "Web for portal uploads": ["B", "On a laptop, the same locker becomes a grid with a detail pane. Drag a document straight onto a portal's upload box."],
+  Title: ["Krish", "Hi, we're Krish, Rhea, Arsh and Sivansh. This is DigiLocker, Unlocked: a usability redesign of India's document wallet."],
+  "The problem": ["Krish", "Nine pm. A recruiter needs your documents by morning. Today that means five PDF downloads, your full Aadhaar sent to a stranger, and a Class XII marksheet that isn't even there."],
+  "First use, in under a minute": ["Rhea", "First use. Sign in with your mobile or Aadhaar; the code fills itself from the SMS. Set a PIN, and fingerprint if you like."],
+  "“We found 8 documents issued to you”": ["Rhea", "No empty locker: what issuers sent you is already here."],
+  "Issued or uploaded, at a glance": ["Rhea", "Issued documents carry a seal. Uploads never do."],
+  "Recruiter needs your documents tonight": ["Arsh", "Back to nine pm. One tap on Share a pack. The placement pack is ready; Aadhaar is masked and date of birth and address are off by default. Seven days, purpose labelled, link and QR, done."],
+  "Class XII isn't in DigiLocker": ["Arsh", "Now the missing marksheet. Type '12th', the way you'd say it. We suggest your board and why, and show the exact format, so typing five digits instead of six gets caught before you submit."],
+  "“Record not found” becomes a next step": ["Sivansh", "And when the record doesn't match, we don't say 'not found'. We show what happened: the board printed an initial. Then what to do, ranked. Confirm it's you, and the seal stamps it into your locker."],
+  "Your college asks for your APAAR ID": ["Sivansh", "College form wants your APAAR ID? One tap to copy, with a plain answer to which ID goes where."],
+  "Take it back, anytime": ["Krish", "And when you're done sharing, every link is here with its views and time left. Take it back, with undo."],
+  "Every screen, in English or Hindi": ["Krish", "Every screen also works in Hindi, written the way people speak."],
+  "Web for portal uploads": ["Rhea", "On a laptop, the same locker becomes a grid with a detail pane. Drag a document straight onto a portal's upload box."],
   "Thank you": ["All", "Your documents, finally effortless. Try it on your phone from the link. Thank you."],
 };
 
@@ -148,7 +148,7 @@ function demo() {
     return c.title && NARRATION[c.title];
   });
   const md = [GEN, `# Demo narration script · ${mmss(durationSec)} (limit 5:00)\n`];
-  md.push("Speakers: **A** ⟦name⟧ · **B** ⟦name⟧ · **C** ⟦name⟧ · **D** ⟦name⟧. Record the voice-over over `demo.mp4` (QuickTime → File → New Audio Recording, then combine in iMovie/CapCut), or read it live while screen-recording the prototype. Lines are timed to the video. Each fits its segment at a calm ~150 words per minute.\n");
+  md.push("Speakers: **Krish**, **Rhea**, **Arsh**, **Sivansh**. Record the voice-over over `demo.mp4` (QuickTime → File → New Audio Recording, then combine in iMovie/CapCut), or read it live while screen-recording the prototype. Lines are timed to the video. Each fits its segment at a calm ~150 words per minute.\n");
   md.push("| Time | Segment | Speaker | Line |\n|---|---|---|---|");
   const srt = [];
   usable.forEach(function row(c, i) {

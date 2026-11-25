@@ -1,5 +1,5 @@
 {
-  "durationSec": 160,
+  "durationSec": 167,
   "chapters": [
     {
       "at": 0,
@@ -7,62 +7,62 @@
       "title": "Title"
     },
     {
-      "at": 5.897,
+      "at": 6.207,
       "kicker": "Intro",
       "title": "The problem"
     },
     {
-      "at": 22.559,
+      "at": 23.014,
       "kicker": "Onboarding",
       "title": "First use, in under a minute"
     },
     {
-      "at": 52.398,
+      "at": 58.054,
       "kicker": "First use",
       "title": "“We found 8 documents issued to you”"
     },
     {
-      "at": 58.986,
+      "at": 65.223,
       "kicker": "Find",
       "title": "Issued or uploaded, at a glance"
     },
     {
-      "at": 64.34,
+      "at": 70.636,
       "kicker": "W1 · Share with control",
       "title": "Recruiter needs your documents tonight"
     },
     {
-      "at": 80.067,
+      "at": 87.372,
       "kicker": "W2 · Get what's missing",
       "title": "Class XII isn't in DigiLocker"
     },
     {
-      "at": 103.332,
+      "at": 110.369,
       "kicker": "W2 · Mismatch resolver",
       "title": "“Record not found” becomes a next step"
     },
     {
-      "at": 119.169,
+      "at": 126.322,
       "kicker": "W3 · Find & show",
       "title": "Your college asks for your APAAR ID"
     },
     {
-      "at": 128.579,
+      "at": 136.169,
       "kicker": "Control",
       "title": "Take it back, anytime"
     },
     {
-      "at": 136.273,
+      "at": 143.77,
       "kicker": "हिन्दी",
       "title": "Every screen, in English or Hindi"
     },
     {
-      "at": 144.687,
+      "at": 152.266,
       "kicker": "Desktop",
       "title": "Web for portal uploads"
     },
     {
-      "at": 154.772,
+      "at": 161.526,
       "kicker": "Close",
       "title": "Thank you"
     }

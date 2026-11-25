@@ -408,7 +408,8 @@ function Footer() {
         </div>
         <div className="space-y-1 text-[14px] text-ink-2">
           <p className="font-semibold text-ink">Team</p>
-          <p>⟦TEAM NAMES⟧</p>
+          <p>Krish Sharma · Rhea Singhal</p>
+          <p>Arsh Chatrath · Sivansh Satpathy</p>
           <p>
             <a href={PROTOTYPE_URL} className="underline underline-offset-4 hover:text-ink">
               Interactive prototype

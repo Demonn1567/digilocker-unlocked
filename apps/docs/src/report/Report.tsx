@@ -6,7 +6,7 @@ import { Guilloche } from "@/components/brand/guilloche";
 import { Glyph } from "@/components/brand/wordmark";
 import { DocCard } from "@/components/brand/doc-card";
 import { ananya } from "@/data/profiles";
-import { type RoundMetrics, assumptions, affinity, benchmark, changelog, contrast, heuristics, metrics, personas, sources, status, survey, team, teamLine, traceability, shot } from "@local/content/data";
+import { type RoundMetrics, assumptions, affinity, benchmark, changelog, contrast, heuristics, metrics, personas, sources, status, survey, team, traceability, shot } from "@local/content/data";
 import currentApp from "@local/content/current-app.json";
 import { DataNeeded, Monogram, Phone, PlotFigure, Tag } from "@local/components/kit";
 import { Architecture } from "@local/components/architecture";
@@ -18,8 +18,8 @@ interface PageDef {
 }
 
 const DISCLAIMER = "Student concept redesign · not affiliated with MeitY, NeGD or DigiLocker";
-const PROTOTYPE = team.prototypeUrl ?? "⟦PROTOTYPE URL⟧";
-const LANDING = team.landingUrl ?? "⟦LANDING URL⟧";
+const PROTOTYPE = team.prototypeUrl ?? "";
+const LANDING = team.landingUrl ?? "";
 
 type Hypothesis = (typeof assumptions.hypotheses)[number];
 type Persona = (typeof personas.personas)[number];
@@ -37,7 +37,6 @@ function statusChip(h: { status: string }) {
 
 // ─── Cover & front matter ───────────────────────────────────────────────────────────────
 function Cover(n: number) {
-  const names = teamLine();
   return (
     <Page number={n} bare>
       <div className="absolute inset-0 bg-ink" />
@@ -66,9 +65,16 @@ function Cover(n: number) {
           <p>{team.date}</p>
         </div>
         <div className="space-y-[1mm]">
-          <p className="font-semibold text-on-ink">Team {team.group ?? "⟦GROUP⟧"}</p>
-          <p>{names ?? "⟦TEAM NAMES / ROLL NOS⟧"}</p>
-          <p>Instructor: {team.instructor ?? "⟦INSTRUCTOR⟧"}</p>
+          <p className="font-semibold text-on-ink">{team.group ? `Team ${team.group}` : "Submitted by"}</p>
+          {(team.members as { name: string; roll: string }[]).map(function member(m) {
+            return (
+              <p key={m.roll} className="flex justify-between gap-[4mm]">
+                <span>{m.name}</span>
+                <span className="font-mono text-on-ink/70 tabular">{m.roll}</span>
+              </p>
+            );
+          })}
+          {team.instructor ? <p className="pt-[1mm]">Submitted to: {team.instructor}</p> : null}
           <p className="pt-[2mm] text-[8pt] text-on-ink/60">{DISCLAIMER}</p>
         </div>
       </div>

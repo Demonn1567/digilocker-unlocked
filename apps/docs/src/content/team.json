@@ -1,11 +1,32 @@
 {
-  "$note": "Fill in before final export (docs/DATA_NEEDED.md D-TEAM-1). Leave a value as null to keep the visible placeholder.",
+  "$note": "Team details. group and instructor are optional: when null the line is omitted (never a placeholder).",
   "group": null,
   "department": "Department of Computer Science and Engineering",
   "institute": "Thapar Institute of Engineering & Technology, Patiala",
   "course": "UCT701 · Usability Design of Software Applications",
   "instructor": null,
-  "members": [],
+  "members": [
+    {
+      "name": "Krish Sharma",
+      "roll": "102318025",
+      "role": "A"
+    },
+    {
+      "name": "Rhea Singhal",
+      "roll": "102318040",
+      "role": "B"
+    },
+    {
+      "name": "Arsh Chatrath",
+      "roll": "102318063",
+      "role": "C"
+    },
+    {
+      "name": "Sivansh Satpathy",
+      "roll": "102318066",
+      "role": "D"
+    }
+  ],
   "prototypeUrl": "https://demonn1567.github.io/digilocker-unlocked-site/app/m",
   "landingUrl": "https://demonn1567.github.io/digilocker-unlocked-site/",
   "date": "December 2026"
