@@ -9,6 +9,7 @@ import { AccessScreen } from "@/screens/access";
 import { AcademicScreen } from "@/screens/academic";
 import { NotificationsScreen, SettingsScreen, HelpScreen } from "@/screens/misc";
 import { HubPage } from "@/pages/hub";
+import { WireBoard, WireFlows, Sitemap, WireSingle, WozViewer, WozRemote } from "@/wire/pages";
 import { DesktopShell, DesktopLocker, DesktopGet, DesktopAccess, DesktopAcademic, DesktopSettings } from "@/desktop/desktop";
 
 function Placeholder() {
@@ -53,6 +54,14 @@ export const router = createBrowserRouter(
         { path: "settings", element: <DesktopSettings /> },
       ],
     },
+    { path: "/wire", element: <Navigate to="/wire/draft-1" replace /> },
+    { path: "/wire/draft-1", element: <WireBoard draft={1} /> },
+    { path: "/wire/draft-2", element: <WireBoard draft={2} /> },
+    { path: "/wire/flows/:draft", element: <WireFlows /> },
+    { path: "/wire/sitemap", element: <Sitemap /> },
+    { path: "/wire/screen/:draft/:id", element: <WireSingle /> },
+    { path: "/wire/test", element: <WozViewer /> },
+    { path: "/wire/remote", element: <WozRemote /> },
     { path: "*", element: <Navigate to="/" replace /> },
   ],
   { basename: import.meta.env.BASE_URL.replace(/\/$/, "") || "/" },
