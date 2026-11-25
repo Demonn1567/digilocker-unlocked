@@ -18,6 +18,7 @@ import { useL, useLang, useT } from "@/i18n";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { emit } from "@/lib/events";
+import { useBasePath } from "@/lib/base-path";
 
 export function shareStatsFor(docId: string, shares: { docIds: string[]; expiresAt: number; revokedAt?: number }[]) {
   let total = 0;
@@ -88,6 +89,7 @@ export function DocumentBody({ doc, compact }: { doc: Doc; compact?: boolean }) 
     return s.openShare;
   });
   const [qrOpen, setQrOpen] = useState(false);
+  const base = useBasePath();
   const stats = shareStatsFor(doc.id, shares);
 
   function share() {
@@ -106,7 +108,7 @@ export function DocumentBody({ doc, compact }: { doc: Doc; compact?: boolean }) 
     toggleOffline(doc.id);
   }
   function manage() {
-    navigate("/m/access");
+    navigate(`${base}/access`);
   }
 
   function renderField(field: Doc["fields"][number]) {

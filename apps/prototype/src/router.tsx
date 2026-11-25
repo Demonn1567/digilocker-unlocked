@@ -9,6 +9,7 @@ import { AccessScreen } from "@/screens/access";
 import { AcademicScreen } from "@/screens/academic";
 import { NotificationsScreen, SettingsScreen, HelpScreen } from "@/screens/misc";
 import { HubPage } from "@/pages/hub";
+import { DesktopShell, DesktopLocker, DesktopGet, DesktopAccess, DesktopAcademic, DesktopSettings } from "@/desktop/desktop";
 
 function Placeholder() {
   return <div className="p-6 text-ink-2">Coming next</div>;
@@ -38,6 +39,18 @@ export const router = createBrowserRouter(
         { path: "settings", element: <SettingsScreen /> },
         { path: "help", element: <HelpScreen /> },
         { path: "*", element: <Placeholder /> },
+      ],
+    },
+    {
+      path: "/d",
+      element: <DesktopShell />,
+      children: [
+        { index: true, element: <DesktopLocker /> },
+        { path: "doc/:id", element: <DesktopLocker /> },
+        { path: "get", element: <DesktopGet /> },
+        { path: "access", element: <DesktopAccess /> },
+        { path: "academic", element: <DesktopAcademic /> },
+        { path: "settings", element: <DesktopSettings /> },
       ],
     },
     { path: "*", element: <Navigate to="/" replace /> },

@@ -52,7 +52,7 @@ export function DocCard({ doc, size = "full", layoutId, className, showId = true
   return (
     <motion.div
       layoutId={layoutId}
-      className={cn("relative isolate flex flex-col justify-between overflow-hidden rounded-card p-5 text-on-stock shadow-card", dim && "opacity-55 grayscale-[0.4]", className)}
+      className={cn("@container relative isolate flex flex-col justify-between overflow-hidden rounded-card p-5 text-on-stock shadow-card", dim && "opacity-55 grayscale-[0.4]", className)}
       style={{ height, backgroundColor: `var(--cat-${doc.category}-stock)` }}
     >
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_100%_0%,oklch(1_0_0/0.10),transparent_60%)]" />
@@ -75,7 +75,7 @@ export function DocCard({ doc, size = "full", layoutId, className, showId = true
         )}
         <span className="flex shrink-0 items-center gap-1.5 text-caption font-medium">
           <MiniSeal className="text-on-stock" />
-          {t("status.issued")}
+          <span className="sr-only @[330px]:not-sr-only">{t("status.issued")}</span>
         </span>
       </div>
     </motion.div>
