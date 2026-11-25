@@ -35,3 +35,7 @@ Each entry: the decision, the alternatives we considered, and the evidence or pr
 **D-16 · Repository is private.** The course handouts are the instructor's material and research data can contain participants' words. Publishing the landing page publicly therefore needs either a public site-only repository or another host (see the README "Deploy" section).
 
 **D-17 · TypeScript 6.0.3 rather than 7.0.2.** typescript-eslint supports only `<6.1`. Linting the team code-style rule matters more than the newest compiler.
+
+**D-18 · Hosting: a separate public site repo.** The source repo stays private (it holds the instructor's handouts and, later, participants' words). `pnpm deploy` builds the prerendered landing page plus the prototype under `/app/` and pushes only those static files to the public repo `Demonn1567/digilocker-unlocked-site`, which GitHub Pages serves. CI (`.github/workflows/ci.yml`) checks tokens, types, lint and end-to-end tests on every push.
+
+**D-19 · Performance work that kept the design intact.** Large decorative guilloché patterns are pre-rendered to SVG and used as CSS masks (still token-coloured); card patterns are drawn in idle time with a fade, cached, and sampled according to their size; the landing page is prerendered and hydrated; prototype routes are code-split, with the next flows prefetched in idle time. Result: landing 96–100 mobile, 100 desktop (docs/QA.md).
