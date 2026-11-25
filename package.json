@@ -1,0 +1,33 @@
+{
+  "name": "digilocker-unlocked",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.20.0",
+  "scripts": {
+    "dev": "pnpm --filter prototype dev",
+    "dev:landing": "pnpm --filter landing dev",
+    "dev:docs": "pnpm --filter docs dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "tokens:check": "node packages/design-tokens/scripts/check-contrast.mjs",
+    "research": "node scripts/ingest-research.mjs",
+    "test:e2e": "playwright test",
+    "shots": "playwright test tests/screenshots.spec.ts",
+    "build:docs": "node scripts/build-docs.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.7",
+    "culori": "^4.0.2",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "lighthouse": "^13.6.0",
+    "prettier": "^3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

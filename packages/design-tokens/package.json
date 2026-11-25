@@ -1,0 +1,8 @@
+{
+  "name": "@dlu/design-tokens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { "./tokens.css": "./src/tokens.css", "./guilloche": "./src/guilloche.ts", ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json" }
+}

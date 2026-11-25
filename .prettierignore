@@ -1,0 +1,5 @@
+dist
+node_modules
+deliverables
+docs/brief
+pnpm-lock.yaml
