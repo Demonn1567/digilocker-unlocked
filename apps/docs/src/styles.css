@@ -1,0 +1,77 @@
+@import "tailwindcss";
+@import "../../../packages/design-tokens/src/tokens.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/noto-sans-devanagari";
+
+@source "../../prototype/src/components";
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: #d9d6cf;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
+.fade-left-mask {
+  mask-image: linear-gradient(to right, transparent 0%, transparent 22%, black 62%);
+}
+
+/* A4 report pages */
+.page {
+  width: 210mm;
+  height: 297mm;
+  margin: 12mm auto;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 30px rgb(0 0 0 / 0.18);
+  break-after: page;
+}
+
+/* 1920×1080 slides */
+.slide {
+  width: 1920px;
+  height: 1080px;
+  margin: 24px auto;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 30px rgb(0 0 0 / 0.18);
+  break-after: page;
+}
+
+@media print {
+  body {
+    background: none;
+  }
+  .page,
+  .slide {
+    margin: 0;
+    box-shadow: none;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Observable Plot defaults in our type */
+figure.plot svg,
+.plot svg {
+  font-family: var(--font-sans);
+  overflow: visible;
+}

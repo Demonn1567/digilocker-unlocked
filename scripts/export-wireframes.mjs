@@ -35,7 +35,7 @@ await withBrowser(async function run(browser) {
     await page.goto(`${BASE}/wire/sitemap`, { waitUntil: "networkidle" });
     await page.waitForTimeout(800);
     const sitemapPath = join(designDir, "00-sitemap.png");
-    await page.screenshot({ path: sitemapPath });
+    await page.locator("[data-sitemap]").screenshot({ path: sitemapPath });
     await imagesToPdf(browser, [{ path: sitemapPath, caption: "Sitemap" }, ...annotated], join(designDir, `Draft ${draft}a - wireframes.pdf`), `Draft ${draft}a · Wireframes`);
 
     const flowShots = [];

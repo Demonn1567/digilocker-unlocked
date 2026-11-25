@@ -1,0 +1,12 @@
+{
+  "$note": "Fill in before final export (docs/DATA_NEEDED.md D-TEAM-1). Leave a value as null to keep the visible placeholder.",
+  "group": null,
+  "department": "Department of Computer Science and Engineering",
+  "institute": "Thapar Institute of Engineering & Technology, Patiala",
+  "course": "UCT701 · Usability Design of Software Applications",
+  "instructor": null,
+  "members": [],
+  "prototypeUrl": null,
+  "landingUrl": null,
+  "date": "December 2026"
+}
