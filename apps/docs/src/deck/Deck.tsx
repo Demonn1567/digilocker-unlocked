@@ -87,7 +87,7 @@ function Title(n: number) {
         <p className="font-semibold text-on-ink">{team.course}</p>
         <p>{team.institute}</p>
         <p>
-          {teamNames()}
+          Team {team.group} · {teamNames()}
         </p>
         <p className="pt-3 text-[20px] text-on-ink/50">{DISCLAIMER}</p>
       </div>

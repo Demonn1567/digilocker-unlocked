@@ -537,7 +537,7 @@ function Success({ doc, issuer, basePath }: { doc: Doc; issuer: IssuerOption; ba
     openShare({ docIds: [doc.id] });
   }
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
       <div className="flex flex-col items-center px-6 pt-6 text-center" aria-live="polite">
         <SealStamp seed={issuer.id} />
         <h1 className="mt-5 text-title1 font-semibold tracking-tight">{t("get.successTitle")}</h1>

@@ -407,7 +407,7 @@ function Footer() {
           <p className="text-[14px] text-ink-2 text-pretty">{DISCLAIMER}. DigiLocker is a platform of the Government of India; this is an independent student concept for the UCT701 Usability Design of Software Applications course, Thapar Institute of Engineering &amp; Technology.</p>
         </div>
         <div className="space-y-1 text-[14px] text-ink-2">
-          <p className="font-semibold text-ink">Team</p>
+          <p className="font-semibold text-ink">Team CSBS2</p>
           <p>Krish Sharma · Rhea Singhal</p>
           <p>Arsh Chatrath · Sivansh Satpathy</p>
           <p>

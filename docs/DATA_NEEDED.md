@@ -50,7 +50,7 @@ Work through it in this order. Each step feeds the next.
 | ID | What | Where |
 |---|---|---|
 | D-VO-1 | Record narration over `deliverables/Final/demo.mp4` using `DEMO_SCRIPT.md` (or read it live while screen-recording) | `deliverables/Final/` |
-| D-TEAM-1 | ✓ Team names + roll numbers added. Optional: group number and instructor name (lines are hidden until set) | `apps/docs/src/content/team.json` |
+| D-TEAM-1 | ✓ Team names + roll numbers added. Group CSBS2 added. Optional: instructor name (lines are hidden until set) | `apps/docs/src/content/team.json` |
 | D-TEAM-2 | ✓ Submitter set to Krish Sharma (change if needed) | `deliverables/SUBMISSION.md` |
 | D-ELLY | Each member ticks "read" for the Elly case study | `deliverables/Written Answers/M0.md` §0c |
 | D-FORM | Formspree (or Tally) form endpoint for the landing-page sign-up | `apps/landing/.env` → `VITE_FORM_ENDPOINT=` (see `apps/landing/.env.example`) |

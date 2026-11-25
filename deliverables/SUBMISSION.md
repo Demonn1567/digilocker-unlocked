@@ -1,6 +1,6 @@
 # Submission
 
-Only **one** team member submits on behalf of the team (Handout 00). Submitter: **Krish Sharma (102318025)** on behalf of Krish Sharma, Rhea Singhal, Arsh Chatrath and Sivansh Satpathy.
+Only **one** team member submits on behalf of the team (Handout 00). Submitter: **Krish Sharma (102318025)** on behalf of Group CSBS2: Krish Sharma, Rhea Singhal, Arsh Chatrath and Sivansh Satpathy.
 
 Checklist (Handout 00 final checklist):
 - [ ] Written answers for six milestones: `Written Answers/M1.md, M2.md, M3.md, M4.md, M10.md, M11.md` (+ M0, M5-9 summary)

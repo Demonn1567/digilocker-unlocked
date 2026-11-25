@@ -163,7 +163,7 @@ export function WelcomeScreen() {
     );
   }
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
       <div className="flex h-13 items-center justify-between px-5">
         <Wordmark size="sm" />
         <Button variant="ghost" size="sm" onClick={goSignIn}>
@@ -252,7 +252,7 @@ export function SignInScreen() {
     navigate("/m/otp");
   }
   return (
-    <form onSubmit={submit} className="flex flex-1 flex-col">
+    <form onSubmit={submit} className="flex min-h-0 flex-1 flex-col overflow-y-auto">
       <TopBar />
       <div className="flex-1 px-6 pt-2">
         <h1 className="text-title1 font-semibold tracking-tight">{t("signin.title")}</h1>
@@ -378,7 +378,7 @@ export function OtpScreen({ next = "/m/pin" }: { next?: string }) {
   }
 
   return (
-    <form onSubmit={verify} className="flex flex-1 flex-col">
+    <form onSubmit={verify} className="flex min-h-0 flex-1 flex-col overflow-y-auto">
       <TopBar />
       <div className="flex-1 px-6 pt-2">
         <h1 className="text-title1 font-semibold tracking-tight">{t("otp.title")}</h1>
@@ -481,7 +481,7 @@ export function SetPinScreen() {
   }
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
       <TopBar />
       <div className="px-6 pt-2 text-center">
         <AnimatePresence mode="wait">
@@ -514,7 +514,7 @@ export function BiometricScreen() {
     navigate("/m/discovery");
   }
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
       <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
         <div className="relative grid size-40 place-items-center">
           <Guilloche seed="bio" variant="rosette" width={160} height={160} color="var(--seal)" opacity={0.3} rings={12} className="absolute inset-0 size-full" />
@@ -587,7 +587,7 @@ export function DiscoveryScreen() {
   }
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="flex min-h-0 flex-1 flex-col">
       <AnimatePresence mode="wait">
         {!found ? (
           <motion.div key="searching" exit={{ opacity: 0 }} className="flex flex-1 flex-col items-center justify-center px-8 text-center" aria-live="polite">

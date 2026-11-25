@@ -1,6 +1,6 @@
 {
   "$note": "Team details. group and instructor are optional: when null the line is omitted (never a placeholder).",
-  "group": null,
+  "group": "CSBS2",
   "department": "Department of Computer Science and Engineering",
   "institute": "Thapar Institute of Engineering & Technology, Patiala",
   "course": "UCT701 · Usability Design of Software Applications",
