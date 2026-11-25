@@ -72,6 +72,18 @@
     --danger-soft: oklch(0.29 0.06 27);
     --focus: oklch(0.74 0.14 268);
     --outline: oklch(0.58 0.014 262);
+    --cat-identity-tint: oklch(0.3 0.045 258);
+    --cat-identity-deep: oklch(0.84 0.09 258);
+    --cat-education-tint: oklch(0.3 0.045 62);
+    --cat-education-deep: oklch(0.84 0.09 62);
+    --cat-vehicle-tint: oklch(0.3 0.045 205);
+    --cat-vehicle-deep: oklch(0.84 0.09 205);
+    --cat-finance-tint: oklch(0.3 0.045 322);
+    --cat-finance-deep: oklch(0.84 0.09 322);
+    --cat-health-tint: oklch(0.3 0.045 18);
+    --cat-health-deep: oklch(0.84 0.09 18);
+    --cat-other-tint: oklch(0.3 0.01 262);
+    --cat-other-deep: oklch(0.84 0.02 262);
   }
 }
 
@@ -100,6 +112,18 @@
   --danger-soft: oklch(0.29 0.06 27);
   --focus: oklch(0.74 0.14 268);
   --outline: oklch(0.58 0.014 262);
+  --cat-identity-tint: oklch(0.3 0.045 258);
+  --cat-identity-deep: oklch(0.84 0.09 258);
+  --cat-education-tint: oklch(0.3 0.045 62);
+  --cat-education-deep: oklch(0.84 0.09 62);
+  --cat-vehicle-tint: oklch(0.3 0.045 205);
+  --cat-vehicle-deep: oklch(0.84 0.09 205);
+  --cat-finance-tint: oklch(0.3 0.045 322);
+  --cat-finance-deep: oklch(0.84 0.09 322);
+  --cat-health-tint: oklch(0.3 0.045 18);
+  --cat-health-deep: oklch(0.84 0.09 18);
+  --cat-other-tint: oklch(0.3 0.01 262);
+  --cat-other-deep: oklch(0.84 0.02 262);
 }
 
 @theme inline {

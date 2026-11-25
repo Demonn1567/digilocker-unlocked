@@ -34,6 +34,17 @@ function categoryLines() {
   return lines.join("\n");
 }
 
+// In dark mode, category tints become deep washes and "deep" becomes a light accent.
+function darkCategoryLines(indent) {
+  const lines = [];
+  for (const [name, c] of Object.entries(tokens.category)) {
+    const chroma = name === "other" ? 0.01 : 0.045;
+    lines.push(`${indent}  --cat-${name}-tint: oklch(0.3 ${chroma} ${c.hue});`);
+    lines.push(`${indent}  --cat-${name}-deep: oklch(0.84 ${chroma * 2} ${c.hue});`);
+  }
+  return lines.join("\n");
+}
+
 function themeLines() {
   const lines = [];
   for (const name of Object.keys(tokens.color.light)) {
@@ -75,12 +86,14 @@ ${categoryLines()}
   :root:not([data-theme="light"]) {
     color-scheme: dark;
 ${cssVarLines(tokens.color.dark, "  ")}
+${darkCategoryLines("  ")}
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 ${cssVarLines(tokens.color.dark, "")}
+${darkCategoryLines("")}
 }
 
 @theme inline {

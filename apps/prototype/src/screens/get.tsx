@@ -244,7 +244,7 @@ function StepDetails({ entry, details, setDetails, suggestedYear }: { entry: Cat
           mono
           inputMode={spec.inputMode}
           maxLength={spec.maxLength}
-          placeholder={spec.example}
+          placeholder={`${lang === "hi" ? "जैसे" : "e.g."} ${spec.example}`}
           value={value}
           onChange={change}
           onBlur={blur}

@@ -88,6 +88,15 @@ function replaceDoc(docs: Doc[], id: string, patch: Partial<Doc>): Doc[] {
   return next;
 }
 
+function readInitialTheme(): ThemeChoice {
+  try {
+    const saved = localStorage.getItem("dlu.theme");
+    return saved === "light" || saved === "dark" ? saved : "system";
+  } catch {
+    return "system";
+  }
+}
+
 function readInitialLang(): Lang {
   try {
     const saved = localStorage.getItem("dlu.lang");
@@ -106,7 +115,7 @@ export const useApp = create<AppState>(function createAppStore(set, get) {
     profileKey: "ananya",
     profile: cloneProfile("ananya"),
     lang: readInitialLang(),
-    theme: "system",
+    theme: readInitialTheme(),
     stage: "ready",
     locked: false,
     online: true,
@@ -123,6 +132,11 @@ export const useApp = create<AppState>(function createAppStore(set, get) {
       set({ lang });
     },
     setTheme(theme) {
+      try {
+        localStorage.setItem("dlu.theme", theme);
+      } catch {
+        // Storage can be unavailable; the choice still applies for this session.
+      }
       set({ theme });
     },
     setStage(stage) {
