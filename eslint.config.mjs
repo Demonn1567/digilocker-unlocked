@@ -18,7 +18,7 @@ export default tseslint.config(
   {
     files: ["**/*.{ts,tsx,mjs,js}"],
     plugins: { "react-hooks": reactHooks },
-    languageOptions: { globals: { window: "readonly", document: "readonly", console: "readonly", process: "readonly", localStorage: "readonly", navigator: "readonly", setTimeout: "readonly", clearTimeout: "readonly", setInterval: "readonly", clearInterval: "readonly", URL: "readonly" } },
+    languageOptions: { globals: { window: "readonly", document: "readonly", console: "readonly", process: "readonly", localStorage: "readonly", navigator: "readonly", fetch: "readonly", setTimeout: "readonly", clearTimeout: "readonly", setInterval: "readonly", clearInterval: "readonly", URL: "readonly" } },
     rules: {
       ...reactHooks.configs.recommended.rules,
       ...noArrows,

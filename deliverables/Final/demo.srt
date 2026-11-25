@@ -1,0 +1,51 @@
+1
+00:00:00,300 --> 00:00:05,697
+Hi, we're Team ⟦GROUP⟧. This is DigiLocker, Unlocked: a usability redesign of India's document wallet.
+
+2
+00:00:06,197 --> 00:00:22,359
+Nine pm. A recruiter needs your documents by morning. Today that means five PDF downloads, your full Aadhaar sent to a stranger, and a Class XII marksheet that isn't even there.
+
+3
+00:00:22,859 --> 00:00:52,198
+First use. Sign in with your mobile or Aadhaar; the code fills itself from the SMS. Set a PIN, and fingerprint if you like.
+
+4
+00:00:52,698 --> 00:00:58,786
+No empty locker: what issuers sent you is already here.
+
+5
+00:00:59,286 --> 00:01:04,140
+Issued documents carry a seal. Uploads never do.
+
+6
+00:01:04,640 --> 00:01:19,867
+Back to nine pm. One tap on Share a pack. The placement pack is ready; Aadhaar is masked and date of birth and address are off by default. Seven days, purpose labelled, link and QR, done.
+
+7
+00:01:20,367 --> 00:01:43,132
+Now the missing marksheet. Type '12th', the way you'd say it. We suggest your board and why, and show the exact format, so typing five digits instead of six gets caught before you submit.
+
+8
+00:01:43,632 --> 00:01:58,969
+And when the record doesn't match, we don't say 'not found'. We show what happened: the board printed an initial. Then what to do, ranked. Confirm it's you, and the seal stamps it into your locker.
+
+9
+00:01:59,469 --> 00:02:08,379
+College form wants your APAAR ID? One tap to copy, with a plain answer to which ID goes where.
+
+10
+00:02:08,879 --> 00:02:16,073
+And when you're done sharing, every link is here with its views and time left. Take it back, with undo.
+
+11
+00:02:16,573 --> 00:02:24,487
+Every screen also works in Hindi, written the way people speak.
+
+12
+00:02:24,987 --> 00:02:34,572
+On a laptop, the same locker becomes a grid with a detail pane. Drag a document straight onto a portal's upload box.
+
+13
+00:02:35,072 --> 00:02:39,800
+Your documents, finally effortless. Try it on your phone from the link. Thank you.

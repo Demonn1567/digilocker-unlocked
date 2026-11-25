@@ -73,6 +73,22 @@ function LazyShareSheet() {
   );
 }
 
+// After the first screen settles, quietly fetch the flows people use next so the first tap on
+// Share, Get or Search is instant.
+function usePrefetchFlows() {
+  useEffect(function prefetch() {
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    function load() {
+      void import("@/screens/share");
+      void import("@/screens/get");
+      void import("@/screens/search");
+      void import("@/screens/document");
+    }
+    if (w.requestIdleCallback) w.requestIdleCallback(load);
+    else window.setTimeout(load, 1500);
+  }, []);
+}
+
 export function MobileShell() {
   const phone = useIsPhone();
   const location = useLocation();
@@ -85,6 +101,7 @@ export function MobileShell() {
   const heatmap = params.has("heatmap");
   useAutoLock();
   useScreenViews();
+  usePrefetchFlows();
   useTapLogger(screenEl);
   const onboarding = ONBOARDING.test(location.pathname);
   const showTabs = tabPaths.includes(location.pathname);
