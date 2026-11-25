@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Outlet, useLocation } from "react-router";
+import { Outlet, useLocation, useSearchParams } from "react-router";
 import { useApp } from "@/store/app-store";
 import { PortalContainerContext } from "@/components/ui/portal";
 import { OfflineBanner } from "@/components/ui/states";
@@ -10,7 +10,7 @@ import { TabBar, tabPaths } from "./tab-bar";
 import { useIsPhone } from "./use-media";
 import { ShareSheet } from "@/screens/share";
 import { LockScreen } from "@/screens/lock";
-import { TestSidePanel } from "@/test/test-panel";
+import { TestPhoneOverlay, TestSidePanel, useTapLogger } from "@/test/test-panel";
 import { useScreenState } from "@/lib/screen-state";
 import { emit } from "@/lib/events";
 
@@ -62,8 +62,11 @@ export function MobileShell() {
   const online = useApp(function select(s) {
     return s.online;
   });
+  const [params] = useSearchParams();
+  const heatmap = params.has("heatmap");
   useAutoLock();
   useScreenViews();
+  useTapLogger(screenEl);
   const onboarding = ONBOARDING.test(location.pathname);
   const showTabs = tabPaths.includes(location.pathname);
   const offline = !online || screenState === "offline";
@@ -71,7 +74,7 @@ export function MobileShell() {
   const screen = (
     <PortalContainerContext.Provider value={screenEl}>
       <div ref={setScreenEl} data-screen-root className="relative flex h-full flex-col overflow-hidden bg-paper" style={{ transform: "translateZ(0)" }}>
-        {phone ? <div className="h-[env(safe-area-inset-top)] shrink-0" /> : <StatusBar />}
+        {phone && !heatmap ? <div className="h-[env(safe-area-inset-top)] shrink-0" /> : <StatusBar />}
         {offline && !onboarding ? <OfflineBanner /> : null}
         <main className="relative flex min-h-0 flex-1 flex-col" key={location.pathname.startsWith("/m/get") ? "get" : location.pathname}>
           <Outlet />
@@ -80,6 +83,7 @@ export function MobileShell() {
         <ShareSheet />
         <LockScreen />
         <Toaster />
+        {phone ? <TestPhoneOverlay /> : null}
       </div>
     </PortalContainerContext.Provider>
   );

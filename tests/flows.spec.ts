@@ -6,7 +6,7 @@ async function typePin(page: Page, pin: string) {
   }
 }
 
-test("onboarding: splash → welcome → sign-in → OTP → PIN → biometric → discovery → locker", async ({ page }) => {
+test("onboarding: splash → welcome → sign-in → OTP → PIN → biometric → discovery → locker", async function run1({ page }) {
   await page.goto("/m");
   await expect(page.getByText("Student concept redesign")).toBeVisible();
   await page.waitForURL("**/m/welcome");
@@ -30,7 +30,7 @@ test("onboarding: splash → welcome → sign-in → OTP → PIN → biometric �
   await expect(page.getByText("Pinned")).toBeVisible();
 });
 
-test("W2: Class XII — name mismatch → resolver → confirm → seal", async ({ page }) => {
+test("W2: Class XII — name mismatch → resolver → confirm → seal", async function run2({ page }) {
   await page.goto("/m/home");
   await page.getByRole("button", { name: "Get a document" }).first().click();
   await page.getByRole("button", { name: /Class XII marksheet/ }).click();
@@ -54,7 +54,7 @@ test("W2: Class XII — name mismatch → resolver → confirm → seal", async 
   await expect(page.getByText(/You confirmed it's you/)).toBeVisible();
 });
 
-test("W2 alt: wrong register number → plain-language 'no record' with next steps", async ({ page }) => {
+test("W2 alt: wrong register number → plain-language 'no record' with next steps", async function run3({ page }) {
   await page.goto("/m/get?type=class12");
   await page.getByRole("button", { name: "Continue" }).click();
   await page.getByLabel("Year you passed").fill("2023");
@@ -67,7 +67,7 @@ test("W2 alt: wrong register number → plain-language 'no record' with next ste
   await expect(page.getByLabel("Register number")).toHaveValue("111111");
 });
 
-test("W1: Placement pack → masked Aadhaar → 7-day link → copy", async ({ page }) => {
+test("W1: Placement pack → masked Aadhaar → 7-day link → copy", async function run4({ page }) {
   await page.goto("/m/home");
   await page.getByRole("button", { name: "Share a pack" }).click();
   const sheet = page.getByTestId("share-sheet");
@@ -87,7 +87,7 @@ test("W1: Placement pack → masked Aadhaar → 7-day link → copy", async ({ p
   await page.goto("/m/access");
 });
 
-test("Access: revoke with confirmation, then undo", async ({ page }) => {
+test("Access: revoke with confirmation, then undo", async function run5({ page }) {
   await page.goto("/m/access");
   await page.getByRole("button", { name: "Take back" }).first().click();
   await page.getByRole("button", { name: "Take back access" }).click();
@@ -96,7 +96,7 @@ test("Access: revoke with confirmation, then undo", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Take back" }).first()).toBeVisible();
 });
 
-test("W3: Academic hub → copy APAAR ID", async ({ page }) => {
+test("W3: Academic hub → copy APAAR ID", async function run6({ page }) {
   await page.goto("/m/academic");
   await expect(page.getByText("4521 8830 1176").first()).toBeVisible();
   await page.getByRole("button", { name: "Copy APAAR ID" }).click();
@@ -104,7 +104,7 @@ test("W3: Academic hub → copy APAAR ID", async ({ page }) => {
   await expect(page.getByText("Which ID goes where?")).toBeVisible();
 });
 
-test("Search understands Hindi and everyday words, and offers what you can get", async ({ page }) => {
+test("Search understands Hindi and everyday words, and offers what you can get", async function run7({ page }) {
   await page.goto("/m/search");
   await page.getByPlaceholder("Search, e.g. 12th, licence").fill("दसवीं");
   await expect(page.getByRole("option", { name: /Class X marksheet/ })).toBeVisible();
@@ -116,7 +116,7 @@ test("Search understands Hindi and everyday words, and offers what you can get",
   await expect(page.getByRole("option", { name: /Placement pack/ })).toBeVisible();
 });
 
-test("Language switch to Hindi changes the whole UI", async ({ page }) => {
+test("Language switch to Hindi changes the whole UI", async function run8({ page }) {
   await page.goto("/m/settings");
   await page.getByRole("radio", { name: "हिन्दी" }).click();
   await page.goto("/m/home");

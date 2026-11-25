@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 const out = process.env.SHOT_DIR ?? "test-results/states";
 
-test("capture interactive states", async ({ page }) => {
+test("capture interactive states", async function run1({ page }) {
   await page.goto("/m/home");
   await page.getByRole("button", { name: "Share a pack" }).click();
   const sheet = page.getByTestId("share-sheet");

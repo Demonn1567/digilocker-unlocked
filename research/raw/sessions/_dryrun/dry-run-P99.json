@@ -1,0 +1,112 @@
+{
+  "_note": "DRY RUN by the developer to verify the harness. Not research data. Excluded from all analysis.",
+  "id": "Draft 3 Testing-P99-1795610868601",
+  "participant": "P99",
+  "round": "Draft 3 Testing",
+  "device": "1440x960 desktop",
+  "startedAt": 1795610868601,
+  "tasks": [
+    {
+      "taskId": "T1",
+      "startedAt": 1795610868871,
+      "taps": [
+        {
+          "t": 1795610868935,
+          "x": 103,
+          "y": 230,
+          "path": "/m/home",
+          "target": "Share a pack",
+          "interactive": true
+        },
+        {
+          "t": 1795610869955,
+          "x": 195,
+          "y": 818,
+          "path": "/m/home",
+          "target": "Continue · 4 selected",
+          "interactive": true
+        },
+        {
+          "t": 1795610870001,
+          "x": 240,
+          "y": 818,
+          "path": "/m/home",
+          "target": "Continue",
+          "interactive": true
+        },
+        {
+          "t": 1795610870034,
+          "x": 240,
+          "y": 818,
+          "path": "/m/home",
+          "target": "Create link",
+          "interactive": true
+        }
+      ],
+      "misclicks": 0,
+      "screens": [],
+      "events": [
+        {
+          "t": 1168,
+          "name": "share.created"
+        }
+      ],
+      "endedAt": 1795610870039,
+      "outcome": "success",
+      "seq": 6
+    },
+    {
+      "taskId": "T3",
+      "startedAt": 1795610872487,
+      "taps": [
+        {
+          "t": 1795610872534,
+          "x": 335,
+          "y": 816,
+          "path": "/m/home",
+          "target": "Academic",
+          "interactive": true
+        },
+        {
+          "t": 1795610872652,
+          "x": 195,
+          "y": 312,
+          "path": "/m/academic",
+          "target": "Copy APAAR ID",
+          "interactive": true
+        }
+      ],
+      "misclicks": 0,
+      "screens": [
+        "/m/academic"
+      ],
+      "events": [
+        {
+          "t": 111,
+          "name": "screen.view"
+        },
+        {
+          "t": 179,
+          "name": "id.copied"
+        }
+      ],
+      "endedAt": 1795610872666,
+      "outcome": "success",
+      "seq": 7
+    }
+  ],
+  "notes": "",
+  "sus": [
+    4,
+    2,
+    5,
+    1,
+    4,
+    2,
+    5,
+    1,
+    4,
+    2
+  ],
+  "endedAt": 1795610873085
+}
