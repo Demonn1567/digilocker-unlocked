@@ -140,8 +140,18 @@ await tap(page, page.getByRole("button", { name: "Share a pack" }), 1800);
 await tap(page, page.getByRole("button", { name: /Continue · 4 selected/ }), 2200);
 await tap(page, page.getByRole("button", { name: "Continue" }), 2000);
 await tap(page, page.getByRole("button", { name: "Create link" }), 2600);
+await page.getByText("Live link").waitFor({ timeout: 15000 }).catch(function offline() {});
+const shareCode = ((await page.getByTestId("share-link").textContent()) ?? "").trim().slice(-9);
 await tap(page, page.getByRole("button", { name: "Copy link" }), 1800);
-await tap(page, page.getByRole("button", { name: "Done" }), 1000);
+await tap(page, page.getByRole("button", { name: "Done" }), 800);
+
+// What the recruiter sees, on their own device.
+await page.goto(`${PROTO}/s/${shareCode}`, { waitUntil: "networkidle" });
+await caption(page, "W1 · On the recruiter's phone", "Only what you chose to show", "Aadhaar masked, date of birth and address hidden, expiry counting down.");
+await pause(page, 3200);
+await page.mouse.move(960, 600);
+await page.mouse.wheel(0, 520);
+await pause(page, 2600);
 
 // ── W2: get what's missing ─────────────────────────────────────────────────────────────
 await caption(page, "W2 · Get what's missing", "Class XII isn't in DigiLocker", "Everyday words, a suggested board, the exact format, and a real explanation when it fails.");
@@ -184,7 +194,10 @@ await pause(page, 2600);
 await caption(page, "Control", "Take it back, anytime", "Every link with its views and time left. Revoke, with undo.");
 await tap(page, page.getByRole("link", { name: "Access" }), 1600);
 await tap(page, page.getByRole("button", { name: "Take back" }), 1600);
-await tap(page, page.getByRole("button", { name: "Take back access" }), 2400);
+await tap(page, page.getByRole("button", { name: "Take back access" }), 1600);
+await page.goto(`${PROTO}/s/${shareCode}`, { waitUntil: "networkidle" });
+await caption(page, "Control", "Their link stops working, everywhere", "Even a page that is already open switches to this within seconds.");
+await pause(page, 3400);
 
 // ── Hindi ──────────────────────────────────────────────────────────────────────────────
 await caption(page, "हिन्दी", "Every screen, in English or Hindi", "Written the way people speak, not translated word for word.");

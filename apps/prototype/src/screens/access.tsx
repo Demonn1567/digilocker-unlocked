@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { AppWindow, Clock3, Eye, History, Link2, Plus, ShieldOff, Undo2 } from "lucide-react";
 import { useApp } from "@/store/app-store";
@@ -16,6 +16,7 @@ import { purposeLabel } from "@/lib/purpose";
 import { useScreenState } from "@/lib/screen-state";
 import { cn } from "@/lib/cn";
 import { useNow } from "@/lib/use-now";
+import { shortLink } from "@/lib/backend";
 
 type Tab = "links" | "apps" | "activity";
 
@@ -78,7 +79,7 @@ export function ShareCard({ share, onRevoke }: { share: Share; onRevoke?: (share
           </div>
           {onRevoke ? (
             <div className="mt-4 flex items-center justify-between gap-3">
-              <span className="font-mono text-caption text-ink-3">dlu.example/s/{share.code}</span>
+              <span className="min-w-0 truncate font-mono text-caption text-ink-3">{shortLink(share.code)}</span>
               <Button variant="dangerSoft" size="sm" onClick={revoke}>
                 <ShieldOff />
                 {t("access.revoke")}
@@ -319,6 +320,21 @@ function ActivityTab() {
 
 export function AccessScreen() {
   const t = useT();
+  const syncRemote = useApp(function select(s) {
+    return s.syncRemoteShares;
+  });
+  useEffect(
+    function liveViews() {
+      void syncRemote();
+      const timer = window.setInterval(function poll() {
+        void syncRemote();
+      }, 5000);
+      return function stop() {
+        window.clearInterval(timer);
+      };
+    },
+    [syncRemote],
+  );
   const state = useScreenState();
   const openShare = useUi(function select(s) {
     return s.openShare;

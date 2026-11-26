@@ -120,6 +120,8 @@ const NARRATION = {
   "Issued or uploaded, at a glance": ["Rhea", "Issued documents carry a seal. Uploads never do."],
   "Recruiter needs your documents tonight": ["Arsh", "Back to nine pm. One tap on Share a pack. The placement pack is ready; Aadhaar is masked and date of birth and address are off by default. Seven days, purpose labelled, link and QR, done."],
   "Class XII isn't in DigiLocker": ["Arsh", "Now the missing marksheet. Type '12th', the way you'd say it. We suggest your board and why, and show the exact format, so typing five digits instead of six gets caught before you submit."],
+  "Only what you chose to show": ["Arsh", "This is what the recruiter sees on their own phone: Aadhaar masked, the rest hidden, and the clock running."],
+  "Their link stops working, everywhere": ["Krish", "And the recruiter's page now says the link was taken back. That's a real backend, not a mock-up."],
   "“Record not found” becomes a next step": ["Sivansh", "And when the record doesn't match, we don't say 'not found'. We show what happened: the board printed an initial. Then what to do, ranked. Confirm it's you, and the seal stamps it into your locker."],
   "Your college asks for your APAAR ID": ["Sivansh", "College form wants your APAAR ID? One tap to copy, with a plain answer to which ID goes where."],
   "Take it back, anytime": ["Krish", "And when you're done sharing, every link is here with its views and time left. Take it back, with undo."],

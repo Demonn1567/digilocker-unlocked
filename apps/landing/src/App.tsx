@@ -9,6 +9,7 @@ import { ConceptTag, Glyph } from "@/components/brand/wordmark";
 import { PhoneDemo, type Moment } from "./PhoneDemo";
 import { SignupForm } from "./SignupForm";
 import { GuillocheMask } from "./GuillocheMask";
+import { betaCount } from "@/lib/backend";
 
 const PROTOTYPE_URL = (import.meta.env.VITE_PROTOTYPE_URL as string | undefined) || "./app/m";
 const DISCLAIMER = "Student concept redesign · not affiliated with MeitY, NeGD or DigiLocker";
@@ -362,6 +363,22 @@ function Faq() {
   );
 }
 
+function JoinedCount() {
+  const [count, setCount] = useState<number | null>(null);
+  useEffect(function load() {
+    void betaCount().then(setCount);
+  }, []);
+  if (!count) return null;
+  return (
+    <p className="mt-6 text-[15px] text-ink-2">
+      <span className="font-mono font-semibold text-ink tabular">
+        <NumberFlow value={count} />
+      </span>{" "}
+      {count === 1 ? "student has" : "students have"} joined · {Math.max(0, 500 - count)} founding places left
+    </p>
+  );
+}
+
 function Join() {
   return (
     <section id="join" className="relative overflow-hidden border-t border-line bg-paper-2/60 py-24" aria-labelledby="join-title">
@@ -376,6 +393,7 @@ function Join() {
             Join the beta.
           </h2>
           <p className="mt-4 text-[18px] text-ink-2 text-pretty">Early access to the prototype and a Founding Tester badge. Help make DigiLocker feel as good as it is important.</p>
+          <JoinedCount />
           <ul className="mt-6 space-y-2.5 text-[16px]">
             {["Early beta access", "Founding Tester badge", "Optional 15-minute test sessions"].map(function perk(p) {
               return (

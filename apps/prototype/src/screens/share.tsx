@@ -22,6 +22,7 @@ import { useIsPhone } from "@/components/shell/use-media";
 import { useL, useLang, useT, type MessageKey } from "@/i18n";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { purposeLabel } from "@/lib/purpose";
+import { appUrl, backendEnabled, shortLink } from "@/lib/backend";
 import { cn } from "@/lib/cn";
 import { useNow } from "@/lib/use-now";
 import { spring } from "@/lib/motion";
@@ -297,10 +298,17 @@ function TermsStep({ expiry, setExpiry, purpose, setPurpose, recipient, setRecip
 }
 
 // ─── Step 4: result ────────────────────────────────────────────────────────────────────────
-function ResultStep({ share }: { share: Share }) {
+function ResultStep({ share: created }: { share: Share }) {
   const t = useT();
+  // Read the live copy so the "Live link" badge (set when the backend confirms) updates in place.
+  const share =
+    useApp(function select(s) {
+      return s.profile.shares.find(function byId(x) {
+        return x.id === created.id;
+      });
+    }) ?? created;
   const lang = useLang();
-  const url = `https://dlu.example/s/${share.code}`;
+  const url = appUrl(`s/${share.code}`);
   let hiddenCount = 0;
   for (const keys of Object.values(share.hiddenFields)) hiddenCount += keys.length;
   const aadhaarMasked = Object.values(share.reveal).includes("masked");
@@ -353,7 +361,7 @@ function ResultStep({ share }: { share: Share }) {
           {purposeLabel(share.purpose, lang)}
         </p>
         <p className="relative mt-2 font-mono text-callout tracking-[0.02em] break-all" data-testid="share-link">
-          dlu.example/s/{share.code}
+          {shortLink(share.code)}
         </p>
         <div className="relative mt-4 flex flex-wrap gap-2">
           {aadhaarMasked ? (
@@ -363,6 +371,12 @@ function ResultStep({ share }: { share: Share }) {
             </span>
           ) : null}
           {hiddenCount > 0 ? <span className="rounded-chip bg-white/12 px-2.5 py-1 text-caption">{t("share.summaryHidden", { n: hiddenCount })}</span> : null}
+          {backendEnabled() ? (
+            <span className="inline-flex items-center gap-1.5 rounded-chip bg-white/12 px-2.5 py-1 text-caption">
+              <span aria-hidden className={share.remote ? "size-2 rounded-full bg-[oklch(0.78_0.16_150)]" : "size-2 animate-pulse rounded-full bg-white/60"} />
+              {share.remote ? t("share.live") : t("share.publishing")}
+            </span>
+          ) : null}
           <span className="inline-flex items-center gap-1 rounded-chip bg-white/12 px-2.5 py-1 text-caption">
             <Clock3 aria-hidden className="size-3.5" strokeWidth={2} />
             {formatDate(share.expiresAt, lang)}

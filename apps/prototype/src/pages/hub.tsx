@@ -1,6 +1,6 @@
 import { Link, useNavigate } from "react-router";
 import { motion } from "motion/react";
-import { ArrowUpRight, Boxes, FlaskConical, GitBranch, LayoutTemplate, Map, Monitor, Palette, QrCode, Smartphone, Workflow, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Boxes, FlaskConical, GitBranch, LayoutTemplate, Map, Monitor, Palette, QrCode, Radio, Smartphone, Workflow, type LucideIcon } from "lucide-react";
 import { useApp } from "@/store/app-store";
 import type { ProfileKey } from "@/data/profiles";
 import { Guilloche } from "@/components/brand/guilloche";
@@ -27,6 +27,7 @@ const ENTRIES: Entry[] = [
   { to: "/wire/test", title: "Wizard-of-Oz viewer", kind: "Testing", body: "One screen at a time, no hotspots, no annotations. Control it from /wire/remote.", icon: FlaskConical },
   { to: "/test", title: "Test mode", kind: "Testing", body: "Participant codes, tasks, auto success, SEQ + SUS, tap logs, heatmaps, CSV/JSON export.", icon: FlaskConical },
   { to: "/system", title: "Design system", kind: "System", body: "Tokens, contrast proof, type, motion, every component in every state. The developer handoff.", icon: Palette },
+  { to: "/live", title: "Live demo (presenter)", kind: "Prototype", body: "For the seminar: the audience scans, documents open on their phones, views count live, and Take back flips every phone to revoked.", icon: Radio },
   { to: "/try", title: "Try on your phone", kind: "Testing", body: "QR code to install the prototype as an app on a tester's own phone.", icon: QrCode },
 ];
 

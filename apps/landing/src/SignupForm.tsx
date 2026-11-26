@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CircleAlert, CircleCheck, Loader2, Lock } from "lucide-react";
+import { backendEnabled, joinBeta, type JoinResult } from "@/lib/backend";
 
 const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT as string | undefined;
 const YEARS = ["1st year", "2nd year", "3rd year", "4th year", "Postgraduate", "Recently graduated"];
@@ -62,6 +63,7 @@ export function SignupForm() {
   const [touched, setTouched] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [honeypot, setHoneypot] = useState("");
+  const [joined, setJoined] = useState<JoinResult | null>(null);
   const errors = touched ? validate(values) : {};
 
   function update(key: keyof Values) {
@@ -79,6 +81,16 @@ export function SignupForm() {
     if (Object.keys(validate(values)).length > 0) return;
     if (honeypot) {
       setStatus("success");
+      return;
+    }
+    if (backendEnabled()) {
+      setStatus("sending");
+      const result = await joinBeta({ name: values.name.trim(), email: values.email.trim(), college: values.college.trim(), year: values.year, frustration: values.frustration.trim(), utm: utmParams() });
+      if (result) {
+        setJoined(result);
+        setStatus("success");
+        setValues(EMPTY);
+      } else setStatus("error");
       return;
     }
     if (!ENDPOINT) {
@@ -107,8 +119,13 @@ export function SignupForm() {
             <span className="grid size-14 place-items-center rounded-full bg-verified-soft text-verified">
               <CircleCheck aria-hidden className="size-7" strokeWidth={1.75} />
             </span>
-            <h3 className="mt-5 text-[28px] font-semibold tracking-[-0.02em]">You're on the list.</h3>
-            <p className="mt-2 max-w-[42ch] text-[17px] text-ink-2 text-pretty">We'll email you when the beta opens. If you're among the first 500, your Founding Tester badge is waiting.</p>
+            <h3 className="mt-5 text-[28px] font-semibold tracking-[-0.02em]">{joined ? (joined.existing ? "You're already on the list." : "You're on the list.") : "You're on the list."}</h3>
+            {joined ? (
+              <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-seal-soft px-4 py-1.5 text-[15px] font-semibold text-seal">
+                {joined.founding ? `Founding Tester #${joined.position}` : `Sign-up #${joined.position}`}
+              </p>
+            ) : null}
+            <p className="mt-3 max-w-[42ch] text-[17px] text-ink-2 text-pretty">{joined && !joined.founding ? "We'll email you when the beta opens." : "We'll email you when the beta opens. Your Founding Tester badge is waiting."}</p>
           </motion.div>
         ) : (
           <motion.form key="form" onSubmit={submit} noValidate className="grid gap-5 sm:grid-cols-2" aria-describedby="privacy-note">
@@ -150,7 +167,7 @@ export function SignupForm() {
               {status === "error" ? (
                 <p role="alert" className="flex items-start gap-2 rounded-[12px] bg-danger-soft p-3 text-[15px] text-danger">
                   <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0" strokeWidth={1.75} />
-                  {ENDPOINT ? "We couldn't save that just now. Check your connection and try again." : "Sign-ups open soon. The form isn't connected yet; please check back in a day or two."}
+                  {ENDPOINT || backendEnabled() ? "We couldn't save that just now. Check your connection and try again." : "Sign-ups open soon. The form isn't connected yet; please check back in a day or two."}
                 </p>
               ) : null}
               <button type="submit" disabled={status === "sending"} className="inline-flex h-13 items-center justify-center gap-2 rounded-[14px] bg-seal px-6 text-[16px] font-semibold text-on-seal shadow-2 transition-[background-color,transform] hover:bg-seal-strong active:scale-[0.98] disabled:opacity-60 sm:w-fit">

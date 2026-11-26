@@ -1,17 +1,17 @@
 {
   "_note": "DRY RUN by the developer to verify the harness. Not research data. Excluded from all analysis.",
-  "id": "Draft 3 Testing-P99-1795636843642",
+  "id": "Draft 3 Testing-P99-1795660602899",
   "participant": "P99",
   "round": "Draft 3 Testing",
   "device": "1440x960 desktop",
-  "startedAt": 1795636843642,
+  "startedAt": 1795660602899,
   "tasks": [
     {
       "taskId": "T1",
-      "startedAt": 1795636843950,
+      "startedAt": 1795660603092,
       "taps": [
         {
-          "t": 1795636844166,
+          "t": 1795660603204,
           "x": 103,
           "y": 230,
           "path": "/m/home",
@@ -19,7 +19,7 @@
           "interactive": true
         },
         {
-          "t": 1795636845509,
+          "t": 1795660604115,
           "x": 195,
           "y": 818,
           "path": "/m/home",
@@ -27,7 +27,7 @@
           "interactive": true
         },
         {
-          "t": 1795636845607,
+          "t": 1795660604194,
           "x": 240,
           "y": 818,
           "path": "/m/home",
@@ -35,7 +35,7 @@
           "interactive": true
         },
         {
-          "t": 1795636845828,
+          "t": 1795660604284,
           "x": 240,
           "y": 818,
           "path": "/m/home",
@@ -47,20 +47,20 @@
       "screens": [],
       "events": [
         {
-          "t": 1919,
+          "t": 1203,
           "name": "share.created"
         }
       ],
-      "endedAt": 1795636845870,
+      "endedAt": 1795660604296,
       "outcome": "success",
       "seq": 6
     },
     {
       "taskId": "T3",
-      "startedAt": 1795636848305,
+      "startedAt": 1795660606551,
       "taps": [
         {
-          "t": 1795636848403,
+          "t": 1795660606649,
           "x": 335,
           "y": 816,
           "path": "/m/home",
@@ -68,7 +68,7 @@
           "interactive": true
         },
         {
-          "t": 1795636849279,
+          "t": 1795660607154,
           "x": 195,
           "y": 312,
           "path": "/m/academic",
@@ -82,15 +82,15 @@
       ],
       "events": [
         {
-          "t": 136,
+          "t": 120,
           "name": "screen.view"
         },
         {
-          "t": 991,
+          "t": 612,
           "name": "id.copied"
         }
       ],
-      "endedAt": 1795636849296,
+      "endedAt": 1795660607163,
       "outcome": "success",
       "seq": 7
     }
@@ -108,5 +108,5 @@
     4,
     2
   ],
-  "endedAt": 1795636850024
+  "endedAt": 1795660607994
 }

@@ -24,7 +24,7 @@ Verified against the PDFs in `docs/brief/` (kept locally, not committed) on 25 N
 | 8a | Hi-fi prototype → single "Draft 3" folder (transitions are the flows) | `deliverables/Draft 3/`, `apps/prototype` | ☑ |
 | 8b | Two more rounds → "Draft 3 Testing", "Draft 4", "Draft 4 Testing" | `deliverables/Draft 3 Testing/`, `deliverables/Draft 4/`, `deliverables/Draft 4 Testing/` | ◐ |
 | 9 | Final prototype + demo (<5 min, .mp4, happy paths, problem intro) → "Final" | `deliverables/Final/` | ☑ |
-| 10 | Public landing page with sign-up form, share URL | `apps/landing`, `deliverables/Written Answers/M10.md` · https://demonn1567.github.io/digilocker-unlocked-site/ | ◐ |
+| 10 | Public landing page with sign-up form, share URL | `apps/landing`, `deliverables/Written Answers/M10.md` · https://demonn1567.github.io/digilocker-unlocked-site/ | ☑ |
 | 11 | Marketing campaign: channels, implementation, promo-video outline, why it works | `deliverables/Written Answers/M11.md` | ☑ |
 
 ## Final checklist (Handout 00, p.10)
@@ -81,5 +81,5 @@ Introduction · Pain points · Personas · Survey & user research · Heuristic e
 ## Notes on ◐ items
 - **0c Elly:** link pending from the instructor (DATA_NEEDED D-ELLY).
 - **3 / 6 / 8b and the research-driven parts of 7:** all instruments, tooling and report sections are built; they fill with real numbers when the team runs interviews, the survey and test sessions and runs `pnpm build:docs`. Draft 2 changes are currently justified by the heuristic review and labelled as such.
-- **10:** the page is live; the sign-up form needs a Formspree/Tally endpoint (DATA_NEEDED D-FORM) to store submissions.
+- **10:** ✓ live, with sign-ups stored in the Supabase backend (Founding Tester numbers, live count).
 - **Wireframes on paper:** the brief recommends paper; ours are digital low-fi with a hand-drawn filter, which Handout 02 explicitly allows ("building wireframes in Figma rather than on paper…").

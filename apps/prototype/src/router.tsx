@@ -43,6 +43,17 @@ const NotificationsScreen = screen(misc, "NotificationsScreen");
 const SettingsScreen = screen(misc, "SettingsScreen");
 const HelpScreen = screen(misc, "HelpScreen");
 
+const ShareViewer = screen(function load() {
+  return import("@/pages/viewer");
+}, "ShareViewer");
+const DocVerifier = screen(function load() {
+  return import("@/pages/viewer");
+}, "DocVerifier");
+
+const LivePage = screen(function load() {
+  return import("@/pages/live");
+}, "LivePage");
+
 const SystemPage = deferred(function load() {
   return import("@/pages/system").then(function pick(m) {
     return { default: m.SystemPage as React.ComponentType<object> };
@@ -136,6 +147,9 @@ export const router = createBrowserRouter(
     { path: "/wire/screen/:draft/:id", element: <WireSingle /> },
     { path: "/wire/test", element: <WozViewer /> },
     { path: "/wire/remote", element: <WozRemote /> },
+    { path: "/s/:code", element: <ShareViewer /> },
+    { path: "/live", element: <LivePage /> },
+    { path: "/v/:profile/:id", element: <DocVerifier /> },
     { path: "/system", element: <SystemPage /> },
     { path: "/try", element: <TryPage /> },
     { path: "/test", element: <TestSetup /> },

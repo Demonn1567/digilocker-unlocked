@@ -1,51 +1,59 @@
 1
-00:00:00,300 --> 00:00:06,007
+00:00:00,300 --> 00:00:05,699
 Hi, we're Krish, Rhea, Arsh and Sivansh. This is DigiLocker, Unlocked: a usability redesign of India's document wallet.
 
 2
-00:00:06,507 --> 00:00:22,814
+00:00:06,199 --> 00:00:22,254
 Nine pm. A recruiter needs your documents by morning. Today that means five PDF downloads, your full Aadhaar sent to a stranger, and a Class XII marksheet that isn't even there.
 
 3
-00:00:23,314 --> 00:00:57,854
+00:00:22,754 --> 00:00:51,832
 First use. Sign in with your mobile or Aadhaar; the code fills itself from the SMS. Set a PIN, and fingerprint if you like.
 
 4
-00:00:58,354 --> 00:01:05,023
+00:00:52,332 --> 00:00:58,471
 No empty locker: what issuers sent you is already here.
 
 5
-00:01:05,523 --> 00:01:10,436
+00:00:58,971 --> 00:01:03,849
 Issued documents carry a seal. Uploads never do.
 
 6
-00:01:10,936 --> 00:01:27,172
+00:01:04,349 --> 00:01:19,916
 Back to nine pm. One tap on Share a pack. The placement pack is ready; Aadhaar is masked and date of birth and address are off by default. Seven days, purpose labelled, link and QR, done.
 
 7
-00:01:27,672 --> 00:01:50,169
-Now the missing marksheet. Type '12th', the way you'd say it. We suggest your board and why, and show the exact format, so typing five digits instead of six gets caught before you submit.
+00:01:20,416 --> 00:01:25,759
+This is what the recruiter sees on their own phone: Aadhaar masked, the rest hidden, and the clock running.
 
 8
-00:01:50,669 --> 00:02:06,122
-And when the record doesn't match, we don't say 'not found'. We show what happened: the board printed an initial. Then what to do, ranked. Confirm it's you, and the seal stamps it into your locker.
+00:01:26,259 --> 00:01:47,447
+Now the missing marksheet. Type '12th', the way you'd say it. We suggest your board and why, and show the exact format, so typing five digits instead of six gets caught before you submit.
 
 9
-00:02:06,622 --> 00:02:15,969
-College form wants your APAAR ID? One tap to copy, with a plain answer to which ID goes where.
+00:01:47,947 --> 00:02:03,297
+And when the record doesn't match, we don't say 'not found'. We show what happened: the board printed an initial. Then what to do, ranked. Confirm it's you, and the seal stamps it into your locker.
 
 10
-00:02:16,469 --> 00:02:23,570
-And when you're done sharing, every link is here with its views and time left. Take it back, with undo.
+00:02:03,797 --> 00:02:12,552
+College form wants your APAAR ID? One tap to copy, with a plain answer to which ID goes where.
 
 11
-00:02:24,070 --> 00:02:32,066
-Every screen also works in Hindi, written the way people speak.
+00:02:13,052 --> 00:02:20,139
+And when you're done sharing, every link is here with its views and time left. Take it back, with undo.
 
 12
-00:02:32,566 --> 00:02:41,326
-On a laptop, the same locker becomes a grid with a detail pane. Drag a document straight onto a portal's upload box.
+00:02:20,639 --> 00:02:23,549
+And the recruiter's page now says the link was taken back. That's a real backend, not a mock-up.
 
 13
-00:02:41,826 --> 00:02:46,800
+00:02:24,049 --> 00:02:30,393
+Every screen also works in Hindi, written the way people speak.
+
+14
+00:02:30,893 --> 00:02:39,537
+On a laptop, the same locker becomes a grid with a detail pane. Drag a document straight onto a portal's upload box.
+
+15
+00:02:40,037 --> 00:02:44,800
 Your documents, finally effortless. Try it on your phone from the link. Thank you.

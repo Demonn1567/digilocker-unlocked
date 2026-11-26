@@ -19,6 +19,7 @@ import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { emit } from "@/lib/events";
 import { useBasePath } from "@/lib/base-path";
+import { appUrl } from "@/lib/backend";
 
 export function shareStatsFor(docId: string, shares: { docIds: string[]; expiresAt: number; revokedAt?: number }[]) {
   let total = 0;
@@ -57,12 +58,15 @@ function ActionButton({ label, icon, onClick, primary }: { label: string; icon: 
 
 export function QrSheet({ doc, open, onOpenChange }: { doc: Doc; open: boolean; onOpenChange: (open: boolean) => void }) {
   const t = useT();
+  const profileId = useApp(function select(s) {
+    return s.profile.id;
+  });
   const l = useL();
   return (
     <Sheet open={open} onOpenChange={onOpenChange} title={t("doc.qrTitle")} description={t("doc.qrBody")}>
       <div className="flex flex-col items-center pb-4">
         <div className="rounded-[24px] bg-white p-5 shadow-2 ring-1 ring-line">
-          <QRCodeSVG title="QR code" value={`https://dlu.example/v/${doc.typeId}/${doc.id}`} size={208} level="M" fgColor="#141a2b" bgColor="#ffffff" />
+          <QRCodeSVG title="QR code" value={appUrl(`v/${profileId}/${doc.id}`)} size={208} level="M" fgColor="#141a2b" bgColor="#ffffff" />
         </div>
         <p className="mt-4 text-body font-semibold">{l(doc.title)}</p>
         <p className="font-mono text-footnote text-ink-2">{doc.idMasked}</p>

@@ -53,6 +53,8 @@ export interface Share {
   views: number;
   revokedAt?: number;
   bundleId?: string;
+  // True once the link is registered with the backend and can be opened on other devices.
+  remote?: boolean;
 }
 
 export interface PartnerApp {

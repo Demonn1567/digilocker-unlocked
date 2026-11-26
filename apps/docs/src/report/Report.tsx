@@ -894,7 +894,8 @@ function PrototypeIntro(n: number) {
             ["Installable", "PWA: testers install it on their own phone from the /try QR code."],
             ["Desktop web", "Wallet grid + detail pane, share modal, ⌘K search, drag a document onto a portal's upload box."],
             ["Instrumented", "Test mode records time on task, taps, misclicks, SEQ and SUS; first-click heatmaps."],
-            ["Verified", "Playwright end-to-end tests run onboarding, W1, both W2 paths, W3, revoke + undo, Hindi search."],
+            ["Verified", "Playwright end-to-end tests run onboarding, W1, both W2 paths, W3, revoke + undo, Hindi search; reachability audit at 3 phone sizes."],
+            ["Live backend", "Real share links across devices, live views, take back; sign-ups and test sessions stored (next page)."],
           ].map(function row([k, v]) {
             return (
               <div key={k} className="grid grid-cols-[28mm_1fr] gap-[3mm] border-b border-line pb-[2mm]">
@@ -1002,6 +1003,46 @@ function PrototypeStates(n: number) {
         <img src={shot("d-09-system")} alt="Design system page" className="w-full" />
       </div>
       <Tag kind="Prototype" className="mt-auto" />
+    </Page>
+  );
+}
+
+function BackendPage(n: number) {
+  return (
+    <Page number={n}>
+      <p className="mb-[3mm] font-mono text-[8pt] font-semibold tracking-[0.14em] text-seal uppercase">10 • Working backend</p>
+      <h2 className="mb-[2mm] text-[16pt] font-semibold tracking-[-0.015em]">Share with control, proven on real devices</h2>
+      <P className="mb-[4mm] text-ink-2">The prototype runs on a live backend (Supabase: Postgres with row-level security, Mumbai region). A link created in the app opens on any phone, shows only what was revealed, counts views live in the sender's Access centre, and when the sender takes it back, the recipient's already-open page flips to “revoked” within seconds. Sign-ups and usability-test sessions are stored in the same database.</P>
+      <div className="flex items-start justify-between gap-[3mm]">
+        {(
+          [
+            ["m-25-share-live", "1 · Sender: live link"],
+            ["m-95-recipient", "2 · Recipient's phone"],
+            ["m-96-recipient-revoked", "3 · After take back"],
+          ] as [string, string][]
+        ).map(function s([file, label]) {
+          return <Phone key={file} src={shot(file)} width={46} alt={label} label={label} />;
+        })}
+      </div>
+      <div className="mt-[6mm] grid grid-cols-[1fr_74mm] gap-[5mm]">
+        <figure>
+          <img src={shot("d-14-live-projector")} alt="Presenter live demo" className="w-full rounded-[2mm] ring-1 ring-line" />
+          <figcaption className="mt-[1.5mm] text-[7.5pt] text-ink-2">Presenter mode (/app/live): the audience scans, the count climbs on the projector, “Take back access” revokes every phone.</figcaption>
+        </figure>
+        <Table
+          head={["Guarantee", "How it's enforced"]}
+          rows={[
+            ["No one reads others' data", "No table access; validating server functions only"],
+            ["No fake documents", "Links store references; viewer renders built-in fictional data"],
+            ["Links die on time", "Expiry checked server-side; max 31 days"],
+            ["Take back works everywhere", "Open pages re-check status every 4 s"],
+            ["Privacy", "Only voluntary sign-ups stored; no ID numbers, OTPs or logins"],
+          ]}
+          small
+        />
+      </div>
+      <p className="mt-auto text-[7.5pt] text-ink-2">Verified by 25 automated backend checks and 3 cross-device browser tests (docs/SECURITY.md, docs/QA.md).</p>
+      <Tag kind="Prototype" className="mt-[2mm]" />
     </Page>
   );
 }
@@ -1276,7 +1317,7 @@ function AppendixImplementation(n: number) {
         })}
       </div>
       <SubHead>Prototype technology (named)</SubHead>
-      <P className="text-ink-2">React 19 + TypeScript (strict) + Vite 8 · Tailwind CSS 4 with OKLCH tokens · Radix + Vaul + Sonner + cmdk (shadcn pattern) · Motion · Zustand · React Router · Fuse.js + bilingual synonym map · qrcode.react · React Flow (sitemap, wireflows) · PWA · Playwright + axe-core + Lighthouse for testing and document generation · Observable Plot for every chart in this report.</P>
+      <P className="text-ink-2">React 19 + TypeScript (strict) + Vite 8 · Supabase (Postgres, row-level security, anonymous auth, security-definer functions) as the live backend · Tailwind CSS 4 with OKLCH tokens · Radix + Vaul + Sonner + cmdk (shadcn pattern) · Motion · Zustand · React Router · Fuse.js + bilingual synonym map · qrcode.react · React Flow (sitemap, wireflows) · PWA · Playwright + axe-core + Lighthouse for testing and document generation · Observable Plot for every chart in this report.</P>
     </Page>
   );
 }
@@ -1317,6 +1358,7 @@ export function Report() {
     { toc: { num: "10", title: "Prototype" }, render: PrototypeIntro },
     { render: PrototypeFlows },
     { render: PrototypeStates },
+    { render: BackendPage },
     { toc: { num: "11", title: "Usability testing" }, render: Testing },
     { toc: { num: "12", title: "Growth: landing page & campaign" }, render: Growth },
     { toc: { num: "13", title: "Conclusion, limitations & future work" }, render: Conclusion },

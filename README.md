@@ -34,7 +34,16 @@ pnpm tokens:check        # WCAG contrast of every token pair
 pnpm deploy              # build + publish landing and prototype to GitHub Pages
 ```
 
-The landing page's sign-up form posts to the URL in `apps/landing/.env` (`VITE_FORM_ENDPOINT`, see `.env.example`).
+## Live backend (Supabase)
+Real share links (open on any device, live views, take back), beta sign-ups and cloud test sessions. Schema: `supabase/migrations/`; security model: `docs/SECURITY.md`.
+
+```bash
+pnpm test:backend        # 25 checks against the live backend (then cleans up its test rows)
+pnpm pull                # team: download cloud test sessions + sign-ups (needs .secrets/team.env)
+npx supabase db push --remote   # apply new migrations
+```
+
+**Seminar live demo:** open https://demonn1567.github.io/digilocker-unlocked-site/app/live on the projector. The audience scans, the count climbs, and "Take back access" revokes every phone.
 
 ## Apps
 - `apps/prototype`: Vite + React 19 + TypeScript + Tailwind 4 + Radix/Vaul/Sonner/cmdk + Motion. Hi-fi prototype, wireframe kit, Wizard-of-Oz viewer, test mode, design system.

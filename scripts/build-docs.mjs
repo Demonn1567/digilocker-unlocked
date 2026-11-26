@@ -38,6 +38,7 @@ async function ensure(app, port) {
 }
 
 try {
+  run("node scripts/pull-cloud.mjs");
   run("node scripts/ingest-research.mjs");
   run("node packages/design-tokens/scripts/build-tokens.mjs > /dev/null");
   await ensure("prototype", 5173);

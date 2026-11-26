@@ -250,6 +250,8 @@ export const en = {
   "share.qr": "Or let them scan",
   "share.summaryMasked": "Aadhaar masked",
   "share.summaryHidden": "{n} fields hidden",
+  "share.live": "Live link",
+  "share.publishing": "Publishing…",
   "share.reviewTitle": "They will see",
 
   "access.title": "Access",

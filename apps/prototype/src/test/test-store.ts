@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { subscribe, type AppEvent } from "@/lib/events";
 import { TASKS } from "./tasks";
+import { submitSession } from "@/lib/backend";
 
 export interface Tap {
   t: number;
@@ -64,7 +65,15 @@ export function loadSessions(): Session[] {
   }
 }
 
+// Every save also goes to the cloud (when configured) so sessions run on different phones end up
+// in one place. Rounds are normalised to the values the database accepts.
+function upload(session: Session) {
+  const round = session.round === "Draft 3 Testing" || session.round === "Draft 4 Testing" ? session.round : "Pilot";
+  void submitSession(session.id, round, session.participant, session);
+}
+
 export function saveSession(session: Session) {
+  upload(session);
   try {
     const others = loadSessions().filter(function different(s) {
       return s.id !== session.id;

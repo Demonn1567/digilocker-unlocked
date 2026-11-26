@@ -252,6 +252,8 @@ export const hi: Record<MessageKey, string> = {
   "share.qr": "या उन्हें स्कैन करने दें",
   "share.summaryMasked": "आधार छिपा हुआ",
   "share.summaryHidden": "{n} जानकारियाँ छिपी हैं",
+  "share.live": "लाइव लिंक",
+  "share.publishing": "प्रकाशित हो रहा है…",
   "share.reviewTitle": "उन्हें यह दिखेगा",
 
   "access.title": "एक्सेस",

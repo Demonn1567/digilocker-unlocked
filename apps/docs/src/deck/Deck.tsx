@@ -476,7 +476,7 @@ function Implementation(n: number) {
           </div>
           <div>
             <p className="font-semibold">Our prototype stack</p>
-            <p className="text-ink-2">React 19 · TypeScript · Tailwind 4 · Radix · Motion · Zustand · PWA · Playwright · axe · Observable Plot.</p>
+            <p className="text-ink-2">React 19 · TypeScript · Tailwind 4 · Motion · PWA, with a live Supabase backend (Postgres + row-level security): real links, live views, take back.</p>
           </div>
         </div>
       </div>
@@ -584,6 +584,23 @@ function Ideas(n: number) {
   );
 }
 
+function LiveDemo(n: number) {
+  return (
+    <Slide n={n}>
+      <div className="absolute inset-x-[120px] top-[100px]">
+        <Kicker>Live demo · on your phone</Kicker>
+        <H className="mt-4 text-[64px]">You're the recruiter now.</H>
+        <p className="mt-4 max-w-[1300px] text-[26px] text-ink-2">Scan the code on the next screen. My placement pack opens on your phone, Aadhaar masked, and my screen counts you. Then I take it back, and your page changes in front of you.</p>
+      </div>
+      <div className="absolute inset-x-[120px] top-[360px] bottom-[110px] grid grid-cols-[1.5fr_auto_auto] items-center gap-12">
+        <img src={shot("d-14-live-projector")} alt="Presenter screen" className="w-full rounded-[24px] shadow-3 ring-1 ring-line" />
+        <PhoneShot file="m-95-recipient" label="Your phone" width={240} />
+        <PhoneShot file="m-96-recipient-revoked" label="After I take it back" width={240} />
+      </div>
+    </Slide>
+  );
+}
+
 function Close(n: number) {
   const url = team.prototypeUrl;
   return (
@@ -654,6 +671,7 @@ export function Deck() {
       return BeforeAfterSlide(n, { kicker: "Before → After · control", title: "Take it back, anytime.", before: "16-shared-history.png", after: "m-50-access-links", points: ["Every link: views and time left", "Partner apps with access", "Take back with confirmation, then Undo"] });
     },
     Implementation,
+    LiveDemo,
     Evidence,
     GrowthSlide,
     Ideas,

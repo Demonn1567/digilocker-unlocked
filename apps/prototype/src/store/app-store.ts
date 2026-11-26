@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { profiles, classTwelveForAnanya, type ProfileKey } from "@/data/profiles";
 import type { Doc, ExpiryKey, Lang, PartnerApp, Profile, RevealLevel, Share } from "@/data/types";
 import { emit } from "@/lib/events";
+import { backendEnabled, createRemoteShare, fetchMyShares, setRemoteRevoked } from "@/lib/backend";
 
 export type SessionStage = "fresh" | "otp" | "pin" | "biometric" | "discovery" | "ready";
 export type ThemeChoice = "system" | "light" | "dark";
@@ -45,13 +46,38 @@ interface AppState {
   addFetchedDoc: (typeId: string, confirmed?: boolean) => Doc;
   recordFetchAttempt: () => number;
   markNoticesRead: () => void;
+  syncRemoteShares: () => Promise<void>;
   reset: (profileKey?: ProfileKey, stage?: SessionStage) => void;
 }
 
 const EXPIRY_HOURS: Record<ExpiryKey, number> = { "1h": 1, "24h": 24, "7d": 24 * 7, "30d": 24 * 30 };
 
+// Shares the user created on this device survive reloads (seed shares are rebuilt fresh).
+function savedShares(key: ProfileKey): Share[] {
+  try {
+    const raw = localStorage.getItem(`dlu.shares.${key}`);
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? (parsed as Share[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+function persistShares(key: ProfileKey, shares: Share[]) {
+  try {
+    const own = shares.filter(function created(s) {
+      return s.id.startsWith("s-") && /^s-\d+$/.test(s.id);
+    });
+    localStorage.setItem(`dlu.shares.${key}`, JSON.stringify(own.slice(0, 30)));
+  } catch {
+    // Storage blocked: shares still work for this session.
+  }
+}
+
 function cloneProfile(key: ProfileKey): Profile {
-  return structuredClone(profiles[key]);
+  const profile = structuredClone(profiles[key]);
+  profile.shares = [...savedShares(key), ...profile.shares];
+  return profile;
 }
 
 function randomCode(): string {
@@ -109,6 +135,7 @@ function readInitialLang(): Lang {
 export const useApp = create<AppState>(function createAppStore(set, get) {
   function updateProfile(patch: Partial<Profile>) {
     set({ profile: { ...get().profile, ...patch } });
+    if (patch.shares) persistShares(get().profileKey, patch.shares);
   }
 
   return {
@@ -189,15 +216,29 @@ export const useApp = create<AppState>(function createAppStore(set, get) {
         bundleId: input.bundleId,
       };
       updateProfile({ shares: [share, ...get().profile.shares] });
+      if (backendEnabled()) {
+        const profileId = get().profile.id;
+        void createRemoteShare({ code: share.code, purpose: share.purpose, recipient: input.recipient, expiresAt: share.expiresAt, payload: { profile: profileId, docIds: share.docIds, reveal: share.reveal, hidden: share.hiddenFields } }).then(function mark(ok) {
+          if (ok) updateProfile({ shares: replaceShare(get().profile.shares, share.id, { remote: true }) });
+        });
+      }
       emit("share.created", { shareId: share.id, docIds: input.docIds, expiry: input.expiry, purpose: input.purpose, reveal: input.reveal, bundleId: input.bundleId });
       return share;
     },
     revokeShare(shareId) {
       updateProfile({ shares: replaceShare(get().profile.shares, shareId, { revokedAt: Date.now() }) });
+      const target = get().profile.shares.find(function byId(x) {
+        return x.id === shareId;
+      });
+      if (target?.remote) void setRemoteRevoked(target.code, true);
       emit("share.revoked", { shareId });
     },
     restoreShare(shareId) {
       updateProfile({ shares: replaceShare(get().profile.shares, shareId, { revokedAt: undefined }) });
+      const target = get().profile.shares.find(function byId(x) {
+        return x.id === shareId;
+      });
+      if (target?.remote) void setRemoteRevoked(target.code, false);
       emit("share.restored", { shareId });
     },
     revokePartner(partnerId) {
@@ -245,6 +286,18 @@ export const useApp = create<AppState>(function createAppStore(set, get) {
         notices.push({ ...notice, read: true });
       }
       updateProfile({ notices });
+    },
+    async syncRemoteShares() {
+      const rows = await fetchMyShares();
+      if (rows.length === 0) return;
+      const shares = get().profile.shares.map(function merge(share) {
+        const row = rows.find(function byCode(r) {
+          return r.code === share.code;
+        });
+        if (!row) return share;
+        return { ...share, remote: true, views: row.views, revokedAt: row.revoked_at ? Date.parse(row.revoked_at) : undefined };
+      });
+      updateProfile({ shares });
     },
     reset(profileKey = get().profileKey, stage = "ready") {
       set({ profileKey, profile: cloneProfile(profileKey), stage, locked: false, online: true, fetchAttempts: 0 });

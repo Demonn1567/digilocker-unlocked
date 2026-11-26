@@ -24,8 +24,11 @@ rmSync(ssrOut, { recursive: true, force: true });
 
 run(`npx vite build --outDir "${join(out, "app")}" --emptyOutDir`, join(root, "apps", "prototype"), { PROTOTYPE_BASE: `${base}app/` });
 copyFileSync(join(out, "app", "index.html"), join(out, "app", "404.html"));
+// GitHub Pages serves the site-root 404.html for any missing path, so dynamic routes such as
+// /app/s/<code> need the app shell there (its asset URLs are absolute, so it loads from anywhere).
+copyFileSync(join(out, "app", "index.html"), join(out, "404.html"));
 // Real files for every route so deep links (e.g. from the tester QR) return 200, not the 404 fallback.
-const ROUTES = ["m", "m/welcome", "m/signin", "m/otp", "m/pin", "m/biometric", "m/discovery", "m/home", "m/search", "m/get", "m/access", "m/academic", "m/notifications", "m/settings", "m/help", "d", "d/get", "d/access", "d/academic", "d/settings", "wire/draft-1", "wire/draft-2", "wire/flows/1", "wire/flows/2", "wire/sitemap", "wire/test", "wire/remote", "system", "try", "test", "test/results", ...["aadhaar", "pan", "class10", "class12", "apaar", "sem6", "sem5", "dl", "vaccine", "passport-scan", "offer-letter"].flatMap(function docRoutes(id) {
+const ROUTES = ["m", "m/welcome", "m/signin", "m/otp", "m/pin", "m/biometric", "m/discovery", "m/home", "m/search", "m/get", "m/access", "m/academic", "m/notifications", "m/settings", "m/help", "d", "d/get", "d/access", "d/academic", "d/settings", "wire/draft-1", "wire/draft-2", "wire/flows/1", "wire/flows/2", "wire/sitemap", "wire/test", "wire/remote", "system", "try", "live", "test", "test/results", ...["aadhaar", "pan", "class10", "class12", "apaar", "sem6", "sem5", "dl", "vaccine", "passport-scan", "offer-letter"].flatMap(function docRoutes(id) {
   return [`m/doc/${id}`, `d/doc/${id}`];
 })];
 for (const route of ROUTES) {

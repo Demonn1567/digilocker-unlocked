@@ -40,7 +40,7 @@ Work through it in this order. Each step feeds the next.
 ## 5 · Hi-fi prototype testing (Milestone 8b) · 2 rounds × 3–5 participants
 | ID | What | How | Where |
 |---|---|---|---|
-| D-HIFI-1 | Draft 3 Testing sessions | `/test` → round *Draft 3 Testing* → export JSON per participant | `research/raw/sessions/Draft 3 Testing-P1.json` … |
+| D-HIFI-1 | Draft 3 Testing sessions (they upload to the cloud automatically; `pnpm pull` downloads them) | `/test` → round *Draft 3 Testing* | `research/raw/sessions/Draft 3 Testing-P1.json` … |
 | D-HIFI-2 | Draft 4 Testing sessions | Same, round *Draft 4 Testing* | `research/raw/sessions/Draft 4 Testing-P1.json` … |
 | D-HIFI-3 | Observations + quotes | Observer sheet in the protocol | `deliverables/Draft 3 Testing/notes/`, `deliverables/Draft 4 Testing/notes/` |
 | D-HIFI-4 | Draft 4 change list | What you changed after Draft 3 testing and why (to be applied in code with Claude/the team) | `deliverables/Draft 4/CHANGES.md` |
@@ -53,6 +53,6 @@ Work through it in this order. Each step feeds the next.
 | D-TEAM-1 | ✓ Team names + roll numbers added. Group CSBS2 added. Optional: instructor name (lines are hidden until set) | `apps/docs/src/content/team.json` |
 | D-TEAM-2 | ✓ Submitter set to Krish Sharma (change if needed) | `deliverables/SUBMISSION.md` |
 | D-ELLY | Each member ticks "read" for the Elly case study | `deliverables/Written Answers/M0.md` §0c |
-| D-FORM | Formspree (or Tally) form endpoint for the landing-page sign-up | `apps/landing/.env` → `VITE_FORM_ENDPOINT=` (see `apps/landing/.env.example`) |
+| D-FORM | ✓ Done: sign-ups are stored in the Supabase backend (`pnpm pull` exports them) | — |
 | D-SRC-1 | Primary source (PIB release or sansad.in answer) for "72.43 crore users / 5,437 document types" | `docs/SOURCES.md` S1, S2 → grade **P** |
 | D-ACAD | Check the Academic hub explainer wording (APAAR / ABC) against the APAAR portal FAQ | `apps/prototype/src/i18n/en.ts` (`academic.*`) |

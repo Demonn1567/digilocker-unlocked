@@ -1,4 +1,4 @@
-# Seminar speaker notes · 21 slides · ~12 minutes
+# Seminar speaker notes · 22 slides · ~13 minutes
 
 Speakers: **Krish** (problem, product, implementation) · **Rhea** (research, testing) · **Arsh** (design, growth) · **Sivansh** (flows, new ideas). Timings are targets; total ≈ 12:00 + questions. The deck covers the six points Handout 00 requires (marked ①–⑥).
 
@@ -21,10 +21,11 @@ Speakers: **Krish** (problem, product, implementation) · **Rhea** (research, te
 | 15 | W2 flow | Sivansh | 0:40 | Everyday search → suggested board → format help → resolver → seal. |
 | 16 | Before → After · control | Sivansh | 0:30 | Access centre: views, expiry, take back + undo. |
 | 17 | ⑤ How we'd implement it | Krish | 0:50 | Walk the diagram: app ↔ redesign layer ↔ DigiLocker platform (OAuth 2.0 + PKCE, URIs) ↔ issuers / requesters. Name the dependency: structured mismatch reasons from issuers. |
-| 18 | Testing | Rhea | 0:40 | Wizard-of-Oz → two prototype rounds → current-app benchmark; our test mode measures success, time, misclicks, SEQ, SUS. Quote real numbers only. |
-| 19 | Growth | Arsh | 0:30 | Landing page live (URL), "first 500" deal, six channels with UTMs. |
-| 20 | ⑥ New ideas | Sivansh | 0:45 | Selective disclosure ("over 18" without DOB), recruiter verify portal (B2B), one-tap admission verification, consent manager. |
-| 21 | Close | All | 0:20 | Tagline, QR to the prototype: "Try it on your phone now." Questions. |
+| 18 | **Live demo** (switch to /app/live) | Krish | 1:00 | Open https://demonn1567.github.io/digilocker-unlocked-site/app/live on the projector (open it 5 min before so the QR is ready; test the Wi-Fi). "Scan this. You're the recruiter." Wait for the count to climb (read it out). Ask one person to read what they see: "Is my Aadhaar number visible?" Then press **Take back access**: "Look at your phones." Switch back to the deck. Fallback if the network fails: show slide 18's screenshots. |
+| 19 | Testing | Rhea | 0:40 | Wizard-of-Oz → two prototype rounds → current-app benchmark; our test mode measures success, time, misclicks, SEQ, SUS. Quote real numbers only. |
+| 20 | Growth | Arsh | 0:30 | Landing page live (URL), "first 500" deal, six channels with UTMs. |
+| 21 | ⑥ New ideas | Sivansh | 0:45 | Selective disclosure ("over 18" without DOB), recruiter verify portal (B2B), one-tap admission verification, consent manager. |
+| 22 | Close | All | 0:20 | Tagline, QR to the prototype: "Try it on your phone now." Questions. |
 
 **Likely questions (prepare answers):**
 - *"Is any of this real data?"* All documents are fictional; research numbers come only from our raw files, and unfinished evidence is labelled.

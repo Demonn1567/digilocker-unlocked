@@ -8,6 +8,7 @@ import { Wordmark } from "@/components/brand/wordmark";
 import { cn } from "@/lib/cn";
 import { TASKS, susScore } from "./tasks";
 import { clearSessions, downloadFile, loadSessions, sessionsToCsv, susToCsv, useTest, type Session, type Tap } from "./test-store";
+import { backendEnabled, teamSessions } from "@/lib/backend";
 
 function Shell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -280,6 +281,25 @@ export function TestResults() {
     clearSessions();
     setSessions([]);
   }
+  const [passcode, setPasscode] = useState("");
+  const [cloud, setCloud] = useState<"idle" | "loading" | "error" | "done">("idle");
+  function changePasscode(event: React.ChangeEvent<HTMLInputElement>) {
+    setPasscode(event.target.value);
+  }
+  async function loadCloud(event: React.FormEvent) {
+    event.preventDefault();
+    setCloud("loading");
+    const rows = (await teamSessions(passcode)) as { payload: Session }[] | null;
+    if (!rows) {
+      setCloud("error");
+      return;
+    }
+    const byId = new Map<string, Session>();
+    for (const s of sessions) byId.set(s.id, s);
+    for (const r of rows) byId.set(r.payload.id, r.payload);
+    setSessions([...byId.values()]);
+    setCloud("done");
+  }
   function renderRow(row: (typeof rows)[number]) {
     return (
       <tr key={row.task.id} className="border-t border-line">
@@ -309,6 +329,20 @@ export function TestResults() {
           Clear this device
         </Button>
       </div>
+      {backendEnabled() ? (
+        <form onSubmit={loadCloud} className="mt-6 flex flex-wrap items-end gap-3 rounded-[18px] bg-surface p-4 ring-1 ring-line">
+          <label className="flex flex-col gap-1.5 text-footnote font-medium">
+            Team passcode
+            <input type="password" value={passcode} onChange={changePasscode} autoComplete="off" className="h-11 w-56 rounded-[12px] bg-paper px-3 ring-1 ring-outline ring-inset outline-none focus:ring-2 focus:ring-focus" />
+          </label>
+          <Button size="md" type="submit" disabled={!passcode || cloud === "loading"}>
+            {cloud === "loading" ? "Loading…" : "Load every session from the cloud"}
+          </Button>
+          <p className="text-footnote text-ink-2" role="status">
+            {cloud === "error" ? "Wrong passcode, or the service is unreachable." : cloud === "done" ? "Cloud sessions merged." : "Sessions upload automatically from every phone."}
+          </p>
+        </form>
+      ) : null}
       <p className="mt-4 text-footnote text-ink-2">
         {sessions.length} {sessions.length === 1 ? "session" : "sessions"} on this device. SUS: {susScores.length ? `mean ${mean(susScores)?.toFixed(1)} (n=${susScores.length}); 68 is the commonly cited average` : "no responses yet"}.
       </p>
