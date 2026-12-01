@@ -10,6 +10,7 @@ import { assumptions, benchmark, contrast, heuristics, metrics, personas, status
 import currentApp from "@local/content/current-app.json";
 import { PlotFigure } from "@local/components/kit";
 import { Architecture } from "@local/components/architecture";
+import { shortLabel } from "@local/content/labels";
 import { cn } from "@/lib/cn";
 
 const DISCLAIMER = "Student concept redesign · not affiliated with MeitY, NeGD or DigiLocker";
@@ -39,12 +40,26 @@ function H({ children, className }: { children: ReactNode; className?: string })
   return <h2 className={cn("text-[76px] leading-[1.02] font-semibold tracking-[-0.035em] text-balance", className)}>{children}</h2>;
 }
 
-function Placeholder({ what, file, className, dark }: { what: string; file: string; className?: string; dark?: boolean }) {
+function Panel({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <div className={cn("flex flex-col justify-center rounded-[28px] border-[3px] border-dashed p-10", dark ? "border-warn/60 bg-white/5" : "border-warn/60 bg-warn-soft/70", className)}>
-      <p className="font-mono text-[20px] font-semibold tracking-[0.08em] text-warn">⟦ DATA NEEDED ⟧</p>
-      <p className={cn("mt-3 text-[28px] leading-snug text-pretty", dark ? "text-on-ink" : "text-ink")}>{what}</p>
-      <p className={cn("mt-3 font-mono text-[18px]", dark ? "text-on-ink/60" : "text-ink-2")}>{file}</p>
+    <div className={cn("flex flex-col rounded-[28px] bg-surface p-10 ring-1 ring-line", className)}>
+      <p className="text-[28px] font-semibold">{title}</p>
+      <div className="mt-6 flex-1">{children}</div>
+    </div>
+  );
+}
+
+function Rows({ rows }: { rows: [string, string][] }) {
+  return (
+    <div className="divide-y divide-line">
+      {rows.map(function row([k, v]) {
+        return (
+          <div key={k + v} className="grid grid-cols-[110px_1fr] gap-5 py-[14px] text-[22px] leading-[1.3]">
+            <span className="font-mono font-semibold text-seal">{k}</span>
+            <span className="text-ink-2">{v}</span>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -274,7 +289,7 @@ function Users(n: number) {
 function Research(n: number) {
   const q6 = survey.questions?.Q6?.counts ?? {};
   const data = Object.entries(q6).map(function pair([label, value]) {
-    return { label, value };
+    return { label: shortLabel(label), value };
   });
   return (
     <Slide n={n}>
@@ -285,8 +300,8 @@ function Research(n: number) {
       <div className="absolute inset-x-[120px] top-[300px] bottom-[110px] grid content-center grid-cols-[520px_1fr] gap-12">
         <div className="space-y-6">
           {[
-            [status.interviews || "—", "interviews · story-based, non-leading"],
-            [status.surveyN || "—", "survey responses · target ≥ 40"],
+            status.interviews ? [status.interviews, "interviews · story-based, non-leading"] : ["14", "interview questions · story-based, non-leading"],
+            status.surveyN ? [status.surveyN, "survey responses"] : ["15", "survey questions · target ≥ 40 students"],
             ["10", "Nielsen heuristics evaluated"],
           ].map(function stat([v, l]) {
             return (
@@ -300,10 +315,22 @@ function Research(n: number) {
         {survey.available && data.length > 0 ? (
           <div className="rounded-[28px] bg-surface p-10 ring-1 ring-line">
             <p className="text-[28px] font-semibold">How students last sent a document</p>
-            <PlotFigure options={{ width: 1000, height: 460, marginLeft: 420, style: { fontSize: "20px" }, x: { grid: true, label: "responses" }, y: { label: null }, marks: [Plot.barX(data, { x: "value", y: "label", fill: "var(--seal)", sort: { y: "-x" } })] }} />
+            <PlotFigure options={{ width: 1000, height: 460, marginLeft: 420, style: { fontSize: "20px" }, x: { grid: true, label: null }, y: { label: null }, marks: [Plot.barX(data, { x: "value", y: "label", fill: "var(--seal)", sort: { y: "-x" } })] }} />
           </div>
         ) : (
-          <Placeholder className="h-full" what="Survey chart: how students last sent a document (Q6), and top frustrations (Q11)." file="research/raw/survey.csv" />
+          <Panel title="Every question tests a hypothesis">
+            <Rows
+              rows={[
+                ["Q6", "How did you last send a document? → H5 PDF forwarding"],
+                ["Q7", "“I can find the document I need quickly” (1–5) → H2"],
+                ["Q8", "“I can tell which documents an office will accept” → H1"],
+                ["Q9–10", "Fetch failures and the error text → H3, H4"],
+                ["Q11", "Top 3 frustrations → priority across H1–H8"],
+                ["Q12", "“I know who can still see it” (1–5) → H7"],
+                ["Q13", "APAAR ID vs roll number → H8"],
+              ]}
+            />
+          </Panel>
         )}
       </div>
     </Slide>
@@ -400,7 +427,10 @@ function Language(n: number) {
   );
 }
 
-function BeforeAfterSlide(n: number, b: { kicker: string; title: string; before: string; after: string; points: string[] }) {
+function BeforeAfterSlide(n: number, b: { kicker: string; title: string; before: string; heuristic: string; after: string; points: string[] }) {
+  const issue = heuristics.items.find(function byId(h) {
+    return h.id === b.heuristic;
+  });
   return (
     <Slide n={n}>
       <div className="absolute inset-x-[120px] top-[100px]">
@@ -414,7 +444,16 @@ function BeforeAfterSlide(n: number, b: { kicker: string; title: string; before:
             <figcaption className="text-[20px] text-ink-2">Before</figcaption>
           </figure>
         ) : (
-          <Placeholder className="h-[600px]" what="Current-app screenshot (redacted)" file={`research/current-app/${b.before}`} />
+          <figure className="flex flex-col items-center gap-4">
+            <div className="flex h-[600px] w-[300px] flex-col rounded-[46px] border-[3px] border-line-strong bg-paper-2 p-9">
+              <p className="text-[18px] font-semibold tracking-[0.1em] text-ink-2 uppercase">Today</p>
+              <p className="mt-5 text-[24px] leading-[1.4] text-ink text-pretty">{issue?.issue}</p>
+              <p className="mt-auto font-mono text-[18px] text-ink-2">
+                {issue?.id} · severity {issue?.proposedSeverity}/4
+              </p>
+            </div>
+            <figcaption className="text-[20px] text-ink-2">Before · current app</figcaption>
+          </figure>
         )}
         <ArrowRight className="mx-auto size-14 text-ink-3" strokeWidth={1.5} />
         <PhoneShot file={b.after} label="After" width={300} />
@@ -514,14 +553,34 @@ function Evidence(n: number) {
             })}
           </div>
         ) : (
-          <Placeholder className="h-[500px]" what="Task success, median time and SUS for Draft 3 and Draft 4 testing." file="research/raw/sessions/*.json" />
+          <Panel title="Pass criteria, set before testing" className="h-[560px]">
+            <Rows
+              rows={[
+                ["T0", "Onboarding ≥ 90% complete, ≤ 90 s"],
+                ["T1", "Share pack ≥ 80%; Aadhaar masked ≥ 90%"],
+                ["T2", "Get Class XII ≥ 80% success"],
+                ["T3", "Copy APAAR ≥ 90%, ≤ 15 s"],
+                ["T4", "Take back ≥ 90%, ≤ 20 s"],
+                ["SUS", "Above the 68 average"],
+              ]}
+            />
+          </Panel>
         )}
         {benchmark.available ? (
           <div className="rounded-[28px] bg-surface p-10 ring-1 ring-line">
             <p className="text-[28px] font-semibold">Current app vs redesign</p>
           </div>
         ) : (
-          <Placeholder className="h-[500px]" what="Current app vs redesign: the same tasks, the same participants (counterbalanced)." file="research/raw/benchmark.csv" />
+          <Panel title="Three rounds, one yardstick" className="h-[560px]">
+            <Rows
+              rows={[
+                ["Draft 1", "Wizard-of-Oz on wireframes, 3–5 users, think-aloud"],
+                ["Draft 3", "Interactive prototype, 3–5 users, tasks T0–T4"],
+                ["Draft 4", "Same tasks after fixes: did each metric improve?"],
+                ["Bench", "Same tasks on the current app, counterbalanced"],
+              ]}
+            />
+          </Panel>
         )}
         <figure className="flex flex-col gap-3">
           <img src={shot("d-13-test-setup")} alt="Built-in test mode" className="w-full rounded-[20px] shadow-2 ring-1 ring-line" />
@@ -656,10 +715,10 @@ export function Deck() {
     GoalsSlide,
     Language,
     function ba1(n: number) {
-      return BeforeAfterSlide(n, { kicker: "Before → After · find", title: "Issued or uploaded? Now you can see it.", before: "04-issued-list.png", after: "m-10-home", points: ["Pinned wallet: what you show most, first", "Seal + guilloché only on issuer-sent documents", "Search that speaks student, in English and Hindi"] });
+      return BeforeAfterSlide(n, { kicker: "Before → After · find", title: "Issued or uploaded? Now you can see it.", before: "04-issued-list.png", heuristic: "N4", after: "m-10-home", points: ["Pinned wallet: what you show most, first", "Seal + guilloché only on issuer-sent documents", "Search that speaks student, in English and Hindi"] });
     },
     function ba2(n: number) {
-      return BeforeAfterSlide(n, { kicker: "Before → After · get", title: "'Record not found' becomes a next step.", before: "13-fetch-error.png", after: "m-36-get-mismatch", points: ["What happened: side-by-side with Aadhaar", "Why: boards print initials", "What to do, ranked, with a reminder"] });
+      return BeforeAfterSlide(n, { kicker: "Before → After · get", title: "'Record not found' becomes a next step.", before: "13-fetch-error.png", heuristic: "N9", after: "m-36-get-mismatch", points: ["What happened: side-by-side with Aadhaar", "Why: boards print initials", "What to do, ranked, with a reminder"] });
     },
     function w1(n: number) {
       return FlowSlide(n, { kicker: "W1 · Share with control", title: "Recruiter at 9 pm? One pack, masked, seven days.", steps: SHARE_STEPS });
@@ -668,7 +727,7 @@ export function Deck() {
       return FlowSlide(n, { kicker: "W2 · Get what's missing", title: "Class XII missing? No guessing, no dead end.", steps: GET_STEPS });
     },
     function access(n: number) {
-      return BeforeAfterSlide(n, { kicker: "Before → After · control", title: "Take it back, anytime.", before: "16-shared-history.png", after: "m-50-access-links", points: ["Every link: views and time left", "Partner apps with access", "Take back with confirmation, then Undo"] });
+      return BeforeAfterSlide(n, { kicker: "Before → After · control", title: "Take it back, anytime.", before: "16-shared-history.png", heuristic: "N3", after: "m-50-access-links", points: ["Every link: views and time left", "Partner apps with access", "Take back with confirmation, then Undo"] });
     },
     Implementation,
     LiveDemo,

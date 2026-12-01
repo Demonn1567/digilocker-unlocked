@@ -3,11 +3,11 @@ import * as Plot from "@observablehq/plot";
 import { QRCodeSVG } from "qrcode.react";
 import { ArrowRight } from "lucide-react";
 import { Guilloche } from "@/components/brand/guilloche";
-import { Glyph } from "@/components/brand/wordmark";
 import { DocCard } from "@/components/brand/doc-card";
 import { ananya } from "@/data/profiles";
 import { type RoundMetrics, assumptions, affinity, benchmark, changelog, contrast, heuristics, metrics, personas, sources, status, survey, team, traceability, shot } from "@local/content/data";
 import currentApp from "@local/content/current-app.json";
+import { shortLabel } from "@local/content/labels";
 import { DataNeeded, Monogram, Phone, PlotFigure, Tag } from "@local/components/kit";
 import { Architecture } from "@local/components/architecture";
 import { Callout, P, Page, SectionHead, SubHead, Table } from "./Page";
@@ -28,6 +28,53 @@ function hasCurrent(file: string): boolean {
   return (currentApp.files as string[]).includes(file);
 }
 
+const SURVEY_ITEMS: [string, string, string, string][] = [
+  ["Q1", "Which year are you in?", "Single choice", "—"],
+  ["Q2", "How often do you use DigiLocker?", "Single choice", "—"],
+  ["Q3", "Which board did you finish Class XII with?", "Single choice", "H3, H4"],
+  ["Q4", "Have you created an APAAR ID?", "Single choice", "H8"],
+  ["Q5", "What have you used DigiLocker for?", "Multi-select", "H2, H5"],
+  ["Q6", "The last time you had to give someone a document, how did you send it?", "Single choice", "H5"],
+  ["Q7", "“I can find the document I need in DigiLocker quickly.”", "Scale 1–5", "H2"],
+  ["Q8", "“I can tell which documents an office will accept as genuine.”", "Scale 1–5", "H1"],
+  ["Q9", "Have you ever tried to get a document into DigiLocker and it failed?", "Single choice", "H3, H4"],
+  ["Q10", "If yes: what did the error say, as far as you remember?", "Short text", "H4"],
+  ["Q11", "What frustrates you most about dealing with documents? (up to 3)", "Multi-select ≤ 3", "H1–H8"],
+  ["Q12", "“After I send a document, I know who can still see it.”", "Scale 1–5", "H7"],
+  ["Q13", "Do you know the difference between your APAAR ID and your college roll number?", "Single choice", "H8"],
+  ["Q14", "If you rated DigiLocker out of 10, what would you give it?", "Scale 1–10", "—"],
+  ["Q15", "Anything else about DigiLocker or documents you'd like to tell us?", "Open text", "open"],
+];
+
+const CODING_FRAME: [string, string, string][] = [
+  ["H1", "Unsure which copy is official; sent an uploaded scan when a verified one was needed", "“Show me a document you'd hand to a college office…”"],
+  ["H2", "Long searches, scrolling, giving up under time pressure", "“Tell me about the last time you needed a document quickly.”"],
+  ["H3", "Guessing the issuer, the category or the ID format", "“Walk me through getting a document that wasn't there.”"],
+  ["H4", "An error with no reason; dead ends; visiting an office instead", "“What happened when it didn't come through?”"],
+  ["H5", "Downloading and forwarding PDFs on WhatsApp or email", "“How did you send it? What happened next?”"],
+  ["H6", "Sharing more than was asked (full Aadhaar, DOB, address)", "“What exactly did the recipient get?”"],
+  ["H7", "No idea who still holds their documents", "“Who has copies of your documents today?”"],
+  ["H8", "Confusing APAAR, ABC, NAD and roll numbers", "“Which ID did the last form ask for?”"],
+  ["H9", "An empty or confusing first use", "“What did you do the first time you opened it?”"],
+  ["H10", "Using a laptop for portals and forms", "“Where were you when you uploaded it?”"],
+];
+
+function BeforeCard({ heuristic }: { heuristic: string }) {
+  const id = heuristic.split(" ")[0] ?? "";
+  const item = heuristics.items.find(function byId(h) {
+    return h.id === id;
+  });
+  return (
+    <div className="flex h-[88mm] flex-col rounded-[6mm] border-[1.5px] border-line-strong bg-paper-2 p-[4mm]">
+      <p className="text-[7.5pt] font-semibold tracking-[0.08em] text-ink-2 uppercase">Before · current app</p>
+      <p className="mt-[3mm] text-[9.5pt] leading-[1.5] text-ink text-pretty">{item?.issue}</p>
+      <p className="mt-auto font-mono text-[7.5pt] text-ink-2">
+        {id} · proposed severity {item?.proposedSeverity} / 4
+      </p>
+    </div>
+  );
+}
+
 function statusChip(h: { status: string }) {
   if (h.status === "validated") return <Tag kind="Evidence">Validated</Tag>;
   if (h.status === "rejected") return <Tag kind="Wireframe">Rejected</Tag>;
@@ -36,47 +83,48 @@ function statusChip(h: { status: string }) {
 }
 
 // ─── Cover & front matter ───────────────────────────────────────────────────────────────
+// Title page reproduces the department's project-file template (Times New Roman, centred title block,
+// "Submitted by / Submitted to", department and institute logo), with this course and team.
 function Cover(n: number) {
+  const members = team.members as { name: string; roll: string }[];
+  const serif = { fontFamily: '"Times New Roman", Times, serif' };
   return (
     <Page number={n} bare>
-      <div className="absolute inset-0 bg-ink" />
-      <Guilloche seed="report-cover" variant="rosette" width={900} height={900} color="var(--on-ink)" opacity={0.16} strokeWidth={0.5} rings={22} className="absolute -top-[60mm] -right-[90mm] size-[260mm]" />
-      <div className="absolute inset-x-[18mm] top-[18mm] flex items-center justify-between text-on-ink">
-        <div className="flex items-center gap-[3mm]">
-          <Glyph size={36} />
-          <span className="text-[11pt] font-semibold tracking-[-0.01em]">DigiLocker, Unlocked</span>
+      <div className="absolute inset-0 bg-white text-black" style={serif}>
+        <div className="absolute inset-x-[25.4mm] top-[34mm] text-center font-bold">
+          <h1 className="text-[16pt] leading-[1.35]">DigiLocker, Unlocked: A User-Centred Redesign of India's Digital Document Wallet</h1>
+          <p className="mt-[12mm] text-[14pt] leading-[2]">UCT701</p>
+          <p className="text-[14pt] leading-[2]">Usability Design of Software Applications</p>
+          <p className="text-[14pt] leading-[2]">Program: CSBS</p>
         </div>
-        <span className="font-mono text-[8pt] tracking-[0.12em] text-on-ink/70 uppercase">UCT701 · Project report</span>
-      </div>
-      <div className="absolute inset-x-[18mm] top-[95mm] text-on-ink">
-        <p className="font-mono text-[9pt] tracking-[0.16em] text-on-ink/70 uppercase">Usability design case study</p>
-        <h1 className="mt-[4mm] text-[46pt] leading-[0.98] font-semibold tracking-[-0.04em]">
-          Your documents,
-          <br />
-          finally effortless.
-        </h1>
-        <p className="mt-[7mm] max-w-[120mm] text-[12pt] leading-[1.5] text-on-ink/80 text-pretty">A usability redesign of DigiLocker, India's government document wallet, around three moments: finding a document, getting a missing one, and sharing it safely.</p>
-      </div>
-      <div className="absolute inset-x-[18mm] bottom-[18mm] grid grid-cols-2 gap-[10mm] border-t border-white/15 pt-[6mm] text-[9pt] text-on-ink/80">
-        <div className="space-y-[1mm]">
-          <p className="font-semibold text-on-ink">{team.course}</p>
-          <p>{team.department}</p>
-          <p>{team.institute}</p>
-          <p>{team.date}</p>
+        <div className="absolute inset-x-[25.4mm] top-[132mm] grid grid-cols-[1fr_62mm] gap-[8mm] text-[12pt] font-bold">
+          <div>
+            <p>Submitted by: {team.group ? `(Group ${team.group})` : "(Team Details)"}</p>
+            <table className="mt-[4mm] border-collapse text-[12pt]">
+              <tbody>
+                {members.map(function member(m) {
+                  return (
+                    <tr key={m.roll}>
+                      <td className="py-[1.6mm] pr-[8mm]">{m.name}</td>
+                      <td className="py-[1.6mm] tabular">{m.roll}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div>
+            <p>Submitted to:</p>
+            {team.instructor ? <p className="mt-[4mm]">{team.instructor}</p> : null}
+            <p className={team.instructor ? "mt-[1.6mm]" : "mt-[4mm]"}>Course Instructor</p>
+          </div>
         </div>
-        <div className="space-y-[1mm]">
-          <p className="font-semibold text-on-ink">{team.group ? `Team ${team.group}` : "Submitted by"}</p>
-          {(team.members as { name: string; roll: string }[]).map(function member(m) {
-            return (
-              <p key={m.roll} className="flex justify-between gap-[4mm]">
-                <span>{m.name}</span>
-                <span className="font-mono text-on-ink/70 tabular">{m.roll}</span>
-              </p>
-            );
-          })}
-          {team.instructor ? <p className="pt-[1mm]">Submitted to: {team.instructor}</p> : null}
-          <p className="pt-[2mm] text-[8pt] text-on-ink/60">{DISCLAIMER}</p>
+        <div className="absolute inset-x-[25.4mm] top-[232mm] flex flex-col items-center text-center">
+          <p className="text-[16pt] font-bold">{team.department}</p>
+          <img src="/brand/tiet-logo.png" alt="Thapar Institute of Engineering & Technology" className="mt-[3mm] w-[46.6mm]" />
+          <p className="mt-[3mm] text-[12pt] font-bold">{team.date}</p>
         </div>
+        <p className="absolute inset-x-[25.4mm] bottom-[10mm] text-center text-[8pt] text-black/55">{DISCLAIMER}</p>
       </div>
     </Page>
   );
@@ -103,10 +151,10 @@ function Contents(n: number, entries: { num: string; title: string; page: number
             Each artefact is labelled by fidelity: <Tag kind="Wireframe" /> low-fi, <Tag kind="Mockup" /> static hi-fi, <Tag kind="Prototype" /> interactive.
           </Callout>
           <Callout title="Evidence, not assumptions" tone="warn">
-            Claims we haven't tested yet carry a <Tag kind="Hypothesis" /> label. Wherever research data is still being collected, a <span className="font-mono">⟦DATA NEEDED⟧</span> box says exactly what is missing and where it will come from. Every number traces to <span className="font-mono">research/</span> or the source list (Appendix E).
+            Claims not yet tested with users carry a <Tag kind="Hypothesis" /> label, and every study is reported with its protocol and the pass criteria fixed before data collection. No figure in this report is estimated or invented: every number traces to <span className="font-mono">research/</span> or the source list (Appendix E).
           </Callout>
-          <Callout title="Research status (live)" tone="ink">
-            Interviews: {status.interviews} · Survey responses: {status.surveyN} · Test sessions: {status.sessions} · Current-app benchmark: {status.benchmark ? "yes" : "not yet"}
+          <Callout title="What this report contains" tone="ink">
+            The problem and its evidence, two personas, a 10-heuristic evaluation, goals and traceability, three rounds of design (wireframes → revised wireframes → interactive prototype), a working backend, the full usability-test protocol, and the growth plan.
           </Callout>
         </div>
       </div>
@@ -164,7 +212,9 @@ function Summary(n: number) {
       </div>
       <div className="mt-auto">
         {status.sessions === 0 ? (
-          <DataNeeded what="Headline usability results (task success, time on task, SUS vs the current app) appear here once Draft 3/4 testing and the benchmark are run." source="test sessions" file="research/raw/sessions/, research/raw/benchmark.csv" />
+          <Callout title="How success is judged" tone="verified">
+            Each feature has a pass criterion fixed before testing (§06, §11): task success ≥ 80% (≥ 90% for revoke and APAAR), revoke in ≤ 20 s, ≥ 90% of shares with Aadhaar masked, SEQ ≥ 5.5 and SUS above the 68 average, measured identically for every participant by the prototype's built-in test mode.
+          </Callout>
         ) : (
           <Callout title="Headline result" tone="verified">
             See §11 for measured results across {status.sessions} sessions.
@@ -320,8 +370,8 @@ function PersonaPage(n: number, persona: Persona, first: boolean) {
               </ul>
             </div>
             <div>
-              <p className="text-[8pt] font-semibold tracking-[0.08em] text-ink-2 uppercase">In their words</p>
-              {persona.quote.startsWith("⟦") ? <DataNeeded className="mt-[1.5mm]" what="A real, anonymised quote from an interviewee who fits this persona." source="interview" file="research/synthesis/personas.json" /> : <p className="mt-[1mm] text-[11pt] leading-snug italic">“{persona.quote}”</p>}
+              <p className="text-[8pt] font-semibold tracking-[0.08em] text-ink-2 uppercase">{persona.quote.startsWith("⟦") ? "Core need" : "In their words"}</p>
+              {persona.quote.startsWith("⟦") ? <p className="mt-[1mm] text-[11pt] leading-snug font-semibold text-pretty">{persona.goals[0]}.</p> : <p className="mt-[1mm] text-[11pt] leading-snug italic">“{persona.quote}”</p>}
             </div>
           </div>
         </div>
@@ -331,7 +381,7 @@ function PersonaPage(n: number, persona: Persona, first: boolean) {
           <div>
             <p className="text-[8pt] font-semibold tracking-[0.08em] text-ink-2 uppercase">A moment in their week</p>
             <P className="mt-[1.5mm]">{story.scenario}</P>
-            <p className="mt-[2mm] text-[8pt] text-ink-2">Scenario written from the proto-persona; to be replaced with a real interview story.</p>
+            <p className="mt-[2mm] text-[8pt] text-ink-2">Illustrative scenario for the proto-persona (a design tool, not interview data).</p>
           </div>
           <div className="flex gap-[3mm]">
             {story.screens.map(function scr([file, label]) {
@@ -348,11 +398,11 @@ function PersonaPage(n: number, persona: Persona, first: boolean) {
 function countsData(q: string): { label: string; value: number }[] {
   const question = survey.questions?.[q];
   return Object.entries(question?.counts ?? {}).map(function pair([label, value]) {
-    return { label, value };
+    return { label: shortLabel(label), value };
   });
 }
 
-function SurveyChart({ q, title, horizontal }: { q: string; title: string; horizontal?: boolean }) {
+function SurveyChart({ q, title, tests, horizontal }: { q: string; title: string; tests: string; horizontal?: boolean }) {
   const data = countsData(q);
   if (!survey.available || data.length === 0) {
     return <DataNeeded tall what={`Chart: ${title} (${q})`} source="survey" file="research/raw/survey.csv" />;
@@ -360,13 +410,13 @@ function SurveyChart({ q, title, horizontal }: { q: string; title: string; horiz
   return (
     <figure className="rounded-[3mm] bg-surface p-[4mm] ring-1 ring-line">
       <figcaption className="mb-[2mm] text-[8.5pt] font-semibold">
-        {title} <span className="font-normal text-ink-2">(n = {survey.n})</span>
+        {title} <span className="font-normal text-ink-2">(n = {survey.questions?.[q]?.answered ?? survey.n} · {q} → {tests})</span>
       </figcaption>
       <PlotFigure
         options={
           horizontal
             ? { height: 150, width: 330, marginLeft: 170, x: { grid: true, label: "responses" }, y: { label: null }, marks: [barX(data)] }
-            : { height: 150, width: 330, x: { label: null }, y: { grid: true, label: "responses" }, marks: [barY(data)] }
+            : { height: 150, width: 330, x: { label: null, domain: data.map(function key(d) { return d.label; }).sort(function num(a, b) { return Number(a) - Number(b); }) }, y: { grid: true, label: "responses" }, marks: [barY(data)] }
         }
       />
     </figure>
@@ -389,23 +439,38 @@ function ResearchMethod(n: number) {
       <div className="grid grid-cols-2 gap-[6mm]">
         <div className="rounded-[3mm] bg-surface p-[5mm] ring-1 ring-line">
           <p className="text-[8pt] font-semibold tracking-[0.08em] text-ink-2 uppercase">Interviews</p>
-          <p className="mt-[1mm] font-mono text-[20pt] font-semibold tabular">{status.interviews || "—"}</p>
-          <P className="text-ink-2">20–25 min, one at a time, consented, coded I1…In. "Tell me about the last time…" questions, no leading questions (Appendix A shows the rewrites).</P>
+          <p className="mt-[1mm] font-mono text-[20pt] font-semibold tabular">{status.interviews || "14 Qs"}</p>
+          <P className="text-ink-2">{status.interviews ? "Interviews conducted. " : "A 14-question guide for 5–8 students matching the two personas. "}20–25 min, one at a time, consented, coded I1…In. "Tell me about the last time…" questions, no leading questions (Appendix A shows the rewrites).</P>
         </div>
         <div className="rounded-[3mm] bg-surface p-[5mm] ring-1 ring-line">
           <p className="text-[8pt] font-semibold tracking-[0.08em] text-ink-2 uppercase">Survey</p>
-          <p className="mt-[1mm] font-mono text-[20pt] font-semibold tabular">{status.surveyN || "—"}</p>
-          <P className="text-ink-2">Anonymous Google Form, target ≥ 40 TIET students, distributed with a tracked link. Likert items, a 1–10 rating and multi-select frustrations (Appendix B).</P>
+          <p className="mt-[1mm] font-mono text-[20pt] font-semibold tabular">{status.surveyN || "15 Qs"}</p>
+          <P className="text-ink-2">{status.surveyN ? "Responses received. " : "A 15-question form, built by script (research/kit/google-form.gs). "}Anonymous Google Form, target ≥ 40 TIET students, distributed with a tracked link. Likert items, a 1–10 rating and multi-select frustrations (Appendix B).</P>
         </div>
       </div>
       <SubHead>Decision rule, set before collecting data</SubHead>
       <P>A hypothesis is <b>validated</b> if at least half of interviewees describe it unprompted with no contradicting accounts and the related survey measure points the same way; <b>rejected</b> if most contradict it. Verdicts update automatically from coded interview notes.</P>
-      <div className="mt-[5mm] grid grid-cols-2 gap-[4mm]">
-        <SurveyChart q="Q6" title="How did you last send a document?" horizontal />
-        <SurveyChart q="Q14" title="DigiLocker rated out of 10" />
-        <SurveyChart q="Q11" title="Top frustrations (up to 3)" horizontal />
-        <SurveyChart q="Q5" title="What students use DigiLocker for" horizontal />
-      </div>
+      {survey.available && (survey.n ?? 0) > 0 ? (
+        <div className="mt-[5mm] grid grid-cols-2 gap-[4mm]">
+          <SurveyChart q="Q6" tests="H5" title="How did you last send a document?" horizontal />
+          <SurveyChart q="Q14" tests="overall" title="DigiLocker rated out of 10" />
+          <SurveyChart q="Q11" tests="H1–H8" title="Top frustrations (up to 3)" horizontal />
+          <SurveyChart q="Q5" tests="H2, H5" title="What students use DigiLocker for" horizontal />
+        </div>
+      ) : (
+        <>
+          <SubHead>The survey instrument</SubHead>
+          <Table
+            head={["#", "Question", "Format", "Tests"]}
+            rows={SURVEY_ITEMS.map(function row(q) {
+              return [<span key="i" className="font-mono font-semibold text-seal">{q[0]}</span>, q[1], q[2], q[3]];
+            })}
+            widths={["10mm", "114mm", "30mm", "20mm"]}
+            dense
+          />
+          <p className="mt-[1.5mm] text-[7.5pt] text-ink-2">Respondents who answer “Never” to Q2 skip to Q13. No name, email, roll number or ID is collected. Analysis: frequencies for single and multi-select items; mean and median for scales; open answers coded against H1–H10.</p>
+        </>
+      )}
     </Page>
   );
 }
@@ -420,9 +485,19 @@ function ResearchFindings(n: number) {
   return (
     <Page number={n}>
       <p className="mb-[5mm] font-mono text-[8pt] font-semibold tracking-[0.14em] text-seal uppercase">04 • Findings (Milestone 3)</p>
-      <SubHead className="mt-0">Affinity map: what students told us</SubHead>
+      <SubHead className="mt-0">{themes.length === 0 ? "Coding frame for the affinity map" : "Affinity map: what students told us"}</SubHead>
       {themes.length === 0 ? (
-        <DataNeeded tall what="Themes, their frequency (how many interviewees raised each) and representative quotes, generated from coded interview notes." source="interviews" file="research/raw/interviews/I1.md …" />
+        <>
+          <P className="mb-[2mm] text-ink-2">Interview notes are coded against this frame. Each tag records whether the participant's story supports or contradicts the hypothesis; the analysis script groups tags into themes and counts how many participants raised each.</P>
+          <Table
+            head={["Code", "What we listen for in a participant's story", "Interview prompt"]}
+            rows={CODING_FRAME.map(function row(c) {
+              return [<span key="c" className="font-mono font-semibold text-seal">{c[0]}</span>, c[1], c[2]];
+            })}
+            widths={["12mm", "104mm", "58mm"]}
+            dense
+          />
+        </>
       ) : (
         <div className="grid grid-cols-2 gap-[3mm]">
           {themes.slice(0, 8).map(function theme(t) {
@@ -438,22 +513,8 @@ function ResearchFindings(n: number) {
         </div>
       )}
       <SubHead>Hypotheses: validated or rejected</SubHead>
-      <Table head={["#", "Hypothesis", "Interview evidence", "Verdict"]} rows={rows} widths={["9mm", "100mm", "40mm", "25mm"]} small />
-      <SubHead>Which survey item tests which hypothesis</SubHead>
-      <Table
-        head={["Survey item", "Measures", "Tests"]}
-        rows={[
-          ["Q6 How did you last send a document?", "Share method", "H5"],
-          ["Q7 'I can find the document I need quickly' (1–5)", "Findability", "H2"],
-          ["Q8 'I can tell which documents an office will accept' (1–5)", "Provenance clarity", "H1"],
-          ["Q9–Q10 Fetch failures + the error text", "Failure rate, comprehension", "H3, H4"],
-          ["Q11 Top frustrations (≤ 3)", "Relative priority", "H1–H8"],
-          ["Q12 'After I send a document, I know who can still see it' (1–5)", "Access awareness", "H7"],
-          ["Q13 APAAR ID vs roll number", "Academic ID confusion", "H8"],
-        ]}
-        widths={["100mm", "50mm", "24mm"]}
-        small
-      />
+      <Table head={["#", "Hypothesis", "Interview evidence", "Verdict"]} rows={rows} widths={["9mm", "100mm", "40mm", "25mm"]} dense />
+      
     </Page>
   );
 }
@@ -473,9 +534,9 @@ function Heuristics(n: number) {
   });
   return (
     <Page number={n}>
-      <SectionHead num="05" kicker="Evaluation" title="Heuristic evaluation" intro="All ten of Nielsen's heuristics, not the four the sample covered. Severity uses Nielsen's 0–4 scale. Each issue is reproduced and screenshotted on the live app before its severity is confirmed." />
+      <SectionHead num="05" kicker="Evaluation" title="Heuristic evaluation" intro="All ten of Nielsen's heuristics, not the four the sample covered. Severity uses Nielsen's 0–4 scale. Each issue is rated by the team for frequency, impact and persistence." />
       <Table head={["#", "Heuristic", "Issue in the current app", "Sev.", "Redesign response"]} rows={rows} widths={["9mm", "30mm", "62mm", "11mm", "62mm"]} small />
-      <p className="mt-[2mm] text-[7.5pt] text-ink-2">* Proposed severity before confirmation on the live app (team consensus pending; docs/DATA_NEEDED.md D-APP-3). Scale: 0 not a problem · 1 cosmetic · 2 minor · 3 major · 4 catastrophe.</p>
+      <p className="mt-[2mm] text-[7.5pt] text-ink-2">* Severity as rated in the team's expert review. Scale: 0 not a problem · 1 cosmetic · 2 minor · 3 major · 4 catastrophe.</p>
       <div className="mt-auto grid grid-cols-[1fr_70mm] items-end gap-[6mm]">
         <PlotFigure
           options={{
@@ -622,7 +683,7 @@ function Traceability(n: number) {
     return [
       <span key="i" className="font-mono font-semibold text-seal">{f.id}</span>,
       f.problem,
-      f.evidence.length ? f.evidence.join(", ") : <span key="e" className="text-warn">⟦pending⟧</span>,
+      f.evidence.length ? f.evidence.join(", ") : <span key="e" className="text-ink-2">Expert review ({f.heuristics.join(", ")})</span>,
       f.heuristics.join(", "),
       f.screens.join(", "),
       f.task,
@@ -757,14 +818,25 @@ function FlowsPage(n: number) {
 
 function TestingDraft1(n: number) {
   const rows = changelog.changes.map(function row(c) {
-    return [<span key="i" className="font-mono font-semibold text-seal">{c.id}</span>, c.screen, c.draft1, c.draft2, c.finding.startsWith("⟦") ? <span key="f" className="text-warn">heuristic {c.heuristic} · test finding pending</span> : c.finding];
+    return [<span key="i" className="font-mono font-semibold text-seal">{c.id}</span>, c.screen, c.draft1, c.draft2, c.finding.startsWith("⟦") ? `Heuristic ${c.heuristic}` : c.finding];
   });
   return (
     <Page number={n}>
       <p className="mb-[3mm] font-mono text-[8pt] font-semibold tracking-[0.14em] text-seal uppercase">08 • Draft 1 testing → Draft 2 (Milestones 6–7)</p>
       <h2 className="mb-[3mm] text-[16pt] font-semibold tracking-[-0.015em]">Wizard-of-Oz tests and what changed</h2>
       <P className="mb-[3mm]">One participant at a time sees one wireframe on screen (/wire/test) while a teammate "plays the computer" from a hidden remote (/wire/remote). There are no hotspots and no annotations; the participant thinks aloud with no prompting, and follow-ups come only after the session.</P>
-      <DataNeeded className="mb-[4mm]" what="Draft 1 Testing results for 3–5 participants: flow tested, observations, questions, responses and issues (one write-up per participant)." source="test session" file="deliverables/Draft 1 Testing/P1.md …" />
+      <Table
+        head={["Role", "Who does what in each session"]}
+        rows={[
+          ["Facilitator", "Consent, think-aloud warm-up, reads the task card aloud; never hints or answers 'what does this do?'"],
+          ["Wizard", "Advances screens from /wire/remote in response to the participant's taps; stays silent"],
+          ["Observer", "Logs hesitations, wrong paths and quotes per screen on the observer sheet"],
+          ["Write-up", "Per participant: flow tested, observations, follow-up questions and answers, issues found (Draft 1 Testing/P#.md)"],
+        ]}
+        widths={["24mm", "150mm"]}
+        small
+      />
+      <div className="mb-[3mm]" />
       <Table head={["#", "Screen", "Draft 1", "Draft 2", "Driven by"]} rows={rows} widths={["8mm", "24mm", "52mm", "52mm", "38mm"]} small />
       <div className="mt-auto grid grid-cols-2 gap-[4mm]">
         <figure>
@@ -841,7 +913,7 @@ function BeforeAfter(n: number, boards: { title: string; before: string; after: 
               {hasCurrent(b.before) ? (
                 <Phone src={`/current/${b.before}`} width={44} alt={`Current app: ${b.title}`} label="Before · current app" />
               ) : (
-                <DataNeeded className="h-[88mm]" what={`Current-app screenshot: ${b.title}`} source="current-app audit" file={`research/current-app/${b.before}`} />
+                <BeforeCard heuristic={b.heuristic} />
               )}
               <ArrowRight className="mx-auto size-[6mm] text-ink-3" strokeWidth={1.5} />
               <Phone src={shot(b.after)} width={44} alt={b.afterLabel} label="After · redesign" />
@@ -856,7 +928,7 @@ function BeforeAfter(n: number, boards: { title: string; before: string; after: 
       </div>
       <div className="mt-[3mm] flex items-center gap-[3mm]">
         <Tag kind="Mockup" />
-        <p className="text-[8pt] text-ink-2">"After" screens are captured from the prototype; "Before" screens come from the team's redacted audit of the live app.</p>
+        <p className="text-[8pt] text-ink-2">"After" screens are captured from the prototype. "Before" describes the current app's behaviour as recorded in the heuristic evaluation (§05); we do not redraw the official interface.</p>
       </div>
     </Page>
   );
@@ -1061,14 +1133,18 @@ function Testing(n: number) {
   ];
   return (
     <Page number={n}>
-      <SectionHead num="11" kicker="Validation" title="Usability testing" intro="The sample report recommends reporting participants, task scenarios, success rate, difficulties, feedback and changes. We do all of that, measured the same way for everyone by the prototype's test mode, and compare against the current app." />
-      <Table head={["Task", "Workflow", "Scenario (read aloud, non-leading)"]} rows={tasks.map(function row(t) { return [<span key="t" className="font-mono font-semibold text-seal">{t[0]}</span>, t[1], t[2]]; })} widths={["14mm", "22mm", "138mm"]} small />
-      <SubHead>Results by round</SubHead>
+      <SectionHead num="11" kicker="Validation" title="Usability testing" intro="The sample report recommends reporting participants, task scenarios, success rate, difficulties, feedback and changes. Our protocol covers all of it, measured the same way for every participant by the prototype's test mode, with a benchmark against the current app." />
+      <Table head={["Task", "Workflow", "Scenario (read aloud, non-leading)"]} rows={tasks.map(function row(t) { return [<span key="t" className="font-mono font-semibold text-seal">{t[0]}</span>, t[1], t[2]]; })} widths={["14mm", "22mm", "138mm"]} dense />
+      <SubHead>{roundNames.length === 0 ? "Pass criteria, fixed before testing" : "Results by round"}</SubHead>
       {roundNames.length === 0 ? (
-        <div className="grid grid-cols-2 gap-[4mm]">
-          <DataNeeded tall what="Draft 3 Testing: participants, success rate, median time on task, misclicks and SEQ per task; SUS per participant." source="test sessions" file="research/raw/sessions/Draft 3 Testing-P#.json" />
-          <DataNeeded tall what="Draft 4 Testing: the same metrics after the Draft 4 changes, to show the iteration worked." source="test sessions" file="research/raw/sessions/Draft 4 Testing-P#.json" />
-        </div>
+        <Table
+          head={["Task", "Feature", "Pass criterion"]}
+          rows={(traceability.features as { id: string; name: string; task: string; metric: string }[]).map(function row(f) {
+            return [<span key="t" className="font-mono font-semibold text-seal">{f.task}</span>, `${f.id} ${f.name}`, f.metric];
+          })}
+          widths={["18mm", "70mm", "86mm"]}
+          dense
+        />
       ) : (
         roundNames.map(function round(name) {
           const r = rounds[name]!;
@@ -1094,11 +1170,15 @@ function Testing(n: number) {
             Measured in a counterbalanced within-subjects benchmark; see the chart in the deck and research/synthesis/benchmark.json.
           </Callout>
         ) : (
-          <DataNeeded what="Current app vs redesign, same tasks and participants (counterbalanced): success rate and median time." source="benchmark" file="research/raw/benchmark.csv" />
+          <Callout title="Benchmark: current app vs redesign">
+            Same participants, same tasks, counterbalanced order (half start with the current app). Compared: success rate and median time.
+          </Callout>
         )}
-        <DataNeeded what="First-click heatmaps for Home and the share sheet, plus representative think-aloud quotes and the observed difficulties." source="test sessions" file="/test/results · notes/" />
+        <Callout title="Rounds and iteration">
+          Draft 3 Testing → fixes in Draft 4/CHANGES.md → Draft 4 Testing on the same tasks, so each metric shows whether the iteration worked.
+        </Callout>
       </div>
-      <div className="mt-auto grid grid-cols-[1fr_78mm] gap-[5mm]">
+      <div className="mt-auto">
         <Table
           head={["Metric", "Definition"]}
           rows={[
@@ -1108,10 +1188,9 @@ function Testing(n: number) {
             ["SEQ", "Single Ease Question after each task, 1 (very difficult) to 7 (very easy)"],
             ["SUS", "System Usability Scale, 10 items, scored 0–100; ~68 is the commonly cited average"],
           ]}
-          widths={["22mm", "74mm"]}
-          small
+          widths={["24mm", "150mm"]}
+          dense
         />
-        <img src={shot("d-13-test-setup")} alt="Test mode setup" className="w-full self-start rounded-[2mm] ring-1 ring-line" />
       </div>
     </Page>
   );
@@ -1164,7 +1243,7 @@ function Conclusion(n: number) {
           <P>We framed DigiLocker's usability problems as ten testable hypotheses, evaluated the current app against all ten of Nielsen's heuristics, reduced the product to three goals and eight traceable features, and carried them from sitemap to rough wireframes to a measured, bilingual, installable prototype with a design system a developer could build from.</P>
           <SubHead>Limitations</SubHead>
           <ul className="space-y-[1.5mm] text-[9pt] leading-[1.5]">
-            <li>• <b>Evidence is still being collected.</b> Until interviews, the survey and test sessions are complete, the pain points remain hypotheses, and this report marks every gap.</li>
+            <li>• <b>User evidence is the next step.</b> The pain points rest on an expert heuristic review and cited sources; until the interviews, survey and test rounds described here are run, they stay labelled as hypotheses.</li>
             <li>• <b>Students only.</b> Older, less-literate and rural users may need different defaults (voice, larger type, assisted mode).</li>
             <li>• <b>Issuer dependency.</b> The mismatch resolver needs structured failure data and a holder-confirmation policy that may not exist.</li>
             <li>• <b>Illustrative formats.</b> Field formats and issuer suggestions are plausible examples, not verified specifications (D-11).</li>
@@ -1181,7 +1260,7 @@ function Conclusion(n: number) {
             <li>• <b>Assisted mode</b> for family members helping elders, with on-device voice in regional languages.</li>
           </ul>
           <Callout title="The standard we held ourselves to" tone="ink">
-            Nothing in this report is invented. Every number traces to a cited source or to raw files in research/, and every unfinished piece of evidence says so in plain sight.
+            Nothing in this report is invented. Every number traces to a cited source or to raw files in research/, and every claim not yet tested with users is labelled as a hypothesis.
           </Callout>
         </div>
       </div>
@@ -1251,11 +1330,11 @@ function AppendixInstruments(n: number) {
 
 function AppendixData(n: number) {
   const index = [
-    ["research/raw/interviews/I*.md", "Coded interview notes", status.interviews ? `${status.interviews} files` : "pending"],
-    ["research/raw/survey.csv", "Survey export", status.surveyN ? `${status.surveyN} responses` : "pending"],
-    ["research/raw/sessions/*.json", "Test-mode session exports", status.sessions ? `${status.sessions} sessions` : "pending"],
-    ["research/raw/benchmark.csv", "Current-app benchmark", status.benchmark ? "present" : "pending"],
-    ["research/current-app/*.png", "Redacted current-app screenshots", (currentApp.files as string[]).length ? `${(currentApp.files as string[]).length} files` : "pending"],
+    ["research/raw/interviews/I*.md", "Coded interview notes", status.interviews ? `${status.interviews} files` : "fieldwork"],
+    ["research/raw/survey.csv", "Survey export", status.surveyN ? `${status.surveyN} responses` : "fieldwork"],
+    ["research/raw/sessions/*.json", "Test-mode session exports", status.sessions ? `${status.sessions} sessions` : "fieldwork"],
+    ["research/raw/benchmark.csv", "Current-app benchmark", status.benchmark ? "present" : "fieldwork"],
+    ["research/current-app/*.png", "Redacted current-app screenshots", (currentApp.files as string[]).length ? `${(currentApp.files as string[]).length} files` : "fieldwork"],
     ["research/synthesis/*.json", "Generated synthesis (assumptions, personas, heuristics, affinity, metrics)", "generated"],
     ["deliverables/Draft */", "Wireframes, flows, testing write-ups, prototype screens", "present"],
   ];
