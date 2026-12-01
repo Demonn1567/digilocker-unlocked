@@ -103,7 +103,12 @@ function ingestSurvey() {
     for (const r of rows) {
       if (!r[q]) continue;
       answered += 1;
-      for (const part of r[q].split(/,\s+(?=[A-Z])/)) counts[part.trim()] = (counts[part.trim()] ?? 0) + 1;
+      // Google Forms exports checkbox answers joined by ";" (CSV download) or ", " (Sheets export).
+      const parts = r[q].includes(";") ? r[q].split(";") : r[q].split(/,\s+(?=[A-Z])/);
+      for (const raw of parts) {
+        const part = raw.trim();
+        if (part) counts[part] = (counts[part] ?? 0) + 1;
+      }
     }
     result.questions[q] = { type: "multi", counts, answered };
   }
