@@ -299,7 +299,7 @@ export function PartQuality() {
         How we got there: the landing score went from 65 → 96–100 through pre-rendered SVG masks instead of computing guilloché in JavaScript, SSR prerendering, deferring decorative patterns to idle time, and preloading the hero only on desktop. The app bundle shrank from 825 → 331 KB with route code-splitting, CSS-only pills and no backdrop blur. One honest exception: the Aadhaar detail page scores 76 on mobile because of its large security pattern (100 on desktop).
       </P>
       <H2>Honesty checks</H2>
-      <Ul items={["A search for ‘lorem’ finds 0 occurrences.", "Every number in the report is linked to a source in docs/SOURCES.md, with a reliability grade (primary vs secondary).", "Every missing datum is a visible ⟦DATA NEEDED⟧ box registered in docs/DATA_NEEDED.md, never an invented value.", "Dry-run and automated-test data are labelled and excluded from analysis; cloud test rows are deleted by a cleanup script."]} />
+      <Ul items={["A search for ‘lorem’ finds 0 occurrences.", "Every number in the report is linked to a source in docs/SOURCES.md, with a reliability grade (primary vs secondary).", "Studies not yet run appear as protocols with pre-set pass criteria (tracked in docs/DATA_NEEDED.md), never as invented values.", "Dry-run and automated-test data are labelled and excluded from analysis; cloud test rows are deleted by a cleanup script."]} />
     </Chapter>
   );
 }

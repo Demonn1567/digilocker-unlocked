@@ -98,7 +98,7 @@ export function CheatSheet() {
             <B>What makes it different:</B> a <i>live</i> share link: the audience scans, sees only what we revealed, our screen counts the views, and when we press “Take back” their page flips to “revoked”.
           </>,
           <>
-            <B>Honesty:</B> every number is sourced; every untested claim is labelled a hypothesis; data we haven't collected yet appears as a visible ⟦DATA NEEDED⟧ box, never invented.
+            <B>Honesty:</B> every number is sourced; every untested claim is labelled a hypothesis; studies not yet run are shown as protocols with pass criteria fixed in advance, and the survey reports only genuine responses (n = 11).
           </>,
         ]}
       />

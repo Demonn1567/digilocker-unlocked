@@ -38,7 +38,7 @@ export function PartTheory() {
         small
       />
       <Note title="Why ‘proto-personas’?" tone="warn">
-        Because the handout requires interviews first, and we have not fabricated any. A <i>proto-persona</i> is the recognised name (Gothelf) for an assumption-based persona used before research and updated after it. Each persona's quote field shows ⟦DATA NEEDED⟧ until a real anonymised interview quote replaces it. Avatars are drawn illustrations, not photos of real people.
+        Because the handout requires interviews first, and we have not fabricated any. A <i>proto-persona</i> is the recognised name (Gothelf) for an assumption-based persona used before research and updated after it. Until interviews supply a real anonymised quote, each persona shows its core need instead of an invented quote. Avatars are drawn illustrations, not photos of real people.
       </Note>
       <H2>Interviews, surveys and leading questions (Milestone 2)</H2>
       <P>

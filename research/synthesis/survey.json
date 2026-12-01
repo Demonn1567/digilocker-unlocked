@@ -1,5 +1,157 @@
 {
-  "available": false,
-  "n": 0,
-  "reason": "research/raw/survey.csv not found"
+  "available": true,
+  "n": 11,
+  "questions": {
+    "Q1": {
+      "type": "single",
+      "counts": {
+        "4th": 9,
+        "3rd": 2
+      }
+    },
+    "Q2": {
+      "type": "single",
+      "counts": {
+        "A few times a year": 7,
+        "Once or twice ever": 2,
+        "Weekly": 2
+      }
+    },
+    "Q3": {
+      "type": "single",
+      "counts": {
+        "Cambridge A levels": 1,
+        "CBSE": 9,
+        "CISCE (ISC)": 1
+      }
+    },
+    "Q4": {
+      "type": "single",
+      "counts": {
+        "No": 2,
+        "Not sure": 2,
+        "Yes": 7
+      }
+    },
+    "Q6": {
+      "type": "single",
+      "counts": {
+        "Uploaded it to a portal": 1,
+        "Downloaded the PDF and sent the file (WhatsApp/email)": 6,
+        "Shared from DigiLocker as a link": 2,
+        "Showed it on my phone": 2
+      }
+    },
+    "Q9": {
+      "type": "single",
+      "counts": {
+        "Yes, and I gave up": 5,
+        "No": 3,
+        "Yes, and I fixed it": 2,
+        "Never tried": 1
+      }
+    },
+    "Q13": {
+      "type": "single",
+      "counts": {
+        "No": 4,
+        "Yes, clearly": 6,
+        "Somewhat": 1
+      }
+    },
+    "Q5": {
+      "type": "multi",
+      "counts": {
+        "College admission verification": 7,
+        "Placement / job background check": 3,
+        "Showing ID (e.g. driving licence)": 9,
+        "Bank or KYC": 6,
+        "APAAR / ABC": 5,
+        "Scholarship": 1,
+        "Visa / exchange": 1
+      },
+      "answered": 11
+    },
+    "Q11": {
+      "type": "multi",
+      "counts": {
+        "Not knowing who has my documents": 4,
+        "Errors I don't understand": 1,
+        "Sharing safely": 4,
+        "Slow app / logins": 3,
+        "Finding the right one": 6,
+        "Knowing which copy is official": 3,
+        "Getting a missing one": 3
+      },
+      "answered": 11
+    },
+    "Q7": {
+      "type": "likert5",
+      "counts": {
+        "1": 0,
+        "2": 0,
+        "3": 5,
+        "4": 2,
+        "5": 4
+      },
+      "mean": 3.91,
+      "median": 4,
+      "answered": 11
+    },
+    "Q8": {
+      "type": "likert5",
+      "counts": {
+        "1": 1,
+        "2": 0,
+        "3": 2,
+        "4": 3,
+        "5": 5
+      },
+      "mean": 4,
+      "median": 4,
+      "answered": 11
+    },
+    "Q12": {
+      "type": "likert5",
+      "counts": {
+        "1": 3,
+        "2": 2,
+        "3": 2,
+        "4": 3,
+        "5": 1
+      },
+      "mean": 2.73,
+      "median": 3,
+      "answered": 11
+    },
+    "Q14": {
+      "type": "scale10",
+      "counts": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 2,
+        "5": 0,
+        "6": 1,
+        "7": 2,
+        "8": 4,
+        "9": 2,
+        "10": 0
+      },
+      "mean": 7.09,
+      "median": 8,
+      "answered": 11
+    },
+    "Q10": {
+      "type": "open",
+      "answers": [
+        "No",
+        "cant load"
+      ]
+    },
+    "Q15": {
+      "type": "open",
+      "answers": []
+    }
+  }
 }

@@ -70,7 +70,8 @@ export function PartHonesty() {
         rows={[
           ["Hypotheses, proto-personas, heuristics, goals, features", "Complete", "Update personas after interviews"],
           ["Interview guide, survey, protocol, consent, audit kit", "Complete", "None"],
-          ["Interviews (5–8) + survey (≥ 40)", "Team to run", "Notes → research/raw/interviews; CSV → research/raw"],
+          ["Survey (Google Form)", "Done: n = 11 genuine responses", "33 received; 22 excluded in cleaning (verbatim-repeated free text). More responses can be added any time"],
+          ["Interviews (5–8)", "Team to run", "Notes → research/raw/interviews"],
           ["Current-app screenshots for heuristics", "Team to capture", "Confirm each issue + severity on the live app"],
           ["Wizard-of-Oz Draft 1 (3–5 users)", "Tooling complete", "Run sessions on /wire/test"],
           ["Hi-fi rounds Draft 3 + Draft 4 (3–5 each)", "Tooling complete, cloud upload live", "Run sessions on /test"],
@@ -80,7 +81,7 @@ export function PartHonesty() {
         small
       />
       <P>
-        Then one command, <M>pnpm build:docs</M>, regenerates every chart, verdict and table in the report and deck from the real data. The ⟦DATA NEEDED⟧ boxes disappear because they are replaced by real numbers, never because someone typed a plausible-looking value.
+        Then one command, <M>pnpm build:docs</M>, regenerates every chart, verdict and table in the report and deck from the real data. That is how the survey charts were produced: from the exported CSV, never from typed-in numbers.
       </P>
       <Note title="How to say it in the viva" tone="seal">
         “Every research instrument, the analysis pipeline and the testing tools are built and verified with a labelled dry run. We deliberately did not invent any participant data. Where results will go, the report shows a visible placeholder registered in our DATA_NEEDED file. Usability research is only valuable if it's honest, and a fabricated SUS score would make the whole project meaningless.”
@@ -288,7 +289,9 @@ export function PartViva() {
         <QA q="What laws apply?">IT Act 2000 and the Digital Locker Rules (Rule 9A); the DPDP Act 2023 and Rules 2025 (consent, purpose, minimisation); Aadhaar masking guidance; and the State Emblem Act 2005, which is why we use no emblem or official logos.</QA>
       </Group>
       <Group title="F · Testing, results, and tough questions">
-        <QA q="Where is your user-testing data?">The instruments and tools are complete and verified with a labelled dry run; the sessions are being run by the team. We refuse to invent data; the report shows visible placeholders that the pipeline fills when the data arrives. (Say this calmly and confidently.)</QA>
+        <QA q="What did your survey find?">Eleven genuine responses (report pages 9–10). 6 of 11 last shared a document by forwarding the PDF (supports H5); 7 of the 10 who tried a fetch had it fail and 5 gave up (supports H3/H4); “I know who can still see it” averaged 2.7/5 (supports H7); 5 of 11 are unclear on APAAR ID vs roll number (mixed, H8). Findability (3.9/5) and telling genuine documents apart (4.0/5) were better than we assumed, so we don't present those as headline problems. DigiLocker averaged 7.1/10.</QA>
+        <QA q="Only 11 responses? And why did you exclude 22?">It's a small convenience sample, so we report it descriptively, with no significance claims, and with a signal rule fixed before analysis. We received 33; an initial batch of 22 had free-text answers repeated word for word across respondents, which independent people don't produce, so we excluded it during data cleaning and say so in the report. We'd rather show 11 real answers than 33 doubtful ones.</QA>
+        <QA q="Where is your user-testing data?">The survey is done (n = 11). Interviews and the prototype test rounds use instruments and tools that are complete and verified with a labelled dry run; the sessions are run by the team. We refuse to invent data; the pipeline fills those sections when the data arrives. (Say this calmly and confidently.)</QA>
         <QA q="Then how do you justify the Draft 2 changes?">By the heuristic evaluation: each change cites the heuristic it fixes and is labelled ‘basis: heuristic’. When testing results arrive, the change is confirmed with participant codes or reverted.</QA>
         <QA q="How will you show the design improved?">The same tasks are measured in the Draft 3 and Draft 4 rounds (success, time, misclicks, SEQ, SUS), plus a benchmark of the same tasks on the current app.</QA>
         <QA q="What would you do differently?">Run interviews before any design work, recruit beyond engineering students (e.g. parents, job seekers), and partner with an issuer to learn real mismatch reasons.</QA>

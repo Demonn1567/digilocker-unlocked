@@ -1,0 +1,7 @@
+{
+  "received": 33,
+  "kept": 11,
+  "excluded": 22,
+  "after": "2026/12/01 8:46:00 PM",
+  "reason": "an initial batch whose free-text answers repeated verbatim across respondents"
+}
