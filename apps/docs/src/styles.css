@@ -75,3 +75,52 @@ figure.plot svg,
   font-family: var(--font-sans);
   overflow: visible;
 }
+
+/* Project guide: flowing A4 document */
+.guide {
+  width: 210mm;
+  padding: 14mm 16mm;
+  background: #fff !important;
+  --paper: #fff;
+}
+.guide-chapter {
+  break-before: page;
+}
+.guide-cover {
+  break-after: page;
+}
+.guide-cover + .guide-chapter,
+.guide > .guide-chapter:first-child {
+  break-before: auto;
+}
+.guide-cover-only .guide-cover {
+  margin: 0 !important;
+  width: 210mm;
+}
+.guide-avoid,
+.guide-avoid tr {
+  break-inside: avoid;
+}
+.guide-h2,
+.guide-h3 {
+  break-after: avoid;
+}
+.guide table tr {
+  break-inside: avoid;
+}
+.guide thead {
+  display: table-header-group;
+}
+@media print {
+  html:has(.guide),
+  body:has(.guide) {
+    background: #fff !important;
+  }
+  .guide {
+    width: auto;
+    padding: 0;
+  }
+  .guide-cover {
+    margin: 0 !important;
+  }
+}
