@@ -108,9 +108,15 @@ function ingestSurvey() {
     result.questions[q] = { type: "multi", counts, answered };
   }
   for (const q of [...SURVEY.likert5, ...SURVEY.scale10]) {
-    const values = rows.map(function value(r) {
-      return Number(r[q]);
-    }).filter(Number.isFinite);
+    // Skipped questions export as empty cells; Number("") is 0, so drop blanks before converting.
+    const values = rows
+      .filter(function answered(r) {
+        return r[q] !== undefined && String(r[q]).trim() !== "";
+      })
+      .map(function value(r) {
+        return Number(r[q]);
+      })
+      .filter(Number.isFinite);
     const max = SURVEY.scale10.includes(q) ? 10 : 5;
     const counts = {};
     for (let v = 1; v <= max; v += 1) counts[v] = 0;

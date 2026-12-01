@@ -21,7 +21,8 @@
     "pull": "node scripts/pull-cloud.mjs",
     "test:backend": "node scripts/test-backend.mjs && node scripts/cloud-cleanup.mjs",
     "cloud:cleanup": "node scripts/cloud-cleanup.mjs",
-    "build:guide": "node scripts/render-guide.mjs"
+    "build:guide": "node scripts/render-guide.mjs",
+    "survey:import": "node scripts/import-survey.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

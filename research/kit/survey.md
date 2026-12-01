@@ -25,8 +25,18 @@
 | Q14 | If you rated DigiLocker out of 10, what would you give it? | Linear scale 1–10 | 1 … 10 | — (mirrors sample report) |
 | Q15 | Anything else about DigiLocker or documents you'd like to tell us? | Paragraph | — | open |
 
+## Build the form (2 minutes)
+
+`research/kit/google-form.gs` builds this exact form in your Google account: all 15 questions, the "Never → skip to Q13" branch, the 1–5 and 1–10 scales, "tick up to 3" validation on Q11, the anonymous settings and the confirmation message. Open https://script.google.com → New project → paste the file → Run `createSurvey` → allow access → copy the live link from the log. Then, in the form editor, turn on "Shuffle option order" for Q5, Q6 and Q11 (Apps Script can't set it).
+
+## Message to send (WhatsApp class, hostel and club groups)
+
+> Hi! We're doing a usability project on DigiLocker for UCT701 and need 4 minutes of your time. Anonymous, no names or ID numbers: <LINK>. If you've ever downloaded your marksheet or Aadhaar from DigiLocker (or tried and failed), your answer really helps 🙏 Please forward to your batch!
+
+Send it to 4–5 groups (one per team member's batch/hostel/club), then a single reminder the next evening. That reliably gets 40+ real responses within a day or two.
+
 ## Export → analysis
 
 1. In Google Forms → Responses → ⋮ → **Download responses (.csv)**.
-2. Rename the columns to the IDs in `research/raw/survey.schema.csv` (Q1…Q15; keep Timestamp). Checkbox answers stay as Google exports them (comma-separated in one cell).
-3. Save as `research/raw/survey.csv` and run `pnpm build:docs`. Every chart in the report and deck regenerates from this file.
+2. Run `pnpm survey:import ~/Downloads/<the downloaded file>.csv`. It renames the columns to Q1…Q15 (it never changes, adds or removes answers) and writes `research/raw/survey.csv`.
+3. Run `pnpm build:docs`. Every chart in the report and deck regenerates from this file.
