@@ -34,6 +34,14 @@ import {
 } from "@local/components/survey-charts";
 import { Architecture } from "@local/components/architecture";
 import { Callout, P, Page, SectionHead, SubHead, Table } from "./Page";
+import {
+  ComparisonPage1,
+  ComparisonPage2,
+  ExportPage,
+  InclusivePage,
+  ProcessPage,
+  SequencePage,
+} from "./extra-pages";
 
 interface PageDef {
   toc?: { num: string; title: string };
@@ -236,7 +244,7 @@ function Contents(n: number, entries: { num: string; title: string; page: number
             Each artefact is labelled by fidelity: <Tag kind="Wireframe" /> low-fi,{" "}
             <Tag kind="Mockup" /> static hi-fi, <Tag kind="Prototype" /> interactive.
           </Callout>
-          <Callout title="Evidence, not assumptions" tone="warn">
+          <Callout title="Evidence and labelling" tone="warn">
             Claims not yet tested with users carry a <Tag kind="Hypothesis" /> label, and every
             study is reported with its protocol and the pass criteria fixed before data collection.
             No figure in this report is estimated or invented: every number traces to{" "}
@@ -269,7 +277,7 @@ function Summary(n: number) {
     },
     {
       k: "Design",
-      v: "Three goals (Find, Get, Share) and eight features, each traced to a user problem. A calm, official visual language whose signature, a generative guilloché, appears only on issuer-verified documents.",
+      v: "Three goals (Find, Get, Share) and eight features, each traced to a user problem. A restrained visual language in which a generative guilloché pattern appears only on issuer-verified documents.",
     },
     {
       k: "Built",
@@ -818,7 +826,7 @@ function SurveyResults(n: number) {
         04 • Survey results (Milestone 3)
       </p>
       <h2 className="text-[16pt] font-semibold tracking-[-0.015em]">
-        What {survey.n} students told us
+        Survey results (n = {survey.n})
       </h2>
       <P className="mb-[3mm] text-ink-2">
         Anonymous Google Form, filled in by students on their own phones. Each chart names the
@@ -901,7 +909,7 @@ function SurveyResults2(n: number) {
         {open15.length === 1 ? "" : "s"} for Q15. The depth behind these numbers comes from the
         interviews (coding frame on the next page).
       </P>
-      <Callout title="What this means for the design" tone="ink">
+      <Callout title="Implications for the design" tone="ink">
         The strongest signals are where the redesign concentrates: failed fetches that end in giving
         up (F4 guided Get, F5 mismatch resolver), PDF forwarding (F6 controlled sharing) and not
         knowing who can still see a document (F7 access centre). Findability and telling genuine
@@ -1141,7 +1149,7 @@ function Workflows(n: number) {
         06 • Three common workflows
       </p>
       <h2 className="mb-[5mm] text-[16pt] font-semibold tracking-[-0.015em]">
-        Why each beats the alternative
+        Workflows compared with current alternatives
       </h2>
       <div className="space-y-[4mm]">
         {flows.map(function flow(f) {
@@ -1170,10 +1178,7 @@ function Workflows(n: number) {
           );
         })}
       </div>
-      <Callout
-        className="mt-[4mm]"
-        title="Plus: onboarding, first use and login (mandatory in the brief)"
-      >
+      <Callout className="mt-[4mm]" title="Onboarding, first use and login (required by the brief)">
         Splash with the student-concept notice → three skippable value panels → sign in with mobile
         or Aadhaar → OTP (SMS autofill, resend timer) → PIN (weak-PIN guard) → optional fingerprint
         → <b>auto-discovery</b> ("We found 8 documents issued to you") → locker. The app re-locks
@@ -1320,7 +1325,7 @@ function Traceability(n: number) {
         06 • Requirement traceability
       </p>
       <h2 className="mb-[2mm] text-[16pt] font-semibold tracking-[-0.015em]">
-        Every feature traces to a user problem
+        Requirement traceability
       </h2>
       <P className="mb-[4mm] text-ink-2">
         Pain point → evidence → heuristic → feature → screens → test task → success metric. Evidence
@@ -1479,7 +1484,7 @@ function FlowsPage(n: number) {
         08 • User flows · Draft 1b → 2b
       </p>
       <h2 className="mb-[4mm] text-[16pt] font-semibold tracking-[-0.015em]">
-        Wireflows: each arrow is a user action
+        User flows (Draft 1b): each arrow is a user action
       </h2>
       <p className="mb-[2mm] text-[9pt] font-semibold">Draft 1b · W2 (before)</p>
       <img
@@ -1523,7 +1528,7 @@ function TestingDraft1(n: number) {
         08 • Draft 1 testing → Draft 2 (Milestones 6–7)
       </p>
       <h2 className="mb-[3mm] text-[16pt] font-semibold tracking-[-0.015em]">
-        Wizard-of-Oz tests and what changed
+        Wizard-of-Oz testing and the Draft 2 changes
       </h2>
       <P className="mb-[3mm]">
         One participant at a time sees one wireframe on screen (/wire/test) while a teammate "plays
@@ -1604,7 +1609,7 @@ function DesignSystem(n: number) {
         num="09"
         kicker="High-fidelity design"
         title="Mockups & design system"
-        intro="'Calm Authority': a beautifully made official object. One accent (seal indigo); green means only 'issued & verified'. The signature, a generative guilloché, is printed only on documents an issuer sent, so trust is visible without reading a label."
+        intro="Design principles: one accent colour (indigo) for actions; green reserved for 'issued and verified'; a generated guilloché pattern printed only on documents sent by an issuer, so provenance is recognisable without reading a label."
       />
       <div className="grid grid-cols-[1fr_74mm] gap-[6mm]">
         <div className="space-y-[4mm]">
@@ -1624,7 +1629,7 @@ function DesignSystem(n: number) {
           <div className="rounded-[3mm] bg-surface p-[4mm] ring-1 ring-line">
             <p className="text-[8pt] font-semibold tracking-[0.08em] text-ink-2 uppercase">Type</p>
             <p className="mt-[1mm] text-[20pt] leading-tight font-semibold tracking-[-0.025em]">
-              Geist · Calm Authority
+              Geist · Interface typeface
             </p>
             <p className="font-mono text-[11pt] tracking-[0.04em]">Geist Mono · XXXX XXXX 4821</p>
             <p className="text-[12pt]" lang="hi">
@@ -1843,7 +1848,7 @@ function PrototypeFlows(n: number) {
       </p>
       <div className="flex flex-1 flex-col justify-between">
         <FlowStrip
-          title="W1 · Recruiter needs documents tonight"
+          title="W1 · Sharing documents with a recruiter"
           caption="Pack → what they see (masked) → expiry & purpose → link + QR"
           shots={[
             ["m-10-home", "Home"],
@@ -1944,7 +1949,7 @@ function BackendPage(n: number) {
         10 • Working backend
       </p>
       <h2 className="mb-[2mm] text-[16pt] font-semibold tracking-[-0.015em]">
-        Share with control, proven on real devices
+        Working backend: sharing across devices
       </h2>
       <P className="mb-[4mm] text-ink-2">
         The prototype runs on a live backend (Supabase: Postgres with row-level security, Mumbai
@@ -2129,7 +2134,7 @@ function Growth(n: number) {
         num="12"
         kicker="Growth"
         title="Landing page & campaign"
-        intro="Milestone 10: a public landing page with a sign-up form and a deal for early users. Milestone 11: a two-week campaign that meets students at the moments DigiLocker hurts."
+        intro="Milestone 10: a public landing page with a sign-up form and a deal for early users. Milestone 11: a two-week campaign timed to the points at which students already use DigiLocker (admissions, APAAR drives, placements)."
       />
       <div className="grid grid-cols-[1fr_40mm] gap-[5mm]">
         <img
@@ -2236,7 +2241,7 @@ function Conclusion(n: number) {
               regional languages.
             </li>
           </ul>
-          <Callout title="The standard we held ourselves to" tone="ink">
+          <Callout title="Data integrity" tone="ink">
             Nothing in this report is invented. Every number traces to a cited source or to raw
             files in research/, and every claim not yet tested with users is labelled as a
             hypothesis.
@@ -2561,6 +2566,7 @@ export function Report() {
     },
     { toc: { num: "—", title: "Executive summary" }, render: Summary },
     { toc: { num: "01", title: "Introduction" }, render: Introduction },
+    { render: ProcessPage },
     { toc: { num: "02", title: "Pain points" }, render: PainPoints },
     {
       toc: { num: "03", title: "Personas" },
@@ -2598,10 +2604,15 @@ export function Report() {
         return BeforeAfter(n, boardsB);
       },
     },
+    { render: ComparisonPage1 },
+    { render: ComparisonPage2 },
     { toc: { num: "10", title: "Prototype" }, render: PrototypeIntro },
     { render: PrototypeFlows },
     { render: PrototypeStates },
+    { render: InclusivePage },
+    { render: ExportPage },
     { render: BackendPage },
+    { render: SequencePage },
     { toc: { num: "11", title: "Usability testing" }, render: Testing },
     { toc: { num: "12", title: "Growth: landing page & campaign" }, render: Growth },
     { toc: { num: "13", title: "Conclusion, limitations & future work" }, render: Conclusion },

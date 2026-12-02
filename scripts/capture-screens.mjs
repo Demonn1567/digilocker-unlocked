@@ -219,6 +219,9 @@ await withBrowser(async function capture(browser) {
   await go(page, "/m/settings", 1000);
   await page.getByText("Reading & accessibility").first().scrollIntoViewIfNeeded();
   await shot(page, "mobile", "m-93-settings-reading");
+  await go(page, "/m/doc/aadhaar", 1000);
+  await page.getByRole("button", { name: "Download" }).click();
+  await shot(page, "mobile", "m-94-download-sheet", 800);
   await context.close();
 
   // Desktop

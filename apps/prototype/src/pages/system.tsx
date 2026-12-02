@@ -59,7 +59,7 @@ function Swatch({ name, value, hex }: { name: string; value: string; hex: string
 const TYPE_SAMPLES: Record<string, string> = {
   display1: "Your documents, finally effortless.",
   display2: "Find · Get · Share",
-  display3: "Calm Authority",
+  display3: "Design system",
   title1: "Get a document",
   title2: "We found 8 documents",
   title3: "Class XII marksheet",
@@ -170,9 +170,9 @@ export function SystemPage() {
         <div className="relative overflow-hidden py-16">
           <Guilloche seed="system" variant="rosette" width={700} height={700} color="var(--seal)" opacity={0.12} className="pointer-events-none absolute -top-40 -right-40 size-[700px]" />
           <p className="font-mono text-footnote text-seal">Design system · v4 · developer handoff</p>
-          <h1 className="relative mt-3 max-w-[16ch] text-display1 font-semibold tracking-tight text-balance">Calm Authority</h1>
+          <h1 className="relative mt-3 max-w-[16ch] text-display1 font-semibold tracking-tight text-balance">Design system</h1>
           <p className="relative mt-4 max-w-[60ch] text-callout text-ink-2 text-pretty">
-            A beautifully made official object: quiet, trustworthy, premium. Every token below is generated from one file (packages/design-tokens/src/tokens.json) and every text pair is contrast-checked by a script on each build.
+            Specification for developers: colour, type, spacing, components and motion. Every token below is generated from one file (packages/design-tokens/src/tokens.json) and every text pair is contrast-checked by a script on each build.
           </p>
           <ConceptTag className="relative mt-6" text="Student concept redesign · not affiliated with MeitY, NeGD or DigiLocker" />
         </div>

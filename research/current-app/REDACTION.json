@@ -1,0 +1,75 @@
+{
+  "redaction": "Government emblems and department seals blurred; public pages only, no personal data.",
+  "captured": "2026-12-02",
+  "source": "https://www.digilocker.gov.in/ (public pages, standard browser)",
+  "boxes": {
+    "m-home": [
+      [
+        140,
+        85,
+        215,
+        160
+      ],
+      [
+        55,
+        780,
+        265,
+        995
+      ]
+    ],
+    "m-home-scrolled": [
+      [
+        140,
+        80,
+        215,
+        160
+      ]
+    ],
+    "m-signin": [
+      [
+        30,
+        70,
+        130,
+        175
+      ]
+    ],
+    "web-home": [
+      [
+        75,
+        35,
+        120,
+        90
+      ],
+      [
+        85,
+        712,
+        200,
+        822
+      ],
+      [
+        382,
+        712,
+        497,
+        822
+      ],
+      [
+        679,
+        712,
+        794,
+        822
+      ],
+      [
+        976,
+        712,
+        1091,
+        822
+      ],
+      [
+        1270,
+        712,
+        1370,
+        822
+      ]
+    ]
+  }
+}

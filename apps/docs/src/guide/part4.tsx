@@ -105,30 +105,29 @@ export function PartHonesty() {
 
 export function PartRunSheet() {
   return (
-    <Chapter num="12" kicker="Tomorrow" title="Presentation run-sheet and live demo" intro="22 slides, about 13 minutes, four speakers. The six seminar points are marked ①–⑥ on the slides.">
+    <Chapter num="12" kicker="Tomorrow" title="Presentation run-sheet and live demo" intro="19 slides, about 12 minutes, four speakers. The six seminar points are marked ①–⑥ on the slides.">
       <Tbl
         head={["#", "Slide", "Who", "Key line"]}
         rows={[
-          ["1", "Title", "Krish", "A usability redesign of India's document wallet. Student concept, not affiliated."],
+          ["1", "Title", "Krish", "A user-centred redesign of DigiLocker, tested with students. Student concept, not affiliated."],
           ["2", "9:04 pm", "Krish", "“Raise your hand if you've ever sent your Aadhaar as a PDF on WhatsApp.”"],
-          ["3", "① What DigiLocker is", "Krish", "Issuers push, requesters pull with consent; since 1 Jul 2015."],
-          ["4", "② Why care", "Krish", "70+ crore users, 5,437 doc types, Rule 9A legal parity."],
-          ["5", "③ What's good", "Rhea", "Verified, legal, free, an ecosystem. We fix usability, not the idea."],
-          ["6", "④ Limitations", "Rhea", "Pain points as hypotheses; say which are validated."],
+          ["3", "①② Product and why it matters", "Krish", "Issuers push, requesters pull with consent; 70+ crore users, 5,437 document types, Rule 9A."],
+          ["4", "③ What it does well", "Rhea", "Verified, legal, free, an ecosystem. We fix usability, not the idea."],
+          ["5", "④ Where it falls short", "Rhea", "Pain points as hypotheses H1–H10."],
+          ["6", "④ Current site vs redesign", "Rhea", "Real screenshots: promotions vs your documents; floating buttons over text. Give credit too."],
           ["7", "Personas", "Rhea", "Deadline Applicant vs Paperwork Fresher (proto)."],
-          ["8", "Research", "Rhea", "Non-leading interviews, survey, ten heuristics."],
-          ["9", "Ten heuristics", "Arsh", "Sample did 4; we did 10. Worst: N9 errors (proposed severity 4)."],
+          ["8", "What students told us", "Rhea", "n = 11: 6 forwarded the PDF; 7 of 10 fetches failed, 5 gave up."],
+          ["9", "Heuristic evaluation", "Arsh", "All ten, with severity. Worst: N9 (4)."],
           ["10", "3 goals, 8 features", "Arsh", "MVP discipline; every feature traced to a problem."],
-          ["11", "Design system", "Arsh", "Guilloché only on issued documents: trust made visible. 66/66 AA."],
-          ["12–13", "Before → After: find, get", "Arsh, Sivansh", "Issued vs uploaded made structural; ‘record not found’ → what, why, what to do."],
-          ["14–15", "W1, W2 flows", "Sivansh", "Pack → masked → 7 days → link. Search → suggested board → hints → resolver → seal."],
-          ["16", "Before → After: control", "Sivansh", "Access centre: views, expiry, take back + undo."],
-          ["17", "⑤ Implementation", "Krish", "App ↔ DigiLocker platform (OAuth 2.0 + PKCE, URIs) ↔ issuers/requesters. Risk: structured mismatch reasons."],
-          ["18", "LIVE DEMO (/app/live)", "Krish", "“Scan this. You're the recruiter.” Count climbs → Take back → every phone flips."],
-          ["19", "Testing", "Rhea", "WoZ → two hi-fi rounds; success, time, misclicks, SEQ, SUS. Real numbers only."],
-          ["20", "Growth", "Arsh", "Landing live, ‘first 500’ deal, six channels with UTMs."],
-          ["21", "⑥ New ideas", "Sivansh", "Selective disclosure, recruiter portal, one-tap admission, consent manager."],
-          ["22", "Close", "All", "“Try it on your phone now.” Questions."],
+          ["11", "Wireframes and user flow", "Sivansh", "Draft 1 → Draft 2 wireframes; W2 wireflow with the mismatch branch."],
+          ["12", "Design system", "Arsh", "Guilloché only on issued documents. 66/66 AA."],
+          ["13", "Two main workflows", "Sivansh", "W1 pack → masked → 7 days → link; W2 search → board → hints → resolver → seal."],
+          ["14", "Reading comfort and export", "Arsh", "Text size to 150%, high contrast, read aloud, large view; PDF/JSON/XML export."],
+          ["15", "⑤ Implementation", "Krish", "OAuth 2.0 + PKCE, document URIs; risk: structured mismatch reasons."],
+          ["16", "LIVE DEMO (/app/live)", "Krish", "“Scan this. You're the recruiter.” Count climbs → Take back → every phone flips."],
+          ["17", "How it is tested", "Rhea", "WoZ → two prototype rounds → benchmark; pass criteria fixed in advance."],
+          ["18", "⑥ New ideas and growth", "Sivansh", "Selective disclosure, recruiter portal, one-tap admission, consent manager; landing page and channels."],
+          ["19", "Thank you", "All", "“Try it on your phone now.” Questions."],
         ]}
         widths={["11mm", "40mm", "22mm", "105mm"]}
         small
@@ -141,7 +140,7 @@ export function PartRunSheet() {
             Tonight: open <M>{LIVE}/app/</M> and <M>/app/live</M> on the presenting laptop once, so it's cached. Charge phones.
           </>,
           "5 minutes before: open /app/live in a second tab; check Wi-Fi; check the QR is big on the projector; zoom to 100%.",
-          "At slide 18: switch tab. “Scan this. You're the recruiter.” Wait for the view count to climb (it refreshes every 1.5 s).",
+          "At slide 16: switch tab. “Scan this. You're the recruiter.” Wait for the view count to climb (it refreshes every 1.5 s).",
           "Ask one person to read aloud what they see: Aadhaar masked, ‘Hidden by the sender’.",
           "Press Take back. Within a few seconds every phone shows ‘Access taken back’. Pause and let the room react.",
           "Optional: ‘Share it again’ to show undo; ‘New link’ for a fresh code.",
@@ -289,6 +288,9 @@ export function PartViva() {
         <QA q="What laws apply?">IT Act 2000 and the Digital Locker Rules (Rule 9A); the DPDP Act 2023 and Rules 2025 (consent, purpose, minimisation); Aadhaar masking guidance; and the State Emblem Act 2005, which is why we use no emblem or official logos.</QA>
       </Group>
       <Group title="F · Testing, results, and tough questions">
+        <QA q="How does your design help older users?">Four reading aids: text size from 100% to 150% (offered on the very first screen, before sign-in, and saved on the device), high contrast, read aloud in English or Hindi on the device (ID numbers only as their last four digits), and a large view of the key details for reading out at a counter. Layouts adapt: the overlapping card stack becomes a plain list. An automated test opens every screen at 150% on a 360 × 640 phone and fails if any control can't be reached; it caught a real bug (the search Cancel button was pushed off-screen), which we fixed.</QA>
+        <QA q="Why export as JSON or XML?">So document details can be reused by other systems (college portals, HR tools, archives) without re-typing. PDF is for people; JSON and XML are for machines. The format is versioned (dlu-document/1). Whatever the app hides stays hidden: the ID and masked fields are exported masked, and the file is saved on the device only. A test downloads both formats, parses them, and checks the full ID never appears.</QA>
+        <QA q="How did you compare with the real app?">We captured the public DigiLocker website in a normal mobile browser (no login, emblems blurred) and set it side by side with our screens, naming the heuristic each time and giving credit where it's due: the site has pause controls, A+/A/A− text sizes on desktop and an Aadhaar/VID fallback. The issues we show are the promotional first screen and floating buttons covering body text. Logged-in screens are compared through the heuristic review, because capturing them would expose personal data.</QA>
         <QA q="What did your survey find?">Eleven genuine responses (report pages 9–10). 6 of 11 last shared a document by forwarding the PDF (supports H5); 7 of the 10 who tried a fetch had it fail and 5 gave up (supports H3/H4); “I know who can still see it” averaged 2.7/5 (supports H7); 5 of 11 are unclear on APAAR ID vs roll number (mixed, H8). Findability (3.9/5) and telling genuine documents apart (4.0/5) were better than we assumed, so we don't present those as headline problems. DigiLocker averaged 7.1/10.</QA>
         <QA q="Only 11 responses? And why did you exclude 22?">It's a small convenience sample, so we report it descriptively, with no significance claims, and with a signal rule fixed before analysis. We received 33; an initial batch of 22 had free-text answers repeated word for word across respondents, which independent people don't produce, so we excluded it during data cleaning and say so in the report. We'd rather show 11 real answers than 33 doubtful ones.</QA>
         <QA q="Where is your user-testing data?">The survey is done (n = 11). Interviews and the prototype test rounds use instruments and tools that are complete and verified with a labelled dry run; the sessions are run by the team. We refuse to invent data; the pipeline fills those sections when the data arrives. (Say this calmly and confidently.)</QA>
@@ -351,8 +353,8 @@ export function PartGlossary() {
       <Tbl
         head={["Deliverable", "Path / URL"]}
         rows={[
-          ["Report (32 pp)", "deliverables/Report/DigiLocker-Unlocked-Report.pdf"],
-          ["Deck (22 slides) + speaker notes", "deliverables/Presentation/"],
+          ["Report (40 pp)", "deliverables/Report/DigiLocker-Unlocked-Report.pdf"],
+          ["Deck (19 slides) + speaker notes", "deliverables/Presentation/"],
           ["Demo video (2:45)", "deliverables/Final/demo.mp4 (+ script, captions)"],
           ["Written answers M0–M11", "deliverables/Written Answers/"],
           ["Drafts 1a, 1b, 2a, 2b, 3, 4 + testing folders", "deliverables/Draft */"],

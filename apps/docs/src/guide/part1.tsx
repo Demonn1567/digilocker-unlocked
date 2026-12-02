@@ -203,12 +203,12 @@ export function PartBrief() {
       <Tbl
         head={["Point", "Deck slide(s)"]}
         rows={[
-          ["① Description of the product", "3 · DigiLocker: India's document wallet"],
-          ["② Why we should care", "4 · Every student has been pushed through it (scale, stakes)"],
-          ["③ What is good about it", "5 · Credit where it's due"],
-          ["④ Limitations + how to overcome them", "6 · Where it goes wrong; 9–16 · our redesign"],
-          ["⑤ How you'd implement it (logic flow, technologies)", "17 · Architecture; 18 · Live demo"],
-          ["⑥ New apps, business models or ideas", "21 · Selective disclosure, recruiter portal, one-tap admission, consent manager"],
+          ["① Description of the product", "3 · DigiLocker: India's government document wallet"],
+          ["② Why we should care", "3 · Scale and legal standing (70+ crore users, 5,437 document types, Rule 9A)"],
+          ["③ What is good about it", "4 · What DigiLocker does well"],
+          ["④ Limitations + how to overcome them", "5–6 · Where it falls short, current site vs redesign; 9–14 · our redesign"],
+          ["⑤ How you'd implement it (logic flow, technologies)", "15 · Implementation; 16 · Live demo"],
+          ["⑥ New apps, business models or ideas", "18 · Selective disclosure, recruiter portal, one-tap admission, consent manager"],
         ]}
         widths={["78mm", "100mm"]}
       />

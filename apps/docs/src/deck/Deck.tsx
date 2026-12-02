@@ -19,7 +19,6 @@ import {
   traceability,
   shot,
 } from "@local/content/data";
-import currentApp from "@local/content/current-app.json";
 import { Architecture } from "@local/components/architecture";
 import { shortLabel } from "@local/content/labels";
 import { HBar } from "@local/components/survey-charts";
@@ -152,10 +151,6 @@ function PhoneShot({
   );
 }
 
-function hasCurrent(file: string): boolean {
-  return (currentApp.files as string[]).includes(file);
-}
-
 // ─── Slides ─────────────────────────────────────────────────────────────────────────────
 function Title(n: number) {
   return (
@@ -177,15 +172,18 @@ function Title(n: number) {
           DigiLocker<span className="font-normal text-on-ink/55">, Unlocked</span>
         </span>
       </div>
-      <div className="absolute top-[330px] left-[120px] max-w-[1000px]">
+      <div className="absolute top-[230px] left-[120px] max-w-[1000px]">
         <p className="font-mono text-[24px] tracking-[0.16em] text-on-ink/60 uppercase">
-          A usability redesign
+          UCT701 · Usability design project
         </p>
-        <h1 className="mt-6 text-[128px] leading-[0.95] font-semibold tracking-[-0.045em]">
-          Your documents,
+        <h1 className="mt-6 text-[112px] leading-[0.98] font-semibold tracking-[-0.045em]">
+          A user-centred redesign
           <br />
-          finally effortless.
+          of DigiLocker
         </h1>
+        <p className="mt-8 max-w-[900px] text-[32px] leading-[1.4] text-on-ink/75">
+          Finding, getting and sharing official documents, tested with students.
+        </p>
       </div>
       <div className="absolute bottom-[90px] left-[120px] space-y-2 text-[24px] text-on-ink/75">
         <p className="font-semibold text-on-ink">{team.course}</p>
@@ -239,111 +237,6 @@ function ColdOpen(n: number) {
   );
 }
 
-function WhatItIs(n: number) {
-  return (
-    <Slide n={n}>
-      <div className="absolute inset-x-[120px] top-[110px]">
-        <Kicker>1 · The product</Kicker>
-        <H className="mt-4 max-w-[1300px]">DigiLocker: India's document wallet.</H>
-        <p className="mt-6 max-w-[1250px] text-[32px] leading-[1.4] text-ink-2">
-          Issuers (UIDAI, boards, universities, transport departments) push documents into your
-          locker. Requesters (colleges, employers, banks) access them with your consent. Launched 1
-          July 2015; built by MeitY through NeGD.
-        </p>
-      </div>
-      <div className="absolute inset-x-[120px] top-[300px] bottom-[110px] grid content-center grid-cols-[1fr_auto_1.1fr_auto_1fr] items-center gap-8">
-        {[
-          { t: "Issuers", d: "UIDAI · CBSE · state boards · universities · RTOs" },
-          { t: "Your locker", d: "Issued documents (by URI) + your uploads" },
-          { t: "Requesters", d: "Colleges · employers · banks" },
-        ].map(function node(x, i) {
-          return (
-            <div key={x.t} className={cn("contents")}>
-              {i > 0 ? <ArrowRight className="size-12 text-ink-3" strokeWidth={1.5} /> : null}
-              <div
-                className={cn(
-                  "rounded-[28px] p-8",
-                  i === 1 ? "bg-ink text-on-ink" : "bg-surface ring-1 ring-line",
-                )}
-              >
-                <p className="text-[34px] font-semibold">{x.t}</p>
-                <p className={cn("mt-2 text-[22px]", i === 1 ? "text-on-ink/70" : "text-ink-2")}>
-                  {x.d}
-                </p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <div className="absolute inset-x-[120px] bottom-[110px] grid grid-cols-3 gap-8">
-        {[
-          ananya.docs[0]!,
-          ananya.docs.find(function c10(d) {
-            return d.typeId === "class10";
-          })!,
-          ananya.docs.find(function dl(d) {
-            return d.typeId === "dl";
-          })!,
-        ].map(function card(d) {
-          return <DocCard key={d.id} doc={d} />;
-        })}
-      </div>
-    </Slide>
-  );
-}
-
-function WhyCare(n: number) {
-  const stats = [
-    { v: "70+ cr", l: "registered users", s: "DigiLocker home page, Nov 2026" },
-    {
-      v: "5,437",
-      l: "document types & services",
-      s: "MeitY in Rajya Sabha, as on 31 Jul 2026 (IANS)",
-    },
-    {
-      v: "Rule 9A",
-      l: "issued docs accepted at par with originals",
-      s: "IT Digital Locker Rules, 2017 amendment",
-    },
-  ];
-  return (
-    <Slide n={n} dark>
-      <Guilloche
-        seed="why"
-        variant="rosette"
-        width={900}
-        height={900}
-        color="var(--on-ink)"
-        opacity={0.08}
-        className="absolute -bottom-[400px] -left-[300px] size-[900px]"
-      />
-      <div className="absolute inset-x-[120px] top-[110px]">
-        <Kicker dark>2 · Why we should care</Kicker>
-        <H className="mt-4 max-w-[1500px]">
-          Every student in this room has been pushed through it.
-        </H>
-        <p className="mt-6 max-w-[1300px] text-[30px] text-on-ink/70">
-          APAAR ID drives. Admission verification. Placement background checks. High stakes, under
-          deadline, at national scale.
-        </p>
-      </div>
-      <div className="absolute inset-x-[120px] top-[470px] bottom-[110px] grid content-center grid-cols-3 gap-8">
-        {stats.map(function stat(s) {
-          return (
-            <div key={s.l} className="rounded-[28px] bg-white/[0.06] p-10 ring-1 ring-white/10">
-              <p className="font-mono text-[84px] leading-none font-semibold tracking-[-0.03em] tabular">
-                {s.v}
-              </p>
-              <p className="mt-5 text-[30px] font-medium">{s.l}</p>
-              <p className="mt-3 text-[20px] text-on-ink/55">{s.s}</p>
-            </div>
-          );
-        })}
-      </div>
-    </Slide>
-  );
-}
-
 function WhatsGood(n: number) {
   const goods = [
     [
@@ -364,7 +257,7 @@ function WhatsGood(n: number) {
     <Slide n={n}>
       <div className="absolute inset-x-[120px] top-[110px]">
         <Kicker>3 · What's good about it</Kicker>
-        <H className="mt-4">Credit where it's due.</H>
+        <H className="mt-4">What DigiLocker does well</H>
       </div>
       <div className="absolute inset-x-[120px] top-[300px] bottom-[110px] grid content-center grid-cols-2 gap-8">
         {goods.map(function good([t, d]) {
@@ -390,7 +283,7 @@ function Limitations(n: number) {
       <div className="absolute inset-x-[120px] top-[110px] flex items-end justify-between">
         <div>
           <Kicker>4 · Its limitations</Kicker>
-          <H className="mt-4">Where it goes wrong.</H>
+          <H className="mt-4">Where it falls short</H>
         </div>
         <p className="max-w-[520px] text-right text-[22px] text-ink-2">
           {status.interviews > 0
@@ -431,7 +324,7 @@ function Users(n: number) {
     <Slide n={n}>
       <div className="absolute inset-x-[120px] top-[110px]">
         <Kicker>Who we design for</Kicker>
-        <H className="mt-4">Two students. Same app. Different panic.</H>
+        <H className="mt-4">Two personas, two different needs</H>
       </div>
       <div className="absolute inset-x-[120px] top-[300px] bottom-[110px] grid content-center grid-cols-2 gap-10">
         {personas.personas.map(function persona(p) {
@@ -478,7 +371,7 @@ function Research(n: number) {
     <Slide n={n}>
       <div className="absolute inset-x-[120px] top-[110px]">
         <Kicker>Research</Kicker>
-        <H className="mt-4">We asked before we drew.</H>
+        <H className="mt-4">What students told us</H>
       </div>
       <div className="absolute inset-x-[120px] top-[300px] bottom-[110px] grid content-center grid-cols-[520px_1fr] gap-12">
         <div className="space-y-6">
@@ -556,7 +449,7 @@ function HeuristicSlide(n: number) {
     <Slide n={n}>
       <div className="absolute inset-x-[120px] top-[110px]">
         <Kicker>Heuristic evaluation</Kicker>
-        <H className="mt-4">All ten heuristics. Not four.</H>
+        <H className="mt-4">Heuristic evaluation: all ten heuristics</H>
       </div>
       <div className="absolute inset-x-[120px] top-[300px] bottom-[110px] grid content-center grid-cols-5 gap-5">
         {heuristics.items.map(function item(h) {
@@ -599,7 +492,7 @@ function GoalsSlide(n: number) {
     <Slide n={n}>
       <div className="absolute inset-x-[120px] top-[110px]">
         <Kicker>The redesign</Kicker>
-        <H className="mt-4">Three goals. Eight features. Nothing else.</H>
+        <H className="mt-4">Three goals, eight features</H>
       </div>
       <div className="absolute inset-x-[120px] top-[300px] bottom-[110px] grid content-center grid-cols-3 gap-8">
         {traceability.goals.map(function goal(g) {
@@ -643,11 +536,11 @@ function Language(n: number) {
       />
       <div className="absolute inset-x-[120px] top-[110px] max-w-[900px]">
         <Kicker dark>Design language</Kicker>
-        <H className="mt-4">Calm Authority.</H>
+        <H className="mt-4">Design system</H>
         <p className="mt-6 text-[30px] leading-[1.4] text-on-ink/75">
-          A beautifully made official object. Its signature, a generative guilloché like the
-          linework on banknotes, appears <b className="text-on-ink">only</b> on documents an issuer
-          sent. Uploads never get it. Trust you can see without reading.
+          A generated guilloché, like the linework on banknotes, appears{" "}
+          <b className="text-on-ink">only</b> on documents sent by an issuer. Uploaded scans never
+          carry it, so provenance is visible without reading a label.
         </p>
         <div className="mt-10 flex gap-4">
           {(["seal", "verified", "self", "warn", "danger"] as const).map(function sw(name) {
@@ -685,96 +578,12 @@ function Language(n: number) {
   );
 }
 
-function BeforeAfterSlide(
-  n: number,
-  b: {
-    kicker: string;
-    title: string;
-    before: string;
-    heuristic: string;
-    after: string;
-    points: string[];
-  },
-) {
-  const issue = heuristics.items.find(function byId(h) {
-    return h.id === b.heuristic;
-  });
-  return (
-    <Slide n={n}>
-      <div className="absolute inset-x-[120px] top-[100px]">
-        <Kicker>{b.kicker}</Kicker>
-        <H className="mt-4 text-[64px]">{b.title}</H>
-      </div>
-      <div className="absolute inset-x-[120px] bottom-[120px] grid grid-cols-[330px_80px_330px_1fr] items-center gap-6">
-        {hasCurrent(b.before) ? (
-          <figure className="flex flex-col items-center gap-4">
-            <img
-              src={`/current/${b.before}`}
-              alt="Current app"
-              className="w-[300px] rounded-[38px] ring-1 ring-line"
-            />
-            <figcaption className="text-[20px] text-ink-2">Before</figcaption>
-          </figure>
-        ) : (
-          <figure className="flex flex-col items-center gap-4">
-            <div className="flex h-[600px] w-[300px] flex-col rounded-[46px] border-[3px] border-line-strong bg-paper-2 p-9">
-              <p className="text-[18px] font-semibold tracking-[0.1em] text-ink-2 uppercase">
-                Today
-              </p>
-              <p className="mt-5 text-[24px] leading-[1.4] text-ink text-pretty">{issue?.issue}</p>
-              <p className="mt-auto font-mono text-[18px] text-ink-2">
-                {issue?.id} · severity {issue?.proposedSeverity}/4
-              </p>
-            </div>
-            <figcaption className="text-[20px] text-ink-2">Before · current app</figcaption>
-          </figure>
-        )}
-        <ArrowRight className="mx-auto size-14 text-ink-3" strokeWidth={1.5} />
-        <PhoneShot file={b.after} label="After" width={300} />
-        <ul className="space-y-6 pl-6">
-          {b.points.map(function pt(p) {
-            return (
-              <li key={p} className="flex gap-4 text-[30px] leading-[1.3]">
-                <span className="mt-3 size-3 shrink-0 rounded-full bg-seal" />
-                {p}
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </Slide>
-  );
-}
-
-function FlowSlide(n: number, f: { kicker: string; title: string; steps: [string, string][] }) {
-  return (
-    <Slide n={n}>
-      <div className="absolute inset-x-[120px] top-[100px]">
-        <Kicker>{f.kicker}</Kicker>
-        <H className="mt-4 text-[64px]">{f.title}</H>
-      </div>
-      <div className="absolute inset-x-[100px] bottom-[110px] flex items-start justify-between">
-        {f.steps.map(function step([file, label], i) {
-          return (
-            <div key={file} className="flex items-start gap-3">
-              {i > 0 ? (
-                <ArrowRight className="mt-[250px] size-9 text-ink-3" strokeWidth={1.5} />
-              ) : null}
-              <PhoneShot file={file} label={`${i + 1}. ${label}`} width={268} />
-            </div>
-          );
-        })}
-      </div>
-    </Slide>
-  );
-}
-
 function Implementation(n: number) {
   return (
     <Slide n={n}>
       <div className="absolute inset-x-[120px] top-[100px]">
         <Kicker>5 · How we'd implement it</Kicker>
-        <H className="mt-4 text-[64px]">Built on the roles DigiLocker already has.</H>
+        <H className="mt-4 text-[64px]">Built on the roles DigiLocker already has</H>
       </div>
       <div className="absolute inset-x-[120px] bottom-[120px] grid grid-cols-[1.6fr_1fr] gap-12">
         <div className="rounded-[28px] bg-surface p-8 ring-1 ring-line">
@@ -815,7 +624,7 @@ function Evidence(n: number) {
     <Slide n={n}>
       <div className="absolute inset-x-[120px] top-[100px]">
         <Kicker>Testing</Kicker>
-        <H className="mt-4 text-[64px]">Measured, not guessed.</H>
+        <H className="mt-4 text-[64px]">How the redesign is tested</H>
         <p className="mt-4 max-w-[1300px] text-[26px] text-ink-2">
           Wizard-of-Oz on wireframes → two rounds on the interactive prototype → the same tasks on
           the current app. Built-in test mode logs time on task, misclicks, first clicks, SEQ and
@@ -888,92 +697,12 @@ function Evidence(n: number) {
   );
 }
 
-function GrowthSlide(n: number) {
-  return (
-    <Slide n={n}>
-      <div className="absolute inset-x-[120px] top-[100px]">
-        <Kicker>Growth</Kicker>
-        <H className="mt-4 text-[64px]">Meet students where it hurts.</H>
-      </div>
-      <div className="absolute inset-x-[120px] bottom-[120px] grid grid-cols-[1.3fr_1fr] gap-12">
-        <img
-          src={shot("d-10-landing")}
-          alt="Landing page"
-          className="w-full rounded-[24px] shadow-3 ring-1 ring-line"
-        />
-        <div className="space-y-4 text-[26px]">
-          {[
-            "Placement cell & APAAR drives",
-            "QR standees: admin block, mess",
-            "Reels: 'DigiLocker in 10 seconds'",
-            "WhatsApp class & hostel groups",
-            "LinkedIn case study",
-            "Fest stall: 'Beat the clock'",
-          ].map(function ch(c) {
-            return (
-              <p
-                key={c}
-                className="flex items-center gap-4 rounded-[18px] bg-surface px-6 py-4 ring-1 ring-line"
-              >
-                <span className="size-3 rounded-full bg-seal" />
-                {c}
-              </p>
-            );
-          })}
-          <p className="pt-2 text-[22px] text-ink-2">
-            First 500 sign-ups: beta access + Founding Tester badge. UTM on every channel.
-          </p>
-        </div>
-      </div>
-    </Slide>
-  );
-}
-
-function Ideas(n: number) {
-  const ideas = [
-    {
-      t: "Prove it without showing it",
-      d: "'I'm over 18' or 'I passed Class XII' as a verifiable yes, without revealing the date of birth or marks. Selective disclosure, as in modern digital-ID wallets.",
-    },
-    {
-      t: "Recruiter verify portal",
-      d: "The other side of the share: see exactly what was shared, why and until when, and verify with the issuer in one click. A B2B product for BGV firms.",
-    },
-    {
-      t: "One-tap admission verification",
-      d: "Colleges request a pack; students approve; no photocopy queues or attested copies.",
-    },
-    {
-      t: "Consent manager",
-      d: "One place to see and withdraw every consent across apps, as India's data-protection consent-manager framework matures.",
-    },
-  ];
-  return (
-    <Slide n={n} dark>
-      <div className="absolute inset-x-[120px] top-[100px]">
-        <Kicker dark>6 · New ideas it unlocks</Kicker>
-        <H className="mt-4 text-[64px]">What comes after "Unlocked".</H>
-      </div>
-      <div className="absolute inset-x-[120px] top-[300px] bottom-[110px] grid content-center grid-cols-2 gap-8">
-        {ideas.map(function idea(i) {
-          return (
-            <div key={i.t} className="rounded-[28px] bg-white/[0.06] p-10 ring-1 ring-white/10">
-              <p className="text-[36px] font-semibold">{i.t}</p>
-              <p className="mt-3 text-[24px] leading-[1.4] text-on-ink/70">{i.d}</p>
-            </div>
-          );
-        })}
-      </div>
-    </Slide>
-  );
-}
-
 function LiveDemo(n: number) {
   return (
     <Slide n={n}>
       <div className="absolute inset-x-[120px] top-[100px]">
         <Kicker>Live demo · on your phone</Kicker>
-        <H className="mt-4 text-[64px]">You're the recruiter now.</H>
+        <H className="mt-4 text-[64px]">Live demo: you are the recruiter</H>
         <p className="mt-4 max-w-[1300px] text-[26px] text-ink-2">
           Scan the code on the next screen. My placement pack opens on your phone, Aadhaar masked,
           and my screen counts you. Then I take it back, and your page changes in front of you.
@@ -1007,18 +736,19 @@ function Close(n: number) {
       />
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
         <Glyph size={96} />
-        <h2 className="mt-10 text-[112px] leading-[0.98] font-semibold tracking-[-0.045em]">
-          Your documents,
-          <br />
-          finally effortless.
+        <h2 className="mt-10 text-[96px] leading-[1] font-semibold tracking-[-0.04em]">
+          Thank you
         </h2>
+        <p className="mt-6 text-[32px] text-on-ink/75">
+          Questions, and the prototype on your phone.
+        </p>
         <div className="mt-14 flex items-center gap-10">
           <div className="rounded-[24px] bg-white p-5">
             {url ? <QRCodeSVG value={url} size={180} /> : <div className="size-[180px]" />}
           </div>
           <div className="text-left text-[28px] text-on-ink/80">
-            <p className="font-semibold text-on-ink">Try it on your phone.</p>
-            <p>Thank you · Questions?</p>
+            <p className="font-semibold text-on-ink">Try the prototype on your phone</p>
+            <p>Scan the code to open it</p>
           </div>
         </div>
         <p className="absolute bottom-[60px] text-[20px] text-on-ink/50">{DISCLAIMER}</p>
@@ -1043,80 +773,390 @@ const GET_STEPS: [string, string][] = [
   ["m-40-get-success", "Verified"],
 ];
 
+function ProductAndScale(n: number) {
+  const stats = [
+    { v: "70+ crore", l: "registered users", s: "DigiLocker home page, Nov 2026" },
+    {
+      v: "5,437",
+      l: "document types and services",
+      s: "MeitY, Rajya Sabha reply, 31 Jul 2026 (IANS)",
+    },
+    {
+      v: "Rule 9A",
+      l: "issued documents accepted at par with originals",
+      s: "Digital Locker Rules, 2017 amendment",
+    },
+  ];
+  return (
+    <Slide n={n}>
+      <div className="absolute inset-x-[120px] top-[100px]">
+        <Kicker>1 · The product · 2 · Why it matters</Kicker>
+        <H className="mt-4 max-w-[1500px] text-[64px]">
+          DigiLocker: India's government document wallet
+        </H>
+        <p className="mt-5 max-w-[1500px] text-[28px] leading-[1.4] text-ink-2">
+          Issuers push documents into a citizen's locker; requesters such as colleges and employers
+          access them with consent. Launched in July 2015 by MeitY through NeGD. Every student meets
+          it during admissions, APAAR drives and placement checks.
+        </p>
+      </div>
+      <div className="absolute inset-x-[120px] top-[430px] grid grid-cols-[1fr_auto_1.1fr_auto_1fr] items-center gap-8">
+        {[
+          { t: "Issuers", d: "UIDAI · CBSE · state boards · universities · RTOs" },
+          { t: "Citizen's locker", d: "Issued documents (by URI) and uploads" },
+          { t: "Requesters", d: "Colleges · employers · banks" },
+        ].map(function node(x, i) {
+          return (
+            <div key={x.t} className="contents">
+              {i > 0 ? <ArrowRight className="size-12 text-ink-3" strokeWidth={1.5} /> : null}
+              <div
+                className={cn(
+                  "rounded-[28px] p-8",
+                  i === 1 ? "bg-ink text-on-ink" : "bg-surface ring-1 ring-line",
+                )}
+              >
+                <p className="text-[32px] font-semibold">{x.t}</p>
+                <p className={cn("mt-2 text-[22px]", i === 1 ? "text-on-ink/70" : "text-ink-2")}>
+                  {x.d}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div className="absolute inset-x-[120px] bottom-[110px] grid grid-cols-3 gap-8">
+        {stats.map(function stat(x) {
+          return (
+            <div key={x.l} className="rounded-[28px] bg-surface p-9 ring-1 ring-line">
+              <p className="font-mono text-[64px] leading-none font-semibold tracking-[-0.03em] tabular">
+                {x.v}
+              </p>
+              <p className="mt-4 text-[26px] font-medium">{x.l}</p>
+              <p className="mt-2 text-[18px] text-ink-2">{x.s}</p>
+            </div>
+          );
+        })}
+      </div>
+    </Slide>
+  );
+}
+
+function CompareShot({ src, label, current }: { src: string; label: string; current?: boolean }) {
+  return (
+    <figure className="flex flex-col items-center gap-3">
+      <div
+        className="rounded-[40px] bg-[oklch(0.17_0.01_262)] p-[8px] shadow-[0_24px_48px_-20px_rgb(0_0_0/0.4)]"
+        style={{ width: 205 }}
+      >
+        <img src={src} alt={label} className="block w-full rounded-[33px]" />
+      </div>
+      <figcaption className={cn("text-[19px] font-medium", current ? "text-ink-2" : "text-seal")}>
+        {label}
+      </figcaption>
+    </figure>
+  );
+}
+
+function CurrentVsRedesign(n: number) {
+  const pairs = [
+    {
+      current: "m-home.png",
+      ours: "m-10-home",
+      heuristic: "N8 · Minimalist design",
+      title: "First screen",
+      points: [
+        "Today: rotating promotions and other states' announcements",
+        "Redesign: the user's own documents and one search field",
+      ],
+    },
+    {
+      current: "m-home-scrolled.png",
+      ours: "m-87-home-largest",
+      heuristic: "N8 · WCAG 2.4.11",
+      title: "Content under floating buttons",
+      points: [
+        "Today: accessibility, chat and back-to-top buttons cover text",
+        "Redesign: controls in the header; nothing floats over content",
+      ],
+    },
+  ];
+  return (
+    <Slide n={n}>
+      <div className="absolute inset-x-[120px] top-[90px]">
+        <Kicker>4 · Limitations, on the live site</Kicker>
+        <H className="mt-4 text-[60px]">The current DigiLocker and our redesign</H>
+      </div>
+      <div className="absolute inset-x-[100px] top-[270px] grid grid-cols-2 gap-12">
+        {pairs.map(function pair(p) {
+          return (
+            <div key={p.title} className="rounded-[32px] bg-surface p-8 ring-1 ring-line">
+              <div className="flex justify-center gap-6">
+                <CompareShot src={`/current/${p.current}`} label="Current website" current />
+                <CompareShot src={shot(p.ours)} label="Redesign" />
+              </div>
+              <p className="mt-6 font-mono text-[18px] text-seal">{p.heuristic}</p>
+              <p className="mt-1 text-[30px] font-semibold">{p.title}</p>
+              {p.points.map(function point(t) {
+                return (
+                  <p key={t} className="mt-2 text-[21px] leading-[1.35] text-ink-2">
+                    {t}
+                  </p>
+                );
+              })}
+            </div>
+          );
+        })}
+      </div>
+      <p className="absolute inset-x-[120px] bottom-[66px] text-[16px] text-ink-2">
+        Public DigiLocker website, captured 2 Dec 2026 in a mobile browser; emblems and seals
+        blurred. Credit where due: the site offers pause controls, A+/A/A− text sizes on desktop and
+        an Aadhaar/VID sign-in fallback.
+      </p>
+    </Slide>
+  );
+}
+
+function WireframesAndFlow(n: number) {
+  const frames: [string, string][] = [
+    ["/wire/d1/07-home.png", "Draft 1 · Home"],
+    ["/wire/d2/11-get-what.png", "Draft 2 · Get"],
+    ["/wire/d2/16-mismatch.png", "Draft 2 · Mismatch"],
+    ["/wire/d2/19-share-reveal.png", "Draft 2 · Share"],
+  ];
+  return (
+    <Slide n={n}>
+      <div className="absolute inset-x-[120px] top-[90px]">
+        <Kicker>Low fidelity · Drafts 1 and 2</Kicker>
+        <H className="mt-4 text-[60px]">Wireframes and user flow</H>
+      </div>
+      <div className="absolute top-[260px] left-[120px] w-[760px]">
+        <div className="flex justify-between">
+          {frames.map(function frame([src, label]) {
+            return (
+              <figure key={src} className="flex flex-col items-center gap-2">
+                <img
+                  src={src}
+                  alt={label}
+                  className="h-[380px] rounded-[16px] bg-white ring-1 ring-line"
+                />
+                <figcaption className="text-[17px] text-ink-2">{label}</figcaption>
+              </figure>
+            );
+          })}
+        </div>
+        <div className="mt-8 space-y-3 text-[21px] leading-[1.4]">
+          <p>
+            <b>Handout rules:</b>{" "}
+            <span className="text-ink-2">
+              grayscale, two handwriting fonts, ✕ for images, red markup labels, sitemap first, a
+              clean testing copy.
+            </span>
+          </p>
+          <p>
+            <b>Draft 2 changes:</b>{" "}
+            <span className="text-ink-2">
+              Get split into four guided steps (N5, N6); the mismatch error became a resolver (N9);
+              masking became the default (N3).
+            </span>
+          </p>
+        </div>
+      </div>
+      <figure className="absolute top-[260px] right-[110px] w-[880px]">
+        <div className="overflow-hidden rounded-[20px] bg-white p-4 ring-1 ring-line">
+          <img
+            src="/wire/flows-2-w2-trim.png"
+            alt="Draft 2b user flow for getting a missing document"
+            className="block w-full"
+          />
+        </div>
+        <figcaption className="mt-3 text-[18px] leading-[1.4] text-ink-2">
+          Draft 2b user flow for W2, getting a missing Class XII marksheet. Each arrow is a user
+          action; the branch shows the name-mismatch path.
+        </figcaption>
+      </figure>
+    </Slide>
+  );
+}
+
+function BothFlows(n: number) {
+  const rows: { kicker: string; title: string; steps: [string, string][] }[] = [
+    {
+      kicker: "W1 · Share with control",
+      title: "Placement pack, Aadhaar masked, 7-day link",
+      steps: SHARE_STEPS,
+    },
+    {
+      kicker: "W2 · Get a missing document",
+      title: "Search, suggested board, format help, resolver, done",
+      steps: GET_STEPS,
+    },
+  ];
+  return (
+    <Slide n={n}>
+      <div className="absolute inset-x-[120px] top-[80px]">
+        <Kicker>High fidelity · Draft 3 prototype</Kicker>
+        <H className="mt-3 text-[56px]">The two main workflows</H>
+      </div>
+      <div className="absolute inset-x-[100px] top-[240px] space-y-8">
+        {rows.map(function row(r) {
+          return (
+            <div key={r.kicker} className="grid grid-cols-[300px_1fr] items-center gap-8">
+              <div>
+                <p className="font-mono text-[18px] text-seal">{r.kicker}</p>
+                <p className="mt-2 text-[26px] leading-[1.25] font-semibold">{r.title}</p>
+              </div>
+              <div className="flex items-start justify-between">
+                {r.steps.map(function step([file, label], i) {
+                  return (
+                    <div key={file} className="flex items-start gap-2">
+                      {i > 0 ? (
+                        <ArrowRight className="mt-[150px] size-7 text-ink-3" strokeWidth={1.5} />
+                      ) : null}
+                      <figure className="flex flex-col items-center gap-2">
+                        <div
+                          className="rounded-[26px] bg-[oklch(0.17_0.01_262)] p-[6px]"
+                          style={{ width: 168 }}
+                        >
+                          <img
+                            src={shot(file)}
+                            alt={label}
+                            className="block w-full rounded-[21px]"
+                          />
+                        </div>
+                        <figcaption className="text-[16px] text-ink-2">{label}</figcaption>
+                      </figure>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </Slide>
+  );
+}
+
+function ReadingAndExport(n: number) {
+  const shots: [string, string][] = [
+    ["m-86-welcome-reading", "Text size before sign-in"],
+    ["m-88-doc-largest", "150% text, Read aloud"],
+    ["m-89-large-view", "Large view"],
+    ["m-94-download-sheet", "PDF, JSON or XML"],
+  ];
+  return (
+    <Slide n={n}>
+      <div className="absolute inset-x-[120px] top-[90px]">
+        <Kicker>Inclusive design · data portability</Kicker>
+        <H className="mt-4 text-[60px]">Reading comfort for older users, and export</H>
+      </div>
+      <div className="absolute top-[270px] left-[100px] flex gap-7">
+        {shots.map(function s([file, label]) {
+          return <PhoneShot key={file} file={file} label={label} width={250} />;
+        })}
+      </div>
+      <div className="absolute top-[290px] right-[110px] w-[520px] space-y-5 text-[23px] leading-[1.4]">
+        {[
+          [
+            "Text size 100–150%",
+            "Offered on the first screen; layouts adapt and every control stays reachable (automated test).",
+          ],
+          ["High contrast", "Darker secondary text and visible borders."],
+          [
+            "Read aloud",
+            "English or Hindi, on the device; ID numbers only as their last four digits.",
+          ],
+          ["View large", "Key details in large type, for reading out at a counter."],
+          [
+            "JSON / XML export",
+            "Machine-readable copy for portals and archives; masked values stay masked.",
+          ],
+        ].map(function item([t, d]) {
+          return (
+            <div key={t}>
+              <p className="font-semibold">{t}</p>
+              <p className="text-ink-2">{d}</p>
+            </div>
+          );
+        })}
+      </div>
+    </Slide>
+  );
+}
+
+function GrowthAndIdeas(n: number) {
+  const ideas = [
+    [
+      "Selective disclosure",
+      "Prove “over 18” or “passed Class XII” without revealing the date of birth or marks.",
+    ],
+    [
+      "Recruiter verification portal",
+      "Employers see what was shared, why and until when, and verify it with the issuer (B2B).",
+    ],
+    [
+      "One-tap admission verification",
+      "Colleges request a pack; students approve; no photocopy queues.",
+    ],
+    [
+      "Consent manager",
+      "One place to see and withdraw every consent, as the DPDP framework matures.",
+    ],
+  ];
+  return (
+    <Slide n={n}>
+      <div className="absolute inset-x-[120px] top-[90px]">
+        <Kicker>6 · New ideas · Growth</Kicker>
+        <H className="mt-4 text-[60px]">New ideas and the route to users</H>
+      </div>
+      <div className="absolute inset-x-[120px] top-[280px] bottom-[110px] grid grid-cols-[1fr_1fr] gap-12">
+        <div className="grid grid-cols-2 content-start gap-5">
+          {ideas.map(function idea([t, d]) {
+            return (
+              <div key={t} className="rounded-[24px] bg-surface p-7 ring-1 ring-line">
+                <p className="text-[26px] font-semibold">{t}</p>
+                <p className="mt-2 text-[20px] leading-[1.4] text-ink-2">{d}</p>
+              </div>
+            );
+          })}
+        </div>
+        <div className="space-y-5">
+          <img
+            src={shot("d-10-landing")}
+            alt="Landing page"
+            className="w-full rounded-[22px] shadow-2 ring-1 ring-line"
+          />
+          <p className="text-[22px] leading-[1.4] text-ink-2">
+            Live landing page with sign-ups (first 500 get beta access). Campaign: placement cell
+            and APAAR drives, QR standees, short videos, WhatsApp groups, LinkedIn, a fest stall; a
+            UTM tag on every channel.
+          </p>
+        </div>
+      </div>
+    </Slide>
+  );
+}
+
 export function Deck() {
   const slides = [
     Title,
     ColdOpen,
-    WhatItIs,
-    WhyCare,
+    ProductAndScale,
     WhatsGood,
     Limitations,
+    CurrentVsRedesign,
     Users,
     Research,
     HeuristicSlide,
     GoalsSlide,
+    WireframesAndFlow,
     Language,
-    function ba1(n: number) {
-      return BeforeAfterSlide(n, {
-        kicker: "Before → After · find",
-        title: "Issued or uploaded? Now you can see it.",
-        before: "04-issued-list.png",
-        heuristic: "N4",
-        after: "m-10-home",
-        points: [
-          "Pinned wallet: what you show most, first",
-          "Seal + guilloché only on issuer-sent documents",
-          "Search that speaks student, in English and Hindi",
-        ],
-      });
-    },
-    function ba2(n: number) {
-      return BeforeAfterSlide(n, {
-        kicker: "Before → After · get",
-        title: "'Record not found' becomes a next step.",
-        before: "13-fetch-error.png",
-        heuristic: "N9",
-        after: "m-36-get-mismatch",
-        points: [
-          "What happened: side-by-side with Aadhaar",
-          "Why: boards print initials",
-          "What to do, ranked, with a reminder",
-        ],
-      });
-    },
-    function w1(n: number) {
-      return FlowSlide(n, {
-        kicker: "W1 · Share with control",
-        title: "Recruiter at 9 pm? One pack, masked, seven days.",
-        steps: SHARE_STEPS,
-      });
-    },
-    function w2(n: number) {
-      return FlowSlide(n, {
-        kicker: "W2 · Get what's missing",
-        title: "Class XII missing? No guessing, no dead end.",
-        steps: GET_STEPS,
-      });
-    },
-    function access(n: number) {
-      return BeforeAfterSlide(n, {
-        kicker: "Before → After · control",
-        title: "Take it back, anytime.",
-        before: "16-shared-history.png",
-        heuristic: "N3",
-        after: "m-50-access-links",
-        points: [
-          "Every link: views and time left",
-          "Partner apps with access",
-          "Take back with confirmation, then Undo",
-        ],
-      });
-    },
+    BothFlows,
+    ReadingAndExport,
     Implementation,
     LiveDemo,
     Evidence,
-    GrowthSlide,
-    Ideas,
+    GrowthAndIdeas,
     Close,
   ];
   return (
