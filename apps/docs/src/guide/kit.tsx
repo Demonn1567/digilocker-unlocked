@@ -119,8 +119,8 @@ export function Phones({ items, width = 34 }: { items: [string, string][]; width
       {items.map(function phone([file, label]) {
         return (
           <figure key={file} className="flex flex-col items-center gap-[1.5mm]">
-            <div className="rounded-[6mm] bg-[oklch(0.17_0.01_262)] p-[1.1mm] shadow-[0_2mm_6mm_-2mm_rgb(0_0_0/0.3)]" style={{ width: `${width}mm` }}>
-              <img src={shotUrl(file)} alt={label} className="block w-full rounded-[5mm]" />
+            <div className="overflow-hidden rounded-[2.4mm] bg-white shadow-[0_0.6mm_2mm_-0.6mm_rgb(20_25_40/0.18)] ring-[0.3mm] ring-line-strong" style={{ width: `${width}mm` }}>
+              <img src={shotUrl(file)} alt={label} className="block w-full" />
             </div>
             <figcaption className="max-w-[40mm] text-center text-[7.5pt] leading-tight text-ink-2">{label}</figcaption>
           </figure>

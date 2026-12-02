@@ -8,7 +8,6 @@ import { ananya } from "@/data/profiles";
 import {
   type RoundMetrics,
   assumptions,
-  affinity,
   benchmark,
   changelog,
   contrast,
@@ -22,7 +21,6 @@ import {
   traceability,
   shot,
 } from "@local/content/data";
-import currentApp from "@local/content/current-app.json";
 import cleaning from "@research/synthesis/survey-cleaning.json";
 import { DataNeeded, Monogram, Phone, PlotFigure, Tag } from "@local/components/kit";
 import {
@@ -32,16 +30,9 @@ import {
   ProfileTile,
   RatingHistogram,
 } from "@local/components/survey-charts";
-import { Architecture } from "@local/components/architecture";
 import { Callout, P, Page, SectionHead, SubHead, Table } from "./Page";
-import {
-  ComparisonPage1,
-  ComparisonPage2,
-  ExportPage,
-  InclusivePage,
-  ProcessPage,
-  SequencePage,
-} from "./extra-pages";
+import { ComparisonPage, InclusiveExportPage, ProcessPage } from "./extra-pages";
+import { ShareSequence } from "@local/components/diagrams";
 
 interface PageDef {
   toc?: { num: string; title: string };
@@ -55,9 +46,6 @@ const LANDING = team.landingUrl ?? "";
 type Hypothesis = (typeof assumptions.hypotheses)[number];
 type Persona = (typeof personas.personas)[number];
 
-function hasCurrent(file: string): boolean {
-  return (currentApp.files as string[]).includes(file);
-}
 
 const SURVEY_ITEMS: [string, string, string, string][] = [
   ["Q1", "Which year are you in?", "Single choice", "—"],
@@ -102,60 +90,6 @@ const SURVEY_ITEMS: [string, string, string, string][] = [
   ],
 ];
 
-const CODING_FRAME: [string, string, string][] = [
-  [
-    "H1",
-    "Unsure which copy is official; sent an uploaded scan when a verified one was needed",
-    "“Show me a document you'd hand to a college office…”",
-  ],
-  [
-    "H2",
-    "Long searches, scrolling, giving up under time pressure",
-    "“Tell me about the last time you needed a document quickly.”",
-  ],
-  [
-    "H3",
-    "Guessing the issuer, the category or the ID format",
-    "“Walk me through getting a document that wasn't there.”",
-  ],
-  [
-    "H4",
-    "An error with no reason; dead ends; visiting an office instead",
-    "“What happened when it didn't come through?”",
-  ],
-  [
-    "H5",
-    "Downloading and forwarding PDFs on WhatsApp or email",
-    "“How did you send it? What happened next?”",
-  ],
-  [
-    "H6",
-    "Sharing more than was asked (full Aadhaar, DOB, address)",
-    "“What exactly did the recipient get?”",
-  ],
-  ["H7", "No idea who still holds their documents", "“Who has copies of your documents today?”"],
-  ["H8", "Confusing APAAR, ABC, NAD and roll numbers", "“Which ID did the last form ask for?”"],
-  ["H9", "An empty or confusing first use", "“What did you do the first time you opened it?”"],
-  ["H10", "Using a laptop for portals and forms", "“Where were you when you uploaded it?”"],
-];
-
-function BeforeCard({ heuristic }: { heuristic: string }) {
-  const id = heuristic.split(" ")[0] ?? "";
-  const item = heuristics.items.find(function byId(h) {
-    return h.id === id;
-  });
-  return (
-    <div className="flex h-[88mm] flex-col rounded-[6mm] border-[1.5px] border-line-strong bg-paper-2 p-[4mm]">
-      <p className="text-[7.5pt] font-semibold tracking-[0.08em] text-ink-2 uppercase">
-        Before · current app
-      </p>
-      <p className="mt-[3mm] text-[9.5pt] leading-[1.5] text-ink text-pretty">{item?.issue}</p>
-      <p className="mt-auto font-mono text-[7.5pt] text-ink-2">
-        {id} · proposed severity {item?.proposedSeverity} / 4
-      </p>
-    </div>
-  );
-}
 
 function statusChip(h: { status: string }) {
   if (h.status === "validated") return <Tag kind="Evidence">Validated</Tag>;
@@ -248,7 +182,7 @@ function Contents(n: number, entries: { num: string; title: string; page: number
             Claims not yet tested with users carry a <Tag kind="Hypothesis" /> label, and every
             study is reported with its protocol and the pass criteria fixed before data collection.
             No figure in this report is estimated or invented: every number traces to{" "}
-            <span className="font-mono">research/</span> or the source list (Appendix E).
+            <span className="font-mono">research/</span> or the source list (Appendix A).
           </Callout>
           <Callout title="What this report contains" tone="ink">
             The problem and its evidence, two personas, a 10-heuristic evaluation, goals and
@@ -418,7 +352,7 @@ function Introduction(n: number) {
           })}
           <p className="text-[7pt] leading-snug text-ink-3">
             S1/S2 are secondary (agency copy of the official statement) until the team locates the
-            PIB/Sansad primary; see Appendix E.
+            PIB/Sansad primary; see Appendix A.
           </p>
         </div>
       </div>
@@ -768,7 +702,7 @@ function ResearchMethod(n: number) {
               ? "Interviews conducted. "
               : "A 14-question guide for 5–8 students matching the two personas. "}
             20–25 min, one at a time, consented, coded I1…In. "Tell me about the last time…"
-            questions, no leading questions (Appendix A shows the rewrites).
+            questions, no leading questions (Written Answers M2 shows the rewrites).
           </P>
         </div>
         <div className="rounded-[3mm] bg-surface p-[5mm] ring-1 ring-line">
@@ -781,7 +715,7 @@ function ResearchMethod(n: number) {
               ? "Responses received. "
               : "A 15-question form, built by script (research/kit/google-form.gs). "}
             Anonymous Google Form, target ≥ 40 TIET students, distributed with a tracked link.
-            Likert items, a 1–10 rating and multi-select frustrations (Appendix B).
+            Likert items, a 1–10 rating and multi-select frustrations (full questionnaire below).
           </P>
         </div>
       </div>
@@ -916,85 +850,6 @@ function SurveyResults2(n: number) {
         documents apart scored better than we assumed, so search (F3) and the issued/uploaded
         distinction (F2) stay, but we no longer present them as the headline problems.
       </Callout>
-    </Page>
-  );
-}
-
-function ResearchFindings(n: number) {
-  const themes = affinity.themes ?? [];
-  const verdicts = affinity.hypotheses ?? {};
-  const rows = assumptions.hypotheses.map(function row(h: Hypothesis) {
-    const v = verdicts[h.id];
-    return [
-      <span key="i" className="font-mono font-semibold text-seal">
-        {h.id}
-      </span>,
-      h.title,
-      v ? `${v.support} for · ${v.contra} against` : "—",
-      v ? (
-        <Tag key="v" kind={v.verdict === "validated" ? "Evidence" : "Hypothesis"}>
-          {v.verdict}
-        </Tag>
-      ) : (
-        statusChip(h)
-      ),
-    ];
-  });
-  return (
-    <Page number={n}>
-      <p className="mb-[5mm] font-mono text-[8pt] font-semibold tracking-[0.14em] text-seal uppercase">
-        04 • Findings (Milestone 3)
-      </p>
-      <SubHead className="mt-0">
-        {themes.length === 0
-          ? "Coding frame for the affinity map"
-          : "Affinity map: what students told us"}
-      </SubHead>
-      {themes.length === 0 ? (
-        <>
-          <P className="mb-[2mm] text-ink-2">
-            Interview notes are coded against this frame. Each tag records whether the participant's
-            story supports or contradicts the hypothesis; the analysis script groups tags into
-            themes and counts how many participants raised each.
-          </P>
-          <Table
-            head={["Code", "What we listen for in a participant's story", "Interview prompt"]}
-            rows={CODING_FRAME.map(function row(c) {
-              return [
-                <span key="c" className="font-mono font-semibold text-seal">
-                  {c[0]}
-                </span>,
-                c[1],
-                c[2],
-              ];
-            })}
-            widths={["12mm", "104mm", "58mm"]}
-            dense
-          />
-        </>
-      ) : (
-        <div className="grid grid-cols-2 gap-[3mm]">
-          {themes.slice(0, 8).map(function theme(t) {
-            return (
-              <div key={t.theme} className="rounded-[3mm] bg-surface p-[3.5mm] ring-1 ring-line">
-                <p className="text-[9pt] font-semibold">
-                  {t.theme} <span className="font-mono text-ink-2">×{t.frequency}</span>
-                </p>
-                <p className="mt-[1mm] text-[8.5pt] text-ink-2 italic">
-                  “{t.quotes[0]?.text}” ({t.quotes[0]?.participant})
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      )}
-      <SubHead>Hypotheses: validated or rejected</SubHead>
-      <Table
-        head={["#", "Hypothesis", "Interview evidence", "Verdict"]}
-        rows={rows}
-        widths={["9mm", "100mm", "40mm", "25mm"]}
-        dense
-      />
     </Page>
   );
 }
@@ -1667,64 +1522,6 @@ function DesignSystem(n: number) {
   );
 }
 
-function BeforeAfter(
-  n: number,
-  boards: {
-    title: string;
-    before: string;
-    after: string;
-    afterLabel: string;
-    callout: string;
-    heuristic: string;
-  }[],
-) {
-  return (
-    <Page number={n}>
-      <p className="mb-[3mm] font-mono text-[8pt] font-semibold tracking-[0.14em] text-seal uppercase">
-        09 • Before → After
-      </p>
-      <div className="flex flex-1 flex-col justify-between gap-[5mm]">
-        {boards.map(function board(b) {
-          return (
-            <div
-              key={b.title}
-              className="grid grid-cols-[46mm_10mm_46mm_1fr] items-center gap-[3mm] rounded-[3mm] bg-surface p-[4mm] ring-1 ring-line"
-            >
-              {hasCurrent(b.before) ? (
-                <Phone
-                  src={`/current/${b.before}`}
-                  width={44}
-                  alt={`Current app: ${b.title}`}
-                  label="Before · current app"
-                />
-              ) : (
-                <BeforeCard heuristic={b.heuristic} />
-              )}
-              <ArrowRight className="mx-auto size-[6mm] text-ink-3" strokeWidth={1.5} />
-              <Phone src={shot(b.after)} width={44} alt={b.afterLabel} label="After · redesign" />
-              <div>
-                <p className="font-mono text-[8pt] text-seal">{b.heuristic}</p>
-                <p className="mt-[1mm] text-[12pt] font-semibold tracking-[-0.01em]">{b.title}</p>
-                <p className="mt-[1.5mm] text-[9pt] leading-[1.5] text-ink-2 text-pretty">
-                  {b.callout}
-                </p>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      <div className="mt-[3mm] flex items-center gap-[3mm]">
-        <Tag kind="Mockup" />
-        <p className="text-[8pt] text-ink-2">
-          "After" screens are captured from the prototype. "Before" describes the current app's
-          behaviour as recorded in the heuristic evaluation (§05); we do not redraw the official
-          interface.
-        </p>
-      </div>
-    </Page>
-  );
-}
-
 // ─── 10 Prototype ───────────────────────────────────────────────────────────────────────
 function FlowStrip({
   title,
@@ -1809,7 +1606,7 @@ function PrototypeIntro(n: number) {
         </div>
         <div className="flex flex-col items-center gap-[3mm] rounded-[3mm] bg-surface p-[4mm] ring-1 ring-line">
           {team.prototypeUrl ? (
-            <QRCodeSVG value={team.prototypeUrl} size={150} />
+            <QRCodeSVG value={team.prototypeUrl} size={112} />
           ) : (
             <DataNeeded
               what="QR to the deployed prototype"
@@ -1822,18 +1619,37 @@ function PrototypeIntro(n: number) {
           </p>
         </div>
       </div>
-      <div className="mt-[6mm] flex justify-between">
+      <p className="mt-[5mm] mb-[2mm] text-[9.5pt] font-semibold">
+        Every state, both languages, light and dark
+      </p>
+      <div className="flex justify-between">
         {(
           [
-            ["m-01-splash", "Splash"],
-            ["m-05-otp", "OTP autofill"],
-            ["m-09-discovery-found", "First-use discovery"],
-            ["m-10-home", "Wallet home"],
-            ["m-12-doc-issued", "Document"],
+            ["m-11-home-loading", "Loading"],
+            ["m-11-home-empty", "Empty"],
+            ["m-11-home-offline", "Offline"],
+            ["m-42-get-notfound", "No record"],
+            ["m-80-home-hi", "हिंदी"],
+            ["m-83-home-dark", "Dark"],
           ] as [string, string][]
         ).map(function s([file, label]) {
-          return <Phone key={file} src={shot(file)} width={30} alt={label} label={label} />;
+          return <Phone key={file} src={shot(file)} width={24} alt={label} label={label} />;
         })}
+      </div>
+      <p className="mt-[5mm] mb-[2mm] text-[9.5pt] font-semibold">
+        Desktop web (1440 px): wallet grid with detail pane, and the share modal
+      </p>
+      <div className="grid grid-cols-2 gap-[4mm]">
+        <img
+          src={shot("d-02-detail")}
+          alt="Desktop document detail"
+          className="w-full rounded-[2mm] ring-1 ring-line"
+        />
+        <img
+          src={shot("d-03-share-modal")}
+          alt="Desktop share modal"
+          className="w-full rounded-[2mm] ring-1 ring-line"
+        />
       </div>
       <Tag kind="Prototype" className="mt-auto" />
     </Page>
@@ -1886,62 +1702,6 @@ function PrototypeFlows(n: number) {
   );
 }
 
-function PrototypeStates(n: number) {
-  return (
-    <Page number={n}>
-      <p className="mb-[4mm] font-mono text-[8pt] font-semibold tracking-[0.14em] text-seal uppercase">
-        10 • States, languages, desktop
-      </p>
-      <div className="flex justify-between">
-        {(
-          [
-            ["m-11-home-loading", "Loading"],
-            ["m-11-home-empty", "Empty"],
-            ["m-11-home-offline", "Offline"],
-            ["m-42-get-notfound", "No record"],
-            ["m-80-home-hi", "हिंदी"],
-            ["m-83-home-dark", "Dark"],
-          ] as [string, string][]
-        ).map(function s([file, label]) {
-          return <Phone key={file} src={shot(file)} width={26} alt={label} label={label} />;
-        })}
-      </div>
-      <p className="mt-[7mm] mb-[2mm] text-[10pt] font-semibold">
-        Desktop web (1440): wallet grid + detail pane, and the share modal
-      </p>
-      <div className="grid grid-cols-2 gap-[4mm]">
-        <img
-          src={shot("d-02-detail")}
-          alt="Desktop wallet with detail pane"
-          className="w-full rounded-[2mm] ring-1 ring-line"
-        />
-        <img
-          src={shot("d-03-share-modal")}
-          alt="Desktop share modal"
-          className="w-full rounded-[2mm] ring-1 ring-line"
-        />
-        <img
-          src={shot("d-04-search")}
-          alt="Desktop command search"
-          className="w-full rounded-[2mm] ring-1 ring-line"
-        />
-        <img
-          src={shot("d-05-get")}
-          alt="Desktop get a document"
-          className="w-full rounded-[2mm] ring-1 ring-line"
-        />
-      </div>
-      <p className="mt-[5mm] mb-[2mm] text-[10pt] font-semibold">
-        Developer hand-off: the design system, live in the same codebase
-      </p>
-      <div className="h-[58mm] overflow-hidden rounded-[2mm] ring-1 ring-line">
-        <img src={shot("d-09-system")} alt="Design system page" className="w-full" />
-      </div>
-      <Tag kind="Prototype" className="mt-auto" />
-    </Page>
-  );
-}
-
 function BackendPage(n: number) {
   return (
     <Page number={n}>
@@ -1969,30 +1729,15 @@ function BackendPage(n: number) {
           return <Phone key={file} src={shot(file)} width={46} alt={label} label={label} />;
         })}
       </div>
-      <div className="mt-[6mm] grid grid-cols-[1fr_74mm] gap-[5mm]">
-        <figure>
-          <img
-            src={shot("d-14-live-projector")}
-            alt="Presenter live demo"
-            className="w-full rounded-[2mm] ring-1 ring-line"
-          />
-          <figcaption className="mt-[1.5mm] text-[7.5pt] text-ink-2">
-            Presenter mode (/app/live): the audience scans, the count climbs on the projector, “Take
-            back access” revokes every phone.
-          </figcaption>
-        </figure>
-        <Table
-          head={["Guarantee", "How it's enforced"]}
-          rows={[
-            ["No one reads others' data", "No table access; validating server functions only"],
-            ["No fake documents", "Links store references; viewer renders built-in fictional data"],
-            ["Links die on time", "Expiry checked server-side; max 31 days"],
-            ["Take back works everywhere", "Open pages re-check status every 4 s"],
-            ["Privacy", "Only voluntary sign-ups stored; no ID numbers, OTPs or logins"],
-          ]}
-          small
-        />
-      </div>
+      <figure className="mt-[5mm] rounded-[3mm] bg-surface p-[4mm] ring-1 ring-line">
+        <ShareSequence className="w-full" />
+        <figcaption className="mt-[2mm] text-[7.5pt] text-ink-2">
+          Figure 4. Share-link lifecycle. The backend stores references to fictional documents,
+          never their content; every action goes through a validated database function, and
+          row-level security closes the tables to the public. Blue arrows: take back and its effect
+          on the recipient.
+        </figcaption>
+      </figure>
       <p className="mt-auto text-[7.5pt] text-ink-2">
         Verified by 25 automated backend checks and 3 cross-device browser tests (docs/SECURITY.md,
         docs/QA.md).
@@ -2237,8 +1982,16 @@ function Conclusion(n: number) {
               • <b>Consent-manager integration</b> as the DPDP consent-manager framework matures.
             </li>
             <li>
-              • <b>Assisted mode</b> for family members helping elders, with on-device voice in
-              regional languages.
+              • <b>Assisted mode</b> for family members helping elders, with consent and without
+              sharing a PIN.
+            </li>
+            <li>
+              • <b>Voice search and all 22 scheduled languages</b> (for example via Bhashini),
+              building on the Hindi interface and read-aloud already in the prototype.
+            </li>
+            <li>
+              • <b>Expiry reminders</b> for licences, passports and certificates, and a{" "}
+              <b>simplified home</b> of three large tiles for first-time users.
             </li>
           </ul>
           <Callout title="Data integrity" tone="ink">
@@ -2266,7 +2019,7 @@ function Conclusion(n: number) {
               "7 Draft 2a / 2b",
               "Draft 2a/, Draft 2b/ · change log §08",
             ],
-            ["2 Questions", "M2.md · Appendix A–B", "8a Prototype", "Draft 3/ · §10 · /m, /d"],
+            ["2 Questions", "M2.md · §04", "8a Prototype", "Draft 3/ · §10 · /m, /d"],
             [
               "3 Interviews + findings",
               "M3.md · §04",
@@ -2296,130 +2049,11 @@ function Conclusion(n: number) {
 }
 
 // ─── Appendices ─────────────────────────────────────────────────────────────────────────
-function AppendixInstruments(n: number) {
-  return (
-    <Page number={n}>
-      <SectionHead num="A–C" kicker="Appendices" title="Research instruments" />
-      <div className="grid grid-cols-2 gap-[6mm] text-[8.5pt] leading-[1.5]">
-        <div>
-          <p className="font-semibold text-seal">A · Interview guide (condensed)</p>
-          <ol className="mt-[1.5mm] list-decimal space-y-[1mm] pl-[4mm]">
-            <li>
-              Tell me about the last time someone asked you for a document. What happened, step by
-              step?
-            </li>
-            <li>How did you actually send it? What did the other person receive?</li>
-            <li>After you sent it, what happened to that copy?</li>
-            <li>Have you ever needed a document that wasn't in DigiLocker? Tell me about it.</li>
-            <li>Has anything failed or shown an error? What did it say? What did you do?</li>
-            <li>How do you know which documents an office will accept?</li>
-            <li>What do you know about APAAR or the Academic Bank of Credits?</li>
-            <li>What do you remember from your first time using DigiLocker?</li>
-            <li>Do you handle these documents on a laptop? When?</li>
-          </ol>
-          <p className="mt-[3mm] font-semibold">Leading → neutral (examples)</p>
-          <Table
-            head={["Rejected", "Asked instead"]}
-            rows={[
-              [
-                "Would you use a feature that hides your Aadhaar?",
-                "Walk me through how you sent it.",
-              ],
-              ["Is it hard to find your marksheet?", "Where did you look first?"],
-              ["Do you worry about privacy?", "After you sent it, what happened to that copy?"],
-            ]}
-            small
-          />
-        </div>
-        <div>
-          <p className="font-semibold text-seal">B · Survey (15 questions)</p>
-          <p className="mt-[1.5mm] text-ink-2">
-            Year · usage frequency · Class XII board · APAAR created? · uses (multi) · how you last
-            sent a document · "I can find documents quickly" (1–5) · "I can tell which documents are
-            genuine" (1–5) · fetch failures · error text · top frustrations (≤ 3) · "I know who can
-            still see it" (1–5) · APAAR vs roll number · rating out of 10 · open comment.
-          </p>
-          <p className="mt-[3mm] font-semibold text-seal">C · Session protocol</p>
-          <p className="mt-[1.5mm] text-ink-2">
-            Consent → think-aloud script → tasks T0–T4 read verbatim → silence (only "What are you
-            thinking right now?") → SEQ after each task → SUS at the end → follow-up questions only
-            after all tasks. Wizard-of-Oz for Draft 1; test mode for Drafts 3–4; counterbalanced
-            current-app benchmark.
-          </p>
-          <p className="mt-[3mm] text-ink-2">
-            Full texts: research/kit/interview-guide.md, survey.md, session-protocol.md,
-            benchmark-current-app.md.
-          </p>
-        </div>
-      </div>
-    </Page>
-  );
-}
-
-function AppendixData(n: number) {
-  const index = [
-    [
-      "research/raw/interviews/I*.md",
-      "Coded interview notes",
-      status.interviews ? `${status.interviews} files` : "fieldwork",
-    ],
-    [
-      "research/raw/survey.csv",
-      "Survey export",
-      status.surveyN ? `${status.surveyN} responses` : "fieldwork",
-    ],
-    [
-      "research/raw/sessions/*.json",
-      "Test-mode session exports",
-      status.sessions ? `${status.sessions} sessions` : "fieldwork",
-    ],
-    [
-      "research/raw/benchmark.csv",
-      "Current-app benchmark",
-      status.benchmark ? "present" : "fieldwork",
-    ],
-    [
-      "research/current-app/*.png",
-      "Redacted current-app screenshots",
-      (currentApp.files as string[]).length
-        ? `${(currentApp.files as string[]).length} files`
-        : "fieldwork",
-    ],
-    [
-      "research/synthesis/*.json",
-      "Generated synthesis (assumptions, personas, heuristics, affinity, metrics)",
-      "generated",
-    ],
-    ["deliverables/Draft */", "Wireframes, flows, testing write-ups, prototype screens", "present"],
-  ];
-  return (
-    <Page number={n}>
-      <SectionHead
-        num="D"
-        kicker="Appendix"
-        title="Raw-data index"
-        intro="Every number in this report is generated from these files by one command (pnpm build:docs). Raw identifiable material (recordings, consent forms) never leaves the team's machines."
-      />
-      <Table
-        head={["Path", "Contents", "Status"]}
-        rows={index}
-        widths={["62mm", "80mm", "32mm"]}
-        small
-      />
-      <SubHead>Reproducing the report</SubHead>
-      <div className="rounded-[3mm] bg-ink p-[5mm] font-mono text-[8.5pt] leading-[1.7] text-on-ink">
-        <p>pnpm install</p>
-        <p>pnpm research # raw data → research/synthesis/*.json</p>
-        <p>pnpm build:docs # charts, written answers, report PDF, deck PDF + PNGs</p>
-      </div>
-    </Page>
-  );
-}
 
 function AppendixSources(n: number) {
   return (
     <Page number={n}>
-      <SectionHead num="E" kicker="Appendix" title="Sources" />
+      <SectionHead num="A" kicker="Appendix" title="Sources" />
       <Table
         head={["ID", "Fact", "Grade", "Accessed"]}
         rows={sources.map(function row(s) {
@@ -2443,120 +2077,8 @@ function AppendixSources(n: number) {
   );
 }
 
-function AppendixImplementation(n: number) {
-  return (
-    <Page number={n}>
-      <SectionHead
-        num="F"
-        kicker="Appendix"
-        title="How it would be built"
-        intro="High-level logic flow of the redesign on top of DigiLocker's existing roles: issuers push or expose documents by URI, requesters access them with the holder's consent (Rule 9A; partner API with OAuth 2.0 and PKCE, S4 and S8)."
-      />
-      <div className="rounded-[3mm] bg-surface p-[4mm] ring-1 ring-line">
-        <Architecture />
-      </div>
-      <SubHead>Logic flow, step by step</SubHead>
-      <div className="grid grid-cols-3 gap-[4mm] text-[8.5pt] leading-[1.5]">
-        {[
-          [
-            "Find",
-            [
-              "Query normalised (case, script, punctuation)",
-              "Synonym map → document type ('दसवीं' → class10)",
-              "Fuzzy match on titles and issuers",
-              "Results split: in your locker / you can get / packs",
-            ],
-          ],
-          [
-            "Get",
-            [
-              "Type chosen → likely issuer from profile state",
-              "Issuer field spec drives hints + validation",
-              "Consent recorded → issuer Pull API",
-              "Success → URI saved; failure → reason → resolver",
-            ],
-          ],
-          [
-            "Share",
-            [
-              "Pack or documents → field policy (masked default)",
-              "Expiry + purpose attached to the grant",
-              "Expiring link + QR minted; each view logged",
-              "Revoke invalidates the grant immediately",
-            ],
-          ],
-        ].map(function col([title, steps]) {
-          return (
-            <div
-              key={title as string}
-              className="rounded-[3mm] bg-surface p-[4mm] ring-1 ring-line"
-            >
-              <p className="text-[10pt] font-semibold text-seal">{title as string}</p>
-              <ol className="mt-[1.5mm] list-decimal space-y-[1mm] pl-[4mm]">
-                {(steps as string[]).map(function step(st) {
-                  return <li key={st}>{st}</li>;
-                })}
-              </ol>
-            </div>
-          );
-        })}
-      </div>
-      <SubHead>Prototype technology (named)</SubHead>
-      <P className="text-ink-2">
-        React 19 + TypeScript (strict) + Vite 8 · Supabase (Postgres, row-level security, anonymous
-        auth, security-definer functions) as the live backend · Tailwind CSS 4 with OKLCH tokens ·
-        Radix + Vaul + Sonner + cmdk (shadcn pattern) · Motion · Zustand · React Router · Fuse.js +
-        bilingual synonym map · qrcode.react · React Flow (sitemap, wireflows) · PWA · Playwright +
-        axe-core + Lighthouse for testing and document generation · Observable Plot for every chart
-        in this report.
-      </P>
-    </Page>
-  );
-}
-
 // ─── Assembly ───────────────────────────────────────────────────────────────────────────
 export function Report() {
-  const boardsA = [
-    {
-      title: "Issued or uploaded, at a glance",
-      before: "04-issued-list.png",
-      after: "m-10-home",
-      afterLabel: "Wallet home",
-      callout:
-        "Issued documents become printed 'stock' cards with the issuer's guilloché and a seal; uploads are dashed paper. Provenance is structural, not a label.",
-      heuristic: "N4 · Consistency & standards",
-    },
-    {
-      title: "Search that speaks student",
-      before: "07-search-12th.png",
-      after: "m-17-search-12th",
-      afterLabel: "Search '12th'",
-      callout:
-        "'12th', 'दसवीं', 'licence' work. Results show what's in your locker and what you can get, so a missing document is no longer a dead end.",
-      heuristic: "N2 · Match the real world",
-    },
-  ];
-  const boardsB = [
-    {
-      title: "Errors that explain themselves",
-      before: "13-fetch-error.png",
-      after: "m-36-get-mismatch",
-      afterLabel: "Resolver",
-      callout:
-        "'Record not found' becomes: what happened (side-by-side), why (initials), and ranked next steps.",
-      heuristic: "N9 · Recover from errors",
-    },
-    {
-      title: "Share only what's needed",
-      before: "15-share-options.png",
-      after: "m-21-share-2-reveal",
-      afterLabel: "What they see",
-      callout:
-        "Aadhaar masked and optional fields off by default; expiry and purpose on every link; take back anytime.",
-      heuristic: "N3 · User control",
-    },
-  ];
-
   const defs: PageDef[] = [
     { render: Cover },
     {
@@ -2583,7 +2105,6 @@ export function Report() {
     ...(survey.available && (survey.n ?? 0) > 0
       ? [{ render: SurveyResults }, { render: SurveyResults2 }]
       : []),
-    { render: ResearchFindings },
     { toc: { num: "05", title: "Heuristic evaluation" }, render: Heuristics },
     { toc: { num: "06", title: "Goals, features & business logic" }, render: Goals },
     { render: Workflows },
@@ -2593,33 +2114,16 @@ export function Report() {
     { toc: { num: "08", title: "Wireframes, flows & Draft 1 testing" }, render: WireframesPage },
     { render: FlowsPage },
     { render: TestingDraft1 },
-    { toc: { num: "09", title: "Mockups, design system & Before → After" }, render: DesignSystem },
-    {
-      render: function ba1(n) {
-        return BeforeAfter(n, boardsA);
-      },
-    },
-    {
-      render: function ba2(n) {
-        return BeforeAfter(n, boardsB);
-      },
-    },
-    { render: ComparisonPage1 },
-    { render: ComparisonPage2 },
+    { toc: { num: "09", title: "Mockups, design system & comparison" }, render: DesignSystem },
+    { render: ComparisonPage },
     { toc: { num: "10", title: "Prototype" }, render: PrototypeIntro },
     { render: PrototypeFlows },
-    { render: PrototypeStates },
-    { render: InclusivePage },
-    { render: ExportPage },
+    { render: InclusiveExportPage },
     { render: BackendPage },
-    { render: SequencePage },
     { toc: { num: "11", title: "Usability testing" }, render: Testing },
     { toc: { num: "12", title: "Growth: landing page & campaign" }, render: Growth },
     { toc: { num: "13", title: "Conclusion, limitations & future work" }, render: Conclusion },
-    { toc: { num: "A–C", title: "Appendix: research instruments" }, render: AppendixInstruments },
-    { toc: { num: "D", title: "Appendix: raw-data index" }, render: AppendixData },
-    { toc: { num: "E", title: "Appendix: sources" }, render: AppendixSources },
-    { toc: { num: "F", title: "Appendix: how it would be built" }, render: AppendixImplementation },
+    { toc: { num: "A", title: "Appendix: sources" }, render: AppendixSources },
   ];
   const entries: { num: string; title: string; page: number }[] = [];
   defs.forEach(function collect(d, i) {

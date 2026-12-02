@@ -141,10 +141,10 @@ function PhoneShot({
   return (
     <figure className={cn("flex flex-col items-center gap-4", className)}>
       <div
-        className="rounded-[46px] bg-[oklch(0.17_0.01_262)] p-[9px] shadow-[0_30px_60px_-20px_rgb(0_0_0/0.45)]"
+        className="overflow-hidden rounded-[20px] bg-white shadow-[0_10px_28px_-14px_rgb(20_25_40/0.35)] ring-2 ring-line-strong"
         style={{ width }}
       >
-        <img src={shot(file)} alt={label ?? file} className="block w-full rounded-[38px]" />
+        <img src={shot(file)} alt={label ?? file} className="block w-full" />
       </div>
       {label ? <figcaption className="text-[20px] text-ink-2">{label}</figcaption> : null}
     </figure>
@@ -845,10 +845,10 @@ function CompareShot({ src, label, current }: { src: string; label: string; curr
   return (
     <figure className="flex flex-col items-center gap-3">
       <div
-        className="rounded-[40px] bg-[oklch(0.17_0.01_262)] p-[8px] shadow-[0_24px_48px_-20px_rgb(0_0_0/0.4)]"
+        className="overflow-hidden rounded-[18px] bg-white shadow-[0_10px_28px_-14px_rgb(20_25_40/0.35)] ring-2 ring-line-strong"
         style={{ width: 205 }}
       >
-        <img src={src} alt={label} className="block w-full rounded-[33px]" />
+        <img src={src} alt={label} className="block w-full" />
       </div>
       <figcaption className={cn("text-[19px] font-medium", current ? "text-ink-2" : "text-seal")}>
         {label}
@@ -997,7 +997,7 @@ function BothFlows(n: number) {
         <Kicker>High fidelity · Draft 3 prototype</Kicker>
         <H className="mt-3 text-[56px]">The two main workflows</H>
       </div>
-      <div className="absolute inset-x-[100px] top-[240px] space-y-8">
+      <div className="absolute inset-x-[100px] top-[220px] space-y-6">
         {rows.map(function row(r) {
           return (
             <div key={r.kicker} className="grid grid-cols-[300px_1fr] items-center gap-8">
@@ -1010,18 +1010,14 @@ function BothFlows(n: number) {
                   return (
                     <div key={file} className="flex items-start gap-2">
                       {i > 0 ? (
-                        <ArrowRight className="mt-[150px] size-7 text-ink-3" strokeWidth={1.5} />
+                        <ArrowRight className="mt-[135px] size-7 text-ink-3" strokeWidth={1.5} />
                       ) : null}
                       <figure className="flex flex-col items-center gap-2">
                         <div
-                          className="rounded-[26px] bg-[oklch(0.17_0.01_262)] p-[6px]"
-                          style={{ width: 168 }}
+                          className="overflow-hidden rounded-[14px] bg-white shadow-[0_8px_20px_-12px_rgb(20_25_40/0.35)] ring-2 ring-line-strong"
+                          style={{ width: 150 }}
                         >
-                          <img
-                            src={shot(file)}
-                            alt={label}
-                            className="block w-full rounded-[21px]"
-                          />
+                          <img src={shot(file)} alt={label} className="block w-full" />
                         </div>
                         <figcaption className="text-[16px] text-ink-2">{label}</figcaption>
                       </figure>

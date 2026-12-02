@@ -21,7 +21,7 @@ export function Modal({ open, onOpenChange, title, description, children, footer
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
       <RadixDialog.Portal>
-        <RadixDialog.Overlay className="fixed inset-0 z-40 bg-[oklch(0.2_0.02_262/0.42)] backdrop-blur-[2px] data-[state=open]:animate-in" />
+        <RadixDialog.Overlay className="fixed inset-0 z-40 bg-[oklch(0.2_0.02_262/0.2)] data-[state=open]:animate-in" />
         <RadixDialog.Content
           aria-describedby={description ? undefined : undefined}
           style={{ maxWidth: width }}

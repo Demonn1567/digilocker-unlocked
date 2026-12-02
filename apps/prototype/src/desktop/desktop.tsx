@@ -113,7 +113,7 @@ function CommandSearch() {
   return (
     <RadixDialog.Root open={open} onOpenChange={setOpen}>
       <RadixDialog.Portal>
-        <RadixDialog.Overlay className="fixed inset-0 z-40 bg-[oklch(0.2_0.02_262/0.36)] backdrop-blur-[2px]" />
+        <RadixDialog.Overlay className="fixed inset-0 z-40 bg-[oklch(0.2_0.02_262/0.2)]" />
         <RadixDialog.Content className="fixed top-[12vh] left-1/2 z-50 flex h-[min(560px,76vh)] w-[min(640px,calc(100%-48px))] -translate-x-1/2 flex-col rounded-panel bg-paper pt-3 shadow-3 outline-none">
           <RadixDialog.Title className="sr-only">{t("search.placeholder")}</RadixDialog.Title>
           <RadixDialog.Description className="sr-only">{t("search.placeholder")}</RadixDialog.Description>

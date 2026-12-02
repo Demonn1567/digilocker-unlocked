@@ -36,8 +36,8 @@ export function Tag({ kind, children, className }: { kind: ArtefactKind; childre
 export function Phone({ src, width = 52, alt, className, label }: { src: string; width?: number; alt: string; className?: string; label?: string }) {
   return (
     <figure className={cn("flex flex-col items-center gap-[2mm]", className)}>
-      <div className="rounded-[7mm] bg-[oklch(0.17_0.01_262)] p-[1.2mm] shadow-[0_2mm_6mm_-2mm_rgb(0_0_0/0.35)]" style={{ width: `${width}mm` }}>
-        <img src={src} alt={alt} className="block w-full rounded-[6mm]" />
+      <div className="overflow-hidden rounded-[2.6mm] bg-white shadow-[0_0.6mm_2mm_-0.6mm_rgb(20_25_40/0.18)] ring-[0.3mm] ring-line-strong" style={{ width: `${width}mm` }}>
+        <img src={src} alt={alt} className="block w-full" />
       </div>
       {label ? <figcaption className="text-center text-[7.5pt] leading-tight text-ink-2">{label}</figcaption> : null}
     </figure>

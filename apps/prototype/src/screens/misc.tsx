@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router";
+import { InstallCard } from "@/components/install-card";
 import { ReadingControls } from "@/components/a11y/reading";
 import { toast } from "sonner";
 import { Bell, CheckCheck, ChevronRight, CircleHelp, KeyRound, Languages, Laptop, Lock, LogOut, Moon, Smartphone, Fingerprint, Timer } from "lucide-react";
@@ -153,6 +154,10 @@ export function SettingsScreen() {
 
       <Group title={t("a11y.title")}>
         <ReadingControls className="p-4" />
+      </Group>
+
+      <Group title={t("install.title")}>
+        <InstallCard />
       </Group>
 
       <Group title={t("settings.security")}>

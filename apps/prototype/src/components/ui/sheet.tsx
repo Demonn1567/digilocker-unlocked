@@ -28,7 +28,7 @@ export function Sheet({ open, onOpenChange, title, description, children, footer
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange} container={container ?? undefined}>
       <Drawer.Portal container={container ?? undefined}>
-        <Drawer.Overlay className="fixed inset-0 z-40 bg-[oklch(0.2_0.02_262/0.38)]" />
+        <Drawer.Overlay className="fixed inset-0 z-40 bg-[oklch(0.2_0.02_262/0.16)]" />
         <Drawer.Content
           data-testid={testId}
           aria-describedby={undefined}

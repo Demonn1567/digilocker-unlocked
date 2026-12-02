@@ -1,4 +1,5 @@
 import { StrictMode, useEffect } from "react";
+import { captureInstallPrompt } from "@/lib/install";
 import { createRoot } from "react-dom/client";
 import { RouterProvider } from "react-router";
 import { MotionConfig } from "motion/react";
@@ -83,6 +84,8 @@ function AppEffects() {
   );
   return null;
 }
+
+captureInstallPrompt();
 
 const container = document.getElementById("root");
 if (container) {

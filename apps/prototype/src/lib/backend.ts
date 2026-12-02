@@ -33,8 +33,16 @@ export function ensureSession(): Promise<boolean> {
 }
 
 // Public, shareable origin of the prototype (works for GitHub Pages and local dev).
+// Links and QR codes must work on another phone, so on a local machine they point at the public site.
+function appBase(): string {
+  const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+  const publicUrl = import.meta.env.VITE_PUBLIC_APP_URL as string | undefined;
+  if (local && publicUrl) return publicUrl.endsWith("/") ? publicUrl : `${publicUrl}/`;
+  return `${window.location.origin}${import.meta.env.BASE_URL}`;
+}
+
 export function appUrl(path: string): string {
-  return `${window.location.origin}${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+  return `${appBase()}${path.replace(/^\//, "")}`;
 }
 
 export interface SharePayload {
@@ -112,7 +120,7 @@ export async function teamSessions(passcode: string): Promise<unknown[] | null> 
 
 // Short display form of a share link, e.g. "…github.io/…/s/H7SN-VV7E".
 export function shortLink(code: string): string {
-  return `${window.location.host}/…/s/${code}`;
+  return `${new URL(appBase()).host}/…/s/${code}`;
 }
 
 export interface JoinResult {

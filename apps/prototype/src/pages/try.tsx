@@ -2,11 +2,11 @@ import { Link } from "react-router";
 import { QRCodeSVG } from "qrcode.react";
 import { Guilloche } from "@/components/brand/guilloche";
 import { ConceptTag, Wordmark } from "@/components/brand/wordmark";
+import { appUrl } from "@/lib/backend";
 
-function appUrl(): string {
+function tryUrl(): string {
   const configured = import.meta.env.VITE_PUBLIC_PROTOTYPE_URL as string | undefined;
-  if (configured) return configured;
-  return `${window.location.origin}${import.meta.env.BASE_URL}m`;
+  return configured ?? appUrl("m");
 }
 
 const STEPS: { title: string; body: string }[] = [
@@ -16,7 +16,7 @@ const STEPS: { title: string; body: string }[] = [
 ];
 
 export function TryPage() {
-  const url = appUrl();
+  const url = tryUrl();
   function renderStep(step: (typeof STEPS)[number], index: number) {
     return (
       <li key={step.title} className="flex gap-4">
