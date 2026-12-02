@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { ReadingButton } from "@/components/a11y/reading";
 import { Link, useNavigate } from "react-router";
 import { Bell, ChevronRight, CloudOff, FilePlus2, KeyRound, Search, Send, Wallet } from "lucide-react";
 import { useApp } from "@/store/app-store";
@@ -57,6 +58,7 @@ function HomeHeader() {
         <h1 className="truncate text-title1 font-semibold tracking-tight">{name}</h1>
       </div>
       <div className="flex items-center gap-1">
+        <ReadingButton />
         <IconButton label={t("nav.notifications")} onClick={openNotifications}>
           <Bell />
           {unread ? <span aria-hidden className="absolute top-2.5 right-2.5 size-2.5 rounded-full bg-danger ring-2 ring-paper" /> : null}
@@ -86,13 +88,18 @@ export function SearchTrigger({ className }: { className?: string }) {
 function PinnedStack({ docs, offline }: { docs: Doc[]; offline?: boolean }) {
   const navigate = useNavigate();
   const l = useL();
+  // With larger text the card headers grow, so the overlapping wallet stack would hide titles:
+  // switch to a plain list of full cards instead.
+  const stacked = useApp(function select(s) {
+    return s.textScale === "default";
+  });
   function renderCard(doc: Doc, index: number) {
     function open() {
       navigate(`/m/doc/${doc.id}`);
     }
     const last = index === docs.length - 1;
     return (
-      <li key={doc.id} className={cn("rise-in relative", !last && "-mb-[136px]")} style={{ zIndex: index, animationDelay: `${staggerDelay(index)}s` }}>
+      <li key={doc.id} className={cn("rise-in relative", !last && (stacked ? "-mb-[136px]" : "mb-3"))} style={{ zIndex: index, animationDelay: `${staggerDelay(index)}s` }}>
         <button type="button" onClick={open} aria-label={l(doc.title)} className="block w-full rounded-card text-left transition-transform duration-150 active:scale-[0.985]">
           <DocCard doc={doc} layoutId={`card-${doc.id}`} dim={offline && !doc.offline} />
         </button>

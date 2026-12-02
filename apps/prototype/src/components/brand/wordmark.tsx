@@ -20,7 +20,7 @@ export function Wordmark({ className, size = "md" }: { className?: string; size?
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <Glyph size={glyph} />
-      <span className={cn("font-semibold tracking-[-0.02em] text-ink", size === "lg" ? "text-title2" : size === "sm" ? "text-footnote" : "text-callout")}>
+      <span className={cn("font-semibold tracking-[-0.02em] whitespace-nowrap text-ink", size === "lg" ? "text-title2" : size === "sm" ? "text-footnote" : "text-callout")}>
         DigiLocker
         <span className="font-normal text-ink-3">, Unlocked</span>
       </span>

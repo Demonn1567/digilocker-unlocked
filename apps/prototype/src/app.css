@@ -143,3 +143,20 @@
 .rise-in {
   animation: rise-in 360ms cubic-bezier(0.2, 0, 0, 1) both;
 }
+
+/* High contrast (Settings → Reading & accessibility). Secondary text becomes full ink, hairlines become
+   visible borders and body text gains weight. Declared after the theme tokens so it wins in light and dark. */
+:root[data-contrast="high"] {
+  --ink-2: var(--ink);
+  --ink-3: var(--ink);
+  --line: var(--outline);
+  --line-strong: var(--ink);
+}
+
+:root[data-contrast="high"] body {
+  font-weight: 500;
+}
+
+:root[data-contrast="high"] :focus-visible {
+  outline-width: 3px;
+}

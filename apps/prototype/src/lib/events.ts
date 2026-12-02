@@ -14,7 +14,12 @@ export type AppEventName =
   | "search.query"
   | "onboarding.completed"
   | "resolver.confirmed"
-  | "screen.view";
+  | "screen.view"
+  | "a11y.textScale"
+  | "a11y.contrast"
+  | "a11y.readAloud"
+  | "a11y.largeView"
+  | "doc.exported";
 
 export interface AppEvent {
   name: AppEventName;

@@ -35,19 +35,30 @@ function isString(value: unknown): value is string {
 
 function saveRecent(query: string) {
   try {
-    const next = [query, ...readRecent().filter(function different(q) {
-      return q !== query;
-    })].slice(0, 5);
+    const next = [
+      query,
+      ...readRecent().filter(function different(q) {
+        return q !== query;
+      }),
+    ].slice(0, 5);
     localStorage.setItem(RECENT_KEY, JSON.stringify(next));
   } catch {
     // Storage may be blocked; nothing to do.
   }
 }
 
-const itemClass = "flex min-h-16 cursor-pointer items-center gap-3.5 rounded-[14px] px-3 py-2.5 data-[selected=true]:bg-paper-2";
-const groupClass = "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-4 [&_[cmdk-group-heading]]:pb-2 [&_[cmdk-group-heading]]:text-footnote [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-ink-2";
+const itemClass =
+  "flex min-h-16 cursor-pointer items-center gap-3.5 rounded-[14px] px-3 py-2.5 data-[selected=true]:bg-paper-2";
+const groupClass =
+  "[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pt-4 [&_[cmdk-group-heading]]:pb-2 [&_[cmdk-group-heading]]:text-footnote [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:text-ink-2";
 
-export function SearchPanel({ onClose, basePath = "/m" }: { onClose: () => void; basePath?: string }) {
+export function SearchPanel({
+  onClose,
+  basePath = "/m",
+}: {
+  onClose: () => void;
+  basePath?: string;
+}) {
   const t = useT();
   const l = useL();
   const navigate = useNavigate();
@@ -71,7 +82,11 @@ export function SearchPanel({ onClose, basePath = "/m" }: { onClose: () => void;
     function report() {
       if (query.trim().length < 2) return;
       const timer = window.setTimeout(function send() {
-        emit("search.query", { query, docs: results.docs.length, gettable: results.gettable.length });
+        emit("search.query", {
+          query,
+          docs: results.docs.length,
+          gettable: results.gettable.length,
+        });
       }, 500);
       return function cancel() {
         window.clearTimeout(timer);
@@ -111,7 +126,12 @@ export function SearchPanel({ onClose, basePath = "/m" }: { onClose: () => void;
       setQuery(text);
     }
     return (
-      <Command.Item key={text} value={`recent-${text}`} onSelect={apply} className={cn(itemClass, "min-h-12")}>
+      <Command.Item
+        key={text}
+        value={`recent-${text}`}
+        onSelect={apply}
+        className={cn(itemClass, "min-h-12")}
+      >
         <Clock aria-hidden className="size-5 text-ink-3" strokeWidth={1.75} />
         <span className="flex-1 text-body">{text}</span>
         <ArrowUpRight aria-hidden className="size-4 text-ink-3" strokeWidth={1.75} />
@@ -120,18 +140,28 @@ export function SearchPanel({ onClose, basePath = "/m" }: { onClose: () => void;
   }
 
   return (
-    <Command shouldFilter={false} label={t("search.placeholder")} className="flex min-h-0 flex-1 flex-col">
+    <Command
+      shouldFilter={false}
+      label={t("search.placeholder")}
+      className="flex min-h-0 flex-1 flex-col"
+    >
       <div className="flex items-center gap-2 px-4 pt-2 pb-3">
-        <div className="flex h-13 flex-1 items-center gap-2.5 rounded-[16px] bg-surface px-4 shadow-1 ring-2 ring-focus">
+        <div className="flex h-13 min-w-0 flex-1 items-center gap-2.5 rounded-[16px] bg-surface px-4 shadow-1 ring-2 ring-focus">
           <Search aria-hidden className="size-5 shrink-0 text-ink-2" strokeWidth={1.75} />
-          <Command.Input autoFocus value={query} onValueChange={setQuery} placeholder={t("search.placeholder")} className="h-full min-w-0 flex-1 bg-transparent text-body outline-none placeholder:text-ink-3" />
+          <Command.Input
+            autoFocus
+            value={query}
+            onValueChange={setQuery}
+            placeholder={t("search.placeholder")}
+            className="h-full min-w-0 flex-1 bg-transparent text-body outline-none placeholder:text-ink-3"
+          />
           {query ? (
             <IconButton label={t("search.clear")} onClick={clear} className="-mr-2 size-9">
               <X />
             </IconButton>
           ) : null}
         </div>
-        <Button variant="ghost" size="md" onClick={onClose} className="px-3">
+        <Button variant="ghost" size="md" onClick={onClose} className="shrink-0 px-3">
           {t("common.cancel")}
         </Button>
       </div>
@@ -152,7 +182,11 @@ export function SearchPanel({ onClose, basePath = "/m" }: { onClose: () => void;
             ) : null}
           </>
         ) : !hasResults ? (
-          <EmptyState icon={<SearchX />} title={t("search.noneTitle", { q: query })} body={t("search.noneBody")} />
+          <EmptyState
+            icon={<SearchX />}
+            title={t("search.noneTitle", { q: query })}
+            body={t("search.noneBody")}
+          />
         ) : (
           <>
             {results.packs.length > 0 ? (
@@ -162,7 +196,12 @@ export function SearchPanel({ onClose, basePath = "/m" }: { onClose: () => void;
                     sharePack(pack.id);
                   }
                   return (
-                    <Command.Item key={pack.id} value={`pack-${pack.id}`} onSelect={select} className={itemClass}>
+                    <Command.Item
+                      key={pack.id}
+                      value={`pack-${pack.id}`}
+                      onSelect={select}
+                      className={itemClass}
+                    >
                       <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-seal text-on-seal">
                         <Package aria-hidden className="size-5" strokeWidth={1.75} />
                       </span>
@@ -170,7 +209,9 @@ export function SearchPanel({ onClose, basePath = "/m" }: { onClose: () => void;
                         <p className="truncate text-body font-medium">{l(pack.name)}</p>
                         <p className="truncate text-caption text-ink-2">{l(pack.description)}</p>
                       </div>
-                      <span className="text-footnote font-semibold text-seal">{t("common.share")}</span>
+                      <span className="text-footnote font-semibold text-seal">
+                        {t("common.share")}
+                      </span>
                     </Command.Item>
                   );
                 })}
@@ -183,16 +224,31 @@ export function SearchPanel({ onClose, basePath = "/m" }: { onClose: () => void;
                     openDoc(doc.id);
                   }
                   return (
-                    <Command.Item key={doc.id} value={`doc-${doc.id}`} onSelect={select} className={itemClass}>
-                      <motion.span initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.025 }} className="contents">
+                    <Command.Item
+                      key={doc.id}
+                      value={`doc-${doc.id}`}
+                      onSelect={select}
+                      className={itemClass}
+                    >
+                      <motion.span
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: index * 0.025 }}
+                        className="contents"
+                      >
                         <DocThumb doc={doc} />
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-body font-medium">{l(doc.title)}</p>
                           <p className="flex items-center gap-1.5 truncate text-caption text-ink-2">
-                            {doc.issuerShort} <span aria-hidden>·</span> <StatusBadge doc={doc} compact />
+                            {doc.issuerShort} <span aria-hidden>·</span>{" "}
+                            <StatusBadge doc={doc} compact />
                           </p>
                         </div>
-                        <ChevronRight aria-hidden className="size-5 text-ink-3" strokeWidth={1.75} />
+                        <ChevronRight
+                          aria-hidden
+                          className="size-5 text-ink-3"
+                          strokeWidth={1.75}
+                        />
                       </motion.span>
                     </Command.Item>
                   );
@@ -206,8 +262,15 @@ export function SearchPanel({ onClose, basePath = "/m" }: { onClose: () => void;
                     getType(entry.typeId);
                   }
                   return (
-                    <Command.Item key={entry.typeId} value={`get-${entry.typeId}`} onSelect={select} className={itemClass}>
-                      <span className="grid h-9 w-13 shrink-0 place-items-center rounded-[8px] border-[1.5px] border-dashed border-line-strong text-ink-3">+</span>
+                    <Command.Item
+                      key={entry.typeId}
+                      value={`get-${entry.typeId}`}
+                      onSelect={select}
+                      className={itemClass}
+                    >
+                      <span className="grid h-9 w-13 shrink-0 place-items-center rounded-[8px] border-[1.5px] border-dashed border-line-strong text-ink-3">
+                        +
+                      </span>
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-body font-medium">{l(entry.title)}</p>
                         <p className="truncate text-caption text-ink-2">
@@ -219,7 +282,9 @@ export function SearchPanel({ onClose, basePath = "/m" }: { onClose: () => void;
                             .join(" · ")}
                         </p>
                       </div>
-                      <span className="rounded-chip bg-seal-soft px-3 py-1.5 text-footnote font-semibold text-seal">{t("search.get")}</span>
+                      <span className="rounded-chip bg-seal-soft px-3 py-1.5 text-footnote font-semibold text-seal">
+                        {t("search.get")}
+                      </span>
                     </Command.Item>
                   );
                 })}

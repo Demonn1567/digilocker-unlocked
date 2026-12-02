@@ -183,6 +183,42 @@ await withBrowser(async function capture(browser) {
     await go(page, path, 1000);
     await shot(page, "mobile", name);
   }
+
+  // Reading comfort: text size, high contrast, read aloud, large view
+  await page.evaluate(function plain() {
+    localStorage.setItem("dlu.theme", "light");
+    localStorage.removeItem("dlu.textScale");
+    localStorage.removeItem("dlu.contrast");
+  });
+  await go(page, "/m/welcome");
+  await page.getByTestId("reading-button").click();
+  await page.getByRole("radio", { name: "130%" }).click();
+  await shot(page, "mobile", "m-86-welcome-reading", 800);
+  await page.evaluate(function largest() {
+    localStorage.setItem("dlu.textScale", "largest");
+  });
+  await go(page, "/m/home", 1000);
+  await shot(page, "mobile", "m-87-home-largest");
+  await go(page, "/m/doc/class10", 1000);
+  await page.getByRole("button", { name: "View large" }).scrollIntoViewIfNeeded();
+  await shot(page, "mobile", "m-88-doc-largest");
+  await page.getByRole("button", { name: "View large" }).click();
+  await shot(page, "mobile", "m-89-large-view", 800);
+  await page.evaluate(function contrast() {
+    localStorage.setItem("dlu.textScale", "default");
+    localStorage.setItem("dlu.contrast", "high");
+  });
+  await go(page, "/m/home", 1000);
+  await shot(page, "mobile", "m-91-home-contrast");
+  await go(page, "/m/doc/class10", 1000);
+  await page.getByRole("button", { name: "Read aloud" }).scrollIntoViewIfNeeded();
+  await shot(page, "mobile", "m-92-doc-contrast");
+  await page.evaluate(function normal() {
+    localStorage.removeItem("dlu.contrast");
+  });
+  await go(page, "/m/settings", 1000);
+  await page.getByText("Reading & accessibility").first().scrollIntoViewIfNeeded();
+  await shot(page, "mobile", "m-93-settings-reading");
   await context.close();
 
   // Desktop

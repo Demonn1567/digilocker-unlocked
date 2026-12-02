@@ -79,3 +79,23 @@ for (const size of SIZES) {
     expect(failures, failures.join("\n")).toHaveLength(0);
   });
 }
+
+// Older users and low-vision readers: with the largest text size (150%), every route must still
+// keep every control reachable on the smallest common phone.
+test("every control is reachable with the largest text size", async function run({ browser }) {
+  const context = await browser.newContext({ viewport: { width: 360, height: 640 }, hasTouch: true, isMobile: true });
+  await context.addInitScript(function largest() {
+    localStorage.setItem("dlu.textScale", "largest");
+  });
+  const page = await context.newPage();
+  const failures: string[] = [];
+  for (const route of ROUTES) {
+    await page.goto(route);
+    for (const f of await unreachable(page)) failures.push(`${route}: ${f}`);
+  }
+  await page.goto("/m/doc/class10");
+  await page.getByRole("button", { name: "View large" }).click();
+  for (const f of await unreachable(page)) failures.push(`large view: ${f}`);
+  await context.close();
+  expect(failures, failures.join("\n")).toHaveLength(0);
+});

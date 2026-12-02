@@ -6,6 +6,9 @@ import { backendEnabled, createRemoteShare, fetchMyShares, setRemoteRevoked } fr
 
 export type SessionStage = "fresh" | "otp" | "pin" | "biometric" | "discovery" | "ready";
 export type ThemeChoice = "system" | "light" | "dark";
+// Reading comfort (older users, low vision): scales every type token, like iOS Dynamic Type.
+export type TextScale = "default" | "large" | "larger" | "largest";
+export const TEXT_SCALES: Record<TextScale, number> = { default: 1, large: 1.15, larger: 1.3, largest: 1.5 };
 
 export interface NewShareInput {
   docIds: string[];
@@ -22,6 +25,8 @@ interface AppState {
   profile: Profile;
   lang: Lang;
   theme: ThemeChoice;
+  textScale: TextScale;
+  highContrast: boolean;
   stage: SessionStage;
   locked: boolean;
   online: boolean;
@@ -30,6 +35,8 @@ interface AppState {
   fetchAttempts: number;
   setLang: (lang: Lang) => void;
   setTheme: (theme: ThemeChoice) => void;
+  setTextScale: (scale: TextScale) => void;
+  setHighContrast: (on: boolean) => void;
   setStage: (stage: SessionStage) => void;
   setOnline: (online: boolean) => void;
   setBiometric: (on: boolean) => void;
@@ -123,6 +130,31 @@ function readInitialTheme(): ThemeChoice {
   }
 }
 
+function readInitialTextScale(): TextScale {
+  try {
+    const saved = localStorage.getItem("dlu.textScale");
+    return saved === "large" || saved === "larger" || saved === "largest" ? saved : "default";
+  } catch {
+    return "default";
+  }
+}
+
+function readInitialContrast(): boolean {
+  try {
+    return localStorage.getItem("dlu.contrast") === "high";
+  } catch {
+    return false;
+  }
+}
+
+function remember(key: string, value: string) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Storage can be unavailable (private mode); the choice still applies for this session.
+  }
+}
+
 function readInitialLang(): Lang {
   try {
     const saved = localStorage.getItem("dlu.lang");
@@ -143,6 +175,8 @@ export const useApp = create<AppState>(function createAppStore(set, get) {
     profile: cloneProfile("ananya"),
     lang: readInitialLang(),
     theme: readInitialTheme(),
+    textScale: readInitialTextScale(),
+    highContrast: readInitialContrast(),
     stage: "ready",
     locked: false,
     online: true,
@@ -165,6 +199,16 @@ export const useApp = create<AppState>(function createAppStore(set, get) {
         // Storage can be unavailable; the choice still applies for this session.
       }
       set({ theme });
+    },
+    setTextScale(textScale) {
+      remember("dlu.textScale", textScale);
+      set({ textScale });
+      emit("a11y.textScale", { textScale });
+    },
+    setHighContrast(on) {
+      remember("dlu.contrast", on ? "high" : "normal");
+      set({ highContrast: on });
+      emit("a11y.contrast", { on });
     },
     setStage(stage) {
       set({ stage });

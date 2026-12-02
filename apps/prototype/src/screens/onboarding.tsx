@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { ReadingButton } from "@/components/a11y/reading";
 import { useNavigate } from "react-router";
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from "motion/react";
 import { ArrowRight, BadgeCheck, Clock3, EyeOff, Fingerprint, Search, ShieldCheck } from "lucide-react";
@@ -166,9 +167,12 @@ export function WelcomeScreen() {
     <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
       <div className="flex h-13 items-center justify-between px-5">
         <Wordmark size="sm" />
-        <Button variant="ghost" size="sm" onClick={goSignIn}>
-          {t("common.skip")}
-        </Button>
+        <div className="flex items-center gap-1">
+          <ReadingButton withLabel />
+          <Button variant="ghost" size="sm" onClick={goSignIn}>
+            {t("common.skip")}
+          </Button>
+        </div>
       </div>
       <motion.div drag="x" dragConstraints={{ left: 0, right: 0 }} dragElastic={0.18} onDragEnd={handleDragEnd} className="flex flex-1 flex-col">
         <div className="relative mx-5 mt-2 flex h-[330px] items-center justify-center overflow-hidden rounded-panel bg-paper-2">

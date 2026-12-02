@@ -79,7 +79,7 @@ test("W1: Placement pack → masked Aadhaar → 7-day link → copy", async func
   await sheet.getByRole("button", { name: "Continue" }).click();
   await expect(sheet.getByRole("button", { name: "7 days" })).toHaveAttribute("aria-pressed", "true");
   await sheet.getByRole("button", { name: "Create link" }).click();
-  await expect(sheet.getByTestId("share-link")).toContainText("dlu.example/s/");
+  await expect(sheet.getByTestId("share-link")).toHaveText(/\/s\/[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/);
   await expect(sheet.getByText("Aadhaar masked")).toBeVisible();
   await sheet.getByRole("button", { name: "Copy link" }).click();
   await expect(page.getByText("Link copied")).toBeVisible();
