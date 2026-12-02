@@ -32,7 +32,11 @@ body {
 }
 
 /* A4 report pages */
+/* Report pages: white paper; cards, tables and panels in cream (light, print-friendly). */
 .page {
+  --paper: #ffffff;
+  --surface: #f8f5ee;
+  --paper-2: #f1ece2;
   width: 210mm;
   height: 297mm;
   margin: 12mm auto;

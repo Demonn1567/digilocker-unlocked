@@ -46,7 +46,6 @@ const LANDING = team.landingUrl ?? "";
 type Hypothesis = (typeof assumptions.hypotheses)[number];
 type Persona = (typeof personas.personas)[number];
 
-
 const SURVEY_ITEMS: [string, string, string, string][] = [
   ["Q1", "Which year are you in?", "Single choice", "—"],
   ["Q2", "How often do you use DigiLocker?", "Single choice", "—"],
@@ -89,7 +88,6 @@ const SURVEY_ITEMS: [string, string, string, string][] = [
     "open",
   ],
 ];
-
 
 function statusChip(h: { status: string }) {
   if (h.status === "validated") return <Tag kind="Evidence">Validated</Tag>;
@@ -158,39 +156,28 @@ function Contents(n: number, entries: { num: string; title: string; page: number
   return (
     <Page number={n}>
       <SectionHead num="00" kicker="Report structure" title="Contents" />
-      <div className="grid grid-cols-[1fr_62mm] gap-[10mm]">
-        <ol className="divide-y divide-line">
-          {entries.map(function row(e) {
-            return (
-              <li
-                key={e.num + e.title}
-                className="flex items-baseline gap-[4mm] py-[2.2mm] text-[10pt]"
-              >
-                <span className="w-[8mm] font-mono text-[8.5pt] text-seal">{e.num}</span>
-                <span className="flex-1">{e.title}</span>
-                <span className="font-mono text-[8.5pt] text-ink-2 tabular">{e.page}</span>
-              </li>
-            );
-          })}
-        </ol>
-        <div className="space-y-[4mm]">
-          <Callout title="How to read this report">
-            Each artefact is labelled by fidelity: <Tag kind="Wireframe" /> low-fi,{" "}
-            <Tag kind="Mockup" /> static hi-fi, <Tag kind="Prototype" /> interactive.
-          </Callout>
-          <Callout title="Evidence and labelling" tone="warn">
-            Claims not yet tested with users carry a <Tag kind="Hypothesis" /> label, and every
-            study is reported with its protocol and the pass criteria fixed before data collection.
-            No figure in this report is estimated or invented: every number traces to{" "}
-            <span className="font-mono">research/</span> or the source list (Appendix A).
-          </Callout>
-          <Callout title="What this report contains" tone="ink">
-            The problem and its evidence, two personas, a 10-heuristic evaluation, goals and
-            traceability, three rounds of design (wireframes → revised wireframes → interactive
-            prototype), a working backend, the full usability-test protocol, and the growth plan.
-          </Callout>
-        </div>
-      </div>
+      <ol className="mt-[2mm]">
+        {entries.map(function row(e) {
+          return (
+            <li
+              key={e.num + e.title}
+              className="flex items-baseline gap-[4mm] py-[2.6mm] text-[11pt]"
+            >
+              <span className="w-[10mm] shrink-0 font-mono text-[9.5pt] text-ink-2 tabular">
+                {e.num}
+              </span>
+              <span className="shrink-0">{e.title}</span>
+              <span
+                aria-hidden
+                className="mx-[1mm] flex-1 translate-y-[-0.8mm] border-b border-dotted border-line-strong"
+              />
+              <span className="w-[8mm] shrink-0 text-right font-mono text-[9.5pt] text-ink-2 tabular">
+                {e.page}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
     </Page>
   );
 }
